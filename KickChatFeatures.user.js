@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.40.3
+// @version      1.43.2
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -15,6 +15,8 @@
 // @grant        GM_registerMenuCommand
 // @grant        GM_addValueChangeListener
 // @grant        GM_listValues
+// @grant        GM_xmlhttpRequest
+// @connect      translate.googleapis.com
 // @run-at       document-idle
 // ==/UserScript==
 
@@ -228,11 +230,32 @@
   // ---- Arayüz dili ----
   // Tüm görünen metinler buradaki sözlüklerde. tr(anahtar, { değişken }) o anki dilde metni döner;
   // bir anahtar o dilde yoksa Türkçesi kullanılır. Yeni dil eklemek için LANGS, LOCALES ve I18N'e bir giriş yeterli.
+  // Bayraklar: Windows'ta emoji bayrak görünmediği için küçük SVG çizimleri (viewBox 30x20)
+  const FLAGS = {"tr":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#E30A17\"/><circle cx=\"11\" cy=\"10\" r=\"5\" fill=\"#fff\"/><circle cx=\"12.4\" cy=\"10\" r=\"4\" fill=\"#E30A17\"/><polygon points=\"16.60,7.30 17.21,9.17 19.17,9.17 17.58,10.32 18.19,12.18 16.60,11.03 15.01,12.18 15.62,10.32 14.03,9.17 15.99,9.17\" fill=\"#fff\"/>","en":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#012169\"/><path d=\"M0,0L30,20M30,0L0,20\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M0,0L30,20M30,0L0,20\" stroke=\"#C8102E\" stroke-width=\"1.6\"/><rect x=\"12\" y=\"0\" width=\"6\" height=\"20\" fill=\"#fff\"/><rect x=\"0\" y=\"7\" width=\"30\" height=\"6\" fill=\"#fff\"/><rect x=\"13.2\" y=\"0\" width=\"3.6\" height=\"20\" fill=\"#C8102E\"/><rect x=\"0\" y=\"8.2\" width=\"30\" height=\"3.6\" fill=\"#C8102E\"/>","pt":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#009C3B\"/><polygon points=\"15,2 27,10 15,18 3,10\" fill=\"#FFDF00\"/><circle cx=\"15\" cy=\"10\" r=\"4.4\" fill=\"#002776\"/>","de":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"6.72\" fill=\"#000\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"6.72\" fill=\"#DD0000\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"6.72\" fill=\"#FFCE00\"/>","fr":"<rect x=\"0.0\" y=\"0\" width=\"10.05\" height=\"20\" fill=\"#0055A4\"/><rect x=\"10.0\" y=\"0\" width=\"10.05\" height=\"20\" fill=\"#fff\"/><rect x=\"20.0\" y=\"0\" width=\"10.05\" height=\"20\" fill=\"#EF4135\"/>","it":"<rect x=\"0.0\" y=\"0\" width=\"10.05\" height=\"20\" fill=\"#009246\"/><rect x=\"10.0\" y=\"0\" width=\"10.05\" height=\"20\" fill=\"#fff\"/><rect x=\"20.0\" y=\"0\" width=\"10.05\" height=\"20\" fill=\"#CE2B37\"/>","ja":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#fff\"/><circle cx=\"15\" cy=\"10\" r=\"6\" fill=\"#BC002D\"/>","es":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"5.05\" fill=\"#AA151B\"/><rect x=\"0\" y=\"5\" width=\"30\" height=\"10.05\" fill=\"#F1BF00\"/><rect x=\"0\" y=\"15\" width=\"30\" height=\"5.05\" fill=\"#AA151B\"/>","ru":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"6.72\" fill=\"#fff\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"6.72\" fill=\"#0039A6\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"6.72\" fill=\"#D52B1E\"/>","ar":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#006C35\"/><rect x=\"8\" y=\"5.5\" width=\"14\" height=\"2\" fill=\"#fff\"/><rect x=\"7\" y=\"13.2\" width=\"16\" height=\"1.3\" fill=\"#fff\"/>","ko":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#fff\"/><path d=\"M10,10a5,5 0 0 1 10,0a2.5,2.5 0 0 1 -5,0a2.5,2.5 0 0 0 -5,0z\" fill=\"#CD2E3A\"/><path d=\"M10,10a5,5 0 0 0 10,0a2.5,2.5 0 0 0 -5,0a2.5,2.5 0 0 1 -5,0z\" fill=\"#0047A0\"/><g transform=\"translate(6.5 4.5) rotate(-56)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"4.4\" height=\"0.7\" fill=\"#000\"/><rect x=\"-2.2\" y=\"-0.5\" width=\"4.4\" height=\"0.7\" fill=\"#000\"/><rect x=\"-2.2\" y=\"0.6000000000000001\" width=\"4.4\" height=\"0.7\" fill=\"#000\"/></g><g transform=\"translate(23.5 4.5) rotate(56)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"4.4\" height=\"0.7\" fill=\"#000\"/><rect x=\"-2.2\" y=\"-0.5\" width=\"4.4\" height=\"0.7\" fill=\"#000\"/><rect x=\"-2.2\" y=\"0.6000000000000001\" width=\"4.4\" height=\"0.7\" fill=\"#000\"/></g><g transform=\"translate(6.5 15.5) rotate(56)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"4.4\" height=\"0.7\" fill=\"#000\"/><rect x=\"-2.2\" y=\"-0.5\" width=\"4.4\" height=\"0.7\" fill=\"#000\"/><rect x=\"-2.2\" y=\"0.6000000000000001\" width=\"4.4\" height=\"0.7\" fill=\"#000\"/></g><g transform=\"translate(23.5 15.5) rotate(-56)\"><rect x=\"-2.2\" y=\"-1.6\" width=\"4.4\" height=\"0.7\" fill=\"#000\"/><rect x=\"-2.2\" y=\"-0.5\" width=\"4.4\" height=\"0.7\" fill=\"#000\"/><rect x=\"-2.2\" y=\"0.6000000000000001\" width=\"4.4\" height=\"0.7\" fill=\"#000\"/></g>","zh-CN":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#DE2910\"/><polygon points=\"5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07\" fill=\"#FFDE00\"/><polygon points=\"10.34,1.06 10.32,1.79 11.00,2.03 10.30,2.24 10.28,2.96 9.87,2.36 9.17,2.56 9.62,1.99 9.21,1.38 9.89,1.63\" fill=\"#FFDE00\"/><polygon points=\"12.64,3.43 12.37,4.11 12.93,4.57 12.20,4.52 11.93,5.20 11.75,4.49 11.03,4.44 11.65,4.06 11.47,3.35 12.03,3.82\" fill=\"#FFDE00\"/><polygon points=\"12.87,6.50 12.38,7.04 12.74,7.67 12.08,7.37 11.59,7.91 11.67,7.19 11.01,6.90 11.72,6.74 11.79,6.02 12.16,6.65\" fill=\"#FFDE00\"/><polygon points=\"10.98,9.03 10.34,9.37 10.47,10.08 9.95,9.58 9.31,9.92 9.62,9.27 9.10,8.76 9.82,8.86 10.14,8.21 10.27,8.93\" fill=\"#FFDE00\"/>","zh-TW":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#FE0000\"/><rect x=\"0\" y=\"0\" width=\"15\" height=\"10\" fill=\"#000095\"/><circle cx=\"7.5\" cy=\"5\" r=\"3.2\" fill=\"#fff\"/><circle cx=\"7.5\" cy=\"5\" r=\"2.5\" fill=\"#000095\"/><circle cx=\"7.5\" cy=\"5\" r=\"2.1\" fill=\"#fff\"/>","nl":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"6.72\" fill=\"#AE1C28\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"6.72\" fill=\"#fff\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"6.72\" fill=\"#21468B\"/>","pl":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"10.05\" fill=\"#fff\"/><rect x=\"0\" y=\"10.0\" width=\"30\" height=\"10.05\" fill=\"#DC143C\"/>","uk":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"10.05\" fill=\"#0057B7\"/><rect x=\"0\" y=\"10.0\" width=\"30\" height=\"10.05\" fill=\"#FFD700\"/>","id":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"10.05\" fill=\"#E70011\"/><rect x=\"0\" y=\"10.0\" width=\"30\" height=\"10.05\" fill=\"#fff\"/>","hi":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"6.72\" fill=\"#FF9933\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"6.72\" fill=\"#fff\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"6.72\" fill=\"#138808\"/><circle cx=\"15\" cy=\"10\" r=\"2.3\" fill=\"none\" stroke=\"#000080\" stroke-width=\".5\"/><circle cx=\"15\" cy=\"10\" r=\"0.5\" fill=\"#000080\"/>","fa":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"6.72\" fill=\"#239F40\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"6.72\" fill=\"#fff\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"6.72\" fill=\"#DA0000\"/><circle cx=\"15\" cy=\"10\" r=\"1.5\" fill=\"#DA0000\"/>","el":"<rect x=\"0\" y=\"0.0\" width=\"30\" height=\"2.27\" fill=\"#0D5EAF\"/><rect x=\"0\" y=\"2.22\" width=\"30\" height=\"2.27\" fill=\"#fff\"/><rect x=\"0\" y=\"4.44\" width=\"30\" height=\"2.27\" fill=\"#0D5EAF\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"2.27\" fill=\"#fff\"/><rect x=\"0\" y=\"8.89\" width=\"30\" height=\"2.27\" fill=\"#0D5EAF\"/><rect x=\"0\" y=\"11.11\" width=\"30\" height=\"2.27\" fill=\"#fff\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"2.27\" fill=\"#0D5EAF\"/><rect x=\"0\" y=\"15.56\" width=\"30\" height=\"2.27\" fill=\"#fff\"/><rect x=\"0\" y=\"17.78\" width=\"30\" height=\"2.27\" fill=\"#0D5EAF\"/><rect x=\"0\" y=\"0\" width=\"11.12\" height=\"11.12\" fill=\"#0D5EAF\"/><rect x=\"4.6\" y=\"0\" width=\"1.9\" height=\"11.12\" fill=\"#fff\"/><rect x=\"0\" y=\"4.6\" width=\"11.12\" height=\"1.9\" fill=\"#fff\"/>","ro":"<rect x=\"0.0\" y=\"0\" width=\"10.05\" height=\"20\" fill=\"#002B7F\"/><rect x=\"10.0\" y=\"0\" width=\"10.05\" height=\"20\" fill=\"#FCD116\"/><rect x=\"20.0\" y=\"0\" width=\"10.05\" height=\"20\" fill=\"#CE1126\"/>","hu":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"6.72\" fill=\"#CE2939\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"6.72\" fill=\"#fff\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"6.72\" fill=\"#477050\"/>","cs":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"10.05\" fill=\"#fff\"/><rect x=\"0\" y=\"10.0\" width=\"30\" height=\"10.05\" fill=\"#D7141A\"/><polygon points=\"0,0 15,10 0,20\" fill=\"#11457E\"/>","sv":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#006AA7\"/><rect x=\"9\" y=\"0\" width=\"3.5\" height=\"20\" fill=\"#FECC00\"/><rect x=\"0\" y=\"8.25\" width=\"30\" height=\"3.5\" fill=\"#FECC00\"/>","da":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#C8102E\"/><rect x=\"9\" y=\"0\" width=\"3\" height=\"20\" fill=\"#fff\"/><rect x=\"0\" y=\"8.5\" width=\"30\" height=\"3\" fill=\"#fff\"/>","fi":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#fff\"/><rect x=\"8\" y=\"0\" width=\"4\" height=\"20\" fill=\"#003580\"/><rect x=\"0\" y=\"8\" width=\"30\" height=\"4\" fill=\"#003580\"/>","no":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#BA0C2F\"/><rect x=\"8\" y=\"0\" width=\"6\" height=\"20\" fill=\"#fff\"/><rect x=\"0\" y=\"7\" width=\"30\" height=\"6\" fill=\"#fff\"/><rect x=\"9.5\" y=\"0\" width=\"3\" height=\"20\" fill=\"#00205B\"/><rect x=\"0\" y=\"8.5\" width=\"30\" height=\"3\" fill=\"#00205B\"/>","vi":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#DA251D\"/><polygon points=\"15.00,4.40 16.39,8.68 20.90,8.68 17.25,11.33 18.64,15.62 15.00,12.97 11.36,15.62 12.75,11.33 9.10,8.68 13.61,8.68\" fill=\"#FFFF00\"/>","th":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"3.38\" fill=\"#A51931\"/><rect x=\"0\" y=\"3.33\" width=\"30\" height=\"3.38\" fill=\"#F4F5F8\"/><rect x=\"0\" y=\"6.66\" width=\"30\" height=\"6.73\" fill=\"#2D2A4A\"/><rect x=\"0\" y=\"13.34\" width=\"30\" height=\"3.38\" fill=\"#F4F5F8\"/><rect x=\"0\" y=\"16.67\" width=\"30\" height=\"3.38\" fill=\"#A51931\"/>","he":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#fff\"/><rect x=\"0\" y=\"2.4\" width=\"30\" height=\"2.2\" fill=\"#0038B8\"/><rect x=\"0\" y=\"15.4\" width=\"30\" height=\"2.2\" fill=\"#0038B8\"/><polygon points=\"15,6.3 11.80,11.85 18.20,11.85\" fill=\"none\" stroke=\"#0038B8\" stroke-width=\".8\"/><polygon points=\"15,13.7 11.80,8.15 18.20,8.15\" fill=\"none\" stroke=\"#0038B8\" stroke-width=\".8\"/>","az":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"6.72\" fill=\"#00B5E2\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"6.72\" fill=\"#EF3340\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"6.72\" fill=\"#509E2F\"/><circle cx=\"13.6\" cy=\"10\" r=\"3\" fill=\"#fff\"/><circle cx=\"14.5\" cy=\"10\" r=\"2.4\" fill=\"#EF3340\"/><polygon points=\"17.60,8.60 17.91,9.57 18.93,9.57 18.11,10.17 18.42,11.13 17.60,10.53 16.78,11.13 17.09,10.17 16.27,9.57 17.29,9.57\" fill=\"#fff\"/>","bg":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"6.72\" fill=\"#fff\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"6.72\" fill=\"#00966E\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"6.72\" fill=\"#D62612\"/>","sr":"<rect x=\"0\" y=\"0\" width=\"30\" height=\"6.72\" fill=\"#C6363C\"/><rect x=\"0\" y=\"6.67\" width=\"30\" height=\"6.72\" fill=\"#0C4076\"/><rect x=\"0\" y=\"13.33\" width=\"30\" height=\"6.72\" fill=\"#fff\"/>"};
+  const FLAG_OF = (code) => (FLAGS[code] ? code : (FLAGS[String(code).split('-')[0]] ? String(code).split('-')[0] : ''));
+  function flagEl(code, w, hgt, extra) {
+    const sp = document.createElement('span');
+    const k = FLAG_OF(code);
+    w = w || 20; hgt = hgt || 14;
+    if (!k) { sp.textContent = '\u{1F310}'; return sp; }
+    sp.style.cssText = 'display:inline-flex;flex:none;width:' + w + 'px;height:' + hgt + 'px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.2);vertical-align:middle;' + (extra || '');
+    sp.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" preserveAspectRatio="none" style="width:100%;height:100%;display:block">' + FLAGS[k] + '</svg>';
+    return sp;
+  }
   const LANGS = { tr: 'Türkçe', en: 'English', pt: 'Português', de: 'Deutsch', fr: 'Français', it: 'Italiano', ja: '日本語' };
   const LOCALES = { tr: 'tr-TR', en: 'en-GB', pt: 'pt-BR', de: 'de-DE', fr: 'fr-FR', it: 'it-IT', ja: 'ja-JP' }; // tarih ve saat biçimi
 
   const I18N = {
     tr: {
+      transOn: "Bu kanalda mesajları çevir",
+      transCustom: "Şu dile çevir",
+      transCustomNote: "Varsayılan olarak mesajlar eklentinin (panelin) diline çevrilir. Bu seçenek açılırsa aşağıdaki dillerden birine çevrilir.",
+      transSkip: "Çevrilmeyecek kelimeler",
+      transSkipTip: "Yayıncı adı, oyun adı gibi çevrilmesini istemediğin kelimeleri virgülle yaz. Kanal adı ve yaygın oyun terimleri (Valorant, CS2, LoL vb. ajan, harita, silah, argo) kendiliğinden korunur.",
+      transSkipPh: "örn: valorant, aspas",
+      transNote: "Başka dildeki mesajların altına çeviri satırı eklenir. Çevrilecek metinler Google Translate'e gönderilir.",
+      transTarget: "Çeviri dili",
+      transNA: "Bu sürümde kullanılamıyor",
       newsOpen: "Sürüm notları",
       copy: 'Mesajı kopyala',
       copied: 'Kopyalandı',
@@ -361,6 +384,15 @@
       confirmWipe: '{slug} kanalının tüm kayıtlı mesajları silinsin mi?',
     },
     en: {
+      transOn: "Translate messages in this channel",
+      transCustom: "Translate to chosen language",
+      transCustomNote: "By default, messages are translated into the extension's (panel) language. If this option is on, they are translated into one of the languages below.",
+      transSkip: "Words not to translate",
+      transSkipTip: "Type words you don't want translated, like streamer or game names, separated by commas. The channel name and common game terms (Valorant, CS2, LoL etc. agents, maps, weapons, slang) are protected automatically.",
+      transSkipPh: "e.g. valorant, aspas",
+      transNote: "A translation line is added under messages in other languages. The text to translate is sent to Google Translate.",
+      transTarget: "Translate to",
+      transNA: "Not available in this version",
       newsOpen: "Release notes",
       copy: 'Copy message',
       copied: 'Copied',
@@ -489,6 +521,15 @@
       confirmWipe: 'Delete all saved messages of {slug}?',
     },
     pt: {
+      transOn: "Traduzir mensagens neste canal",
+      transCustom: "Traduzir para idioma escolhido",
+      transCustomNote: "Por padrão, as mensagens são traduzidas para o idioma da extensão (painel). Com esta opção ativada, são traduzidas para um dos idiomas abaixo.",
+      transSkip: "Palavras a não traduzir",
+      transSkipTip: "Escreva, separadas por vírgulas, as palavras que não devem ser traduzidas, como nomes de streamers ou jogos. O nome do canal e termos comuns de jogos (agentes, mapas, armas, gírias de Valorant, CS2, LoL etc.) são protegidos automaticamente.",
+      transSkipPh: "ex.: valorant, aspas",
+      transNote: "Uma linha de tradução é adicionada abaixo das mensagens em outros idiomas. O texto a traduzir é enviado ao Google Tradutor.",
+      transTarget: "Traduzir para",
+      transNA: "Indisponível nesta versão",
       newsOpen: "Notas da versão",
       copy: "Copiar mensagem",
       copied: "Copiado",
@@ -617,6 +658,15 @@
       confirmWipe: "Excluir todas as mensagens salvas de {slug}?",
     },
     de: {
+      transOn: "Nachrichten in diesem Kanal übersetzen",
+      transCustom: "In gewählte Sprache übersetzen",
+      transCustomNote: "Standardmäßig werden Nachrichten in die Sprache der Erweiterung (des Panels) übersetzt. Ist diese Option aktiv, wird in eine der Sprachen unten übersetzt.",
+      transSkip: "Nicht zu übersetzende Wörter",
+      transSkipTip: "Wörter, die nicht übersetzt werden sollen (z. B. Streamer- oder Spielnamen), durch Kommas getrennt eingeben. Kanalname und gängige Spielbegriffe (Agenten, Maps, Waffen, Slang aus Valorant, CS2, LoL usw.) werden automatisch geschützt.",
+      transSkipPh: "z. B. valorant, aspas",
+      transNote: "Unter Nachrichten in anderen Sprachen wird eine Übersetzungszeile eingefügt. Der Text wird an Google Übersetzer gesendet.",
+      transTarget: "Übersetzen nach",
+      transNA: "In dieser Version nicht verfügbar",
       newsOpen: "Versionshinweise",
       copy: "Nachricht kopieren",
       copied: "Kopiert",
@@ -745,6 +795,15 @@
       confirmWipe: "Alle gespeicherten Nachrichten von {slug} löschen?",
     },
     fr: {
+      transOn: "Traduire les messages sur cette chaîne",
+      transCustom: "Traduire vers la langue choisie",
+      transCustomNote: "Par défaut, les messages sont traduits dans la langue de l'extension (du panneau). Si cette option est activée, ils sont traduits dans l'une des langues ci-dessous.",
+      transSkip: "Mots à ne pas traduire",
+      transSkipTip: "Saisissez, séparés par des virgules, les mots à ne pas traduire, comme les noms de streamers ou de jeux. Le nom de la chaîne et les termes de jeu courants (agents, cartes, armes, argot de Valorant, CS2, LoL, etc.) sont protégés automatiquement.",
+      transSkipPh: "ex. : valorant, aspas",
+      transNote: "Une ligne de traduction est ajoutée sous les messages dans d'autres langues. Le texte à traduire est envoyé à Google Traduction.",
+      transTarget: "Traduire en",
+      transNA: "Indisponible dans cette version",
       newsOpen: "Notes de version",
       copy: "Copier le message",
       copied: "Copié",
@@ -873,6 +932,15 @@
       confirmWipe: "Supprimer tous les messages enregistrés de {slug} ?",
     },
     it: {
+      transOn: "Traduci i messaggi in questo canale",
+      transCustom: "Traduci nella lingua scelta",
+      transCustomNote: "Per impostazione predefinita, i messaggi vengono tradotti nella lingua dell'estensione (del pannello). Se questa opzione è attiva, vengono tradotti in una delle lingue qui sotto.",
+      transSkip: "Parole da non tradurre",
+      transSkipTip: "Scrivi, separate da virgole, le parole da non tradurre, come nomi di streamer o giochi. Il nome del canale e i termini di gioco comuni (agenti, mappe, armi, gergo di Valorant, CS2, LoL ecc.) sono protetti automaticamente.",
+      transSkipPh: "es.: valorant, aspas",
+      transNote: "Sotto i messaggi in altre lingue viene aggiunta una riga di traduzione. Il testo da tradurre viene inviato a Google Traduttore.",
+      transTarget: "Traduci in",
+      transNA: "Non disponibile in questa versione",
       newsOpen: "Note di rilascio",
       copy: "Copia messaggio",
       copied: "Copiato",
@@ -1001,6 +1069,15 @@
       confirmWipe: "Eliminare tutti i messaggi salvati di {slug}?",
     },
     ja: {
+      transOn: "このチャンネルでメッセージを翻訳",
+      transCustom: "選んだ言語に翻訳",
+      transCustomNote: "既定では、メッセージは拡張機能（パネル）の言語に翻訳されます。このオプションをオンにすると、下の言語のいずれかに翻訳されます。",
+      transSkip: "翻訳しない単語",
+      transSkipTip: "配信者名やゲーム名など、翻訳したくない単語をカンマ区切りで入力してください。チャンネル名と一般的なゲーム用語(Valorant、CS2、LoLなどのエージェント・マップ・武器・スラング)は自動的に保護されます。",
+      transSkipPh: "例: valorant, aspas",
+      transNote: "他の言語のメッセージの下に翻訳が表示されます。翻訳するテキストはGoogle翻訳に送信されます。",
+      transTarget: "翻訳先",
+      transNA: "このバージョンでは利用できません",
       newsOpen: "リリースノート",
       copy: "メッセージをコピー",
       copied: "コピーしました",
@@ -1386,6 +1463,7 @@
       return;
     }
     if (node.nodeType !== 1) return;
+    if (node.hasAttribute('data-kch-tr')) return; // bizim eklediğimiz çeviri satırı mesajın parçası değil
     const tag = node.tagName;
     if (tag === 'SCRIPT' || tag === 'STYLE' || node instanceof SVGElement) return;
     if (node.classList.contains('seventv-emote-text') || isHidden(node)) return;
@@ -1452,7 +1530,7 @@
   }
 
   // Düğümlerin ekranda görünen metnini döndürür. Görülen emote'ları [ad, resimAdresi] olarak `emotes` dizisine ekler.
-  function visibleText(nodes, emotes) {
+  function visibleText(nodes, emotes, plainBox) {
     const tokens = [];
     nodes.forEach((n) => collect(n, tokens));
 
@@ -1473,14 +1551,18 @@
     }
 
     let out = '';
+    let plain = ''; // sadece yazı (emote adları hariç): çeviri için
     clean.forEach((tk) => {
       if (tk.k === 't') {
         out += tk.v;
+        plain += tk.v;
       } else {
         out += ' ' + (tk.name || '[emote]') + ' ';
+        plain += ' ';
         if (tk.name && tk.src) emotes.push([tk.name, tk.src]);
       }
     });
+    if (plainBox) plainBox.text = plain.replace(/\s+/g, ' ').trim();
     return out.replace(/\s+/g, ' ').trim();
   }
 
@@ -1503,7 +1585,7 @@
   }
 
   // Bir sohbet satırını { name, color, text, reply, emotes, timeLabel } olarak okur (mesaj değilse null)
-  function parseRow(row) {
+  function parseRow(row, forTrans) {
     const btn = row.querySelector(NICK_SEL);
     if (!btn) return null;
 
@@ -1519,17 +1601,18 @@
     const timeLabel = /^\d{1,2}:\d{2}/.test(rawTime) ? rawTime : '';
 
     // Kick'in "Yan Sohbet" penceresindeki satırların saati yoktur. O mesajlar zaten kayıtlı, tekrar kaydetme.
-    if (!timeLabel && row.closest('.z-popover')) return null;
+    if (!timeLabel && row.closest('.z-popover') && !forTrans) return null;
 
     // Mesaj metni: nick satırından SONRA gelen, ekranda görünen her şey
     const emotes = [];
     const kids = Array.prototype.slice.call(block.childNodes);
-    const text = visibleText(kids.slice(kids.indexOf(prefix) + 1), emotes);
+    const pb = {};
+    const text = visibleText(kids.slice(kids.indexOf(prefix) + 1), emotes, pb);
     if (!text) return null;
 
     const reply = readReply(row, emotes);
 
-    return { name, color: btn.style.color || '', text, reply: reply.slice(0, 300), emotes, timeLabel };
+    return { name, color: btn.style.color || '', text, plain: pb.text || '', reply: reply.slice(0, 300), emotes, timeLabel };
   }
 
   // =====================================================================
@@ -1550,7 +1633,7 @@
   let loadStart = Date.now();
   let lastPath = location.pathname;
   function trackPath() {
-    if (location.pathname !== lastPath) { lastPath = location.pathname; loadStart = Date.now(); }
+    if (location.pathname !== lastPath) { lastPath = location.pathname; loadStart = Date.now(); transRefresh(); transSweep(); refreshTransPane(); }
   }
 
   // "16:16" ya da "4:16 PM" -> günün dakikası (okunamazsa -1)
@@ -1715,6 +1798,276 @@
     }
   }
 
+  // =====================================================================
+  // ANLIK ÇEVİRİ (başka dildeki mesajların altına çeviri satırı)
+  // =====================================================================
+  // Mesajın yazı kısmı (emote adları, linkler, @etiketler hariç) Google Translate'in resmi olmayan ucuna gönderilir.
+  // Yanıt mesajın dilini de söyler; mesaj zaten seçili dildeyse satır eklenmez. Varsayılan KAPALI (gizlilik).
+  const TRANSCH_KEY = 'kch_trans_ch';   // kanal -> true (o kanalda çeviri açık)
+  const TRANSTL_KEY = 'kch_transtl';    // { custom: panel dilinden ayrı dil seçilsin mi, lang: seçilen dil }
+  const TRANS_CAN = typeof GM_xmlhttpRequest === 'function';  // eklenti sürümünde bu işlev yok: özellik kapalı kalır
+  // Çevrilebilecek diller (Google kodu -> kendi adı)
+  const TRANS_LANGS = {
+    tr: 'Türkçe', en: 'English', pt: 'Português', de: 'Deutsch', fr: 'Français', it: 'Italiano', ja: '日本語',
+    es: 'Español', ru: 'Русский', ar: 'العربية', ko: '한국어', 'zh-CN': '中文 (简体)', 'zh-TW': '中文 (繁體)', nl: 'Nederlands',
+    pl: 'Polski', uk: 'Українська', id: 'Bahasa Indonesia', hi: 'हिन्दी', fa: 'فارسی', el: 'Ελληνικά', ro: 'Română',
+    hu: 'Magyar', cs: 'Čeština', sv: 'Svenska', da: 'Dansk', fi: 'Suomi', no: 'Norsk', vi: 'Tiếng Việt', th: 'ไทย',
+    he: 'עברית', az: 'Azərbaycanca', bg: 'Български', sr: 'Српски',
+  };
+  prefs.trans = readMap(TRANSCH_KEY);
+  let transCfg = { custom: false, lang: 'en' };
+  try { const v = JSON.parse(GM_getValue(TRANSTL_KEY, '{}')); if (v && typeof v === 'object') transCfg = { custom: !!v.custom, lang: own(TRANS_LANGS, v.lang) ? v.lang : 'en' }; } catch (e) { /* yoksay */ }
+  // Çeviri hedefi: varsayılan panelin dili; "şu dile çevir" açıksa seçilen dil
+  const transTarget = () => (transCfg.custom ? transCfg.lang : lang);
+  const TRANSSKIP_KEY = 'kch_transskip'; // çevrilmeyecek kelimeler (virgülle ayrılmış metin)
+  let transSkipRaw = '';
+  try { transSkipRaw = String(GM_getValue(TRANSSKIP_KEY, '') || ''); } catch (e) { /* yoksay */ }
+  function saveTransSkip(v) {
+    transSkipRaw = String(v || '').slice(0, 500);
+    try { GM_setValue(TRANSSKIP_KEY, transSkipRaw); } catch (e) { /* yoksay */ }
+    transSweep();
+    refreshTransPane();
+  }
+  // Korunacak kelimeler: kanal adı (otomatik) + kullanıcının listesi
+  function transProtectedWords() {
+    const set = new Map();
+    const add = (w) => { w = String(w || '').trim(); if (w.length >= 2 && set.size < 60) set.set(w.toLowerCase(), w); };
+    try {
+      if (!noChannel()) {
+        const slug = channelSlug();
+        add(slug);
+        add(slug.replace(/[_-]+/g, ' '));
+      }
+    } catch (e) { /* yoksay */ }
+    transSkipRaw.split(/[,\n;]+/).forEach(add);
+    return Array.from(set.values()).sort((a, b) => b.length - a.length);
+  }
+  const TRANS_BUILTIN = Array.from(new Set(`valorant,vct,riot games,riot,agent,agents,spike,spike rush,swiftplay,unrated,ascendant,immortal,radiant,radianite,rr,mmr,elo,
+astra,breach,brimstone,chamber,clove,cypher,deadlock,fade,gekko,harbor,iso,jett,kay/o,kayo,killjoy,miks,neon,omen,phoenix,raze,reyna,sage,skye,sova,tejo,veto,viper,vyse,waylay,yoru,
+abyss,ascent,haven,lotus,split,summit,sunset,bind,breeze,icebox,corrode,fracture,pearl,district,kasbah,piazza,drift,glitch,
+vandal,phantom,operator,sheriff,spectre,bulldog,marshal,outlaw,odin,ares,bucky,
+blade storm,tailwind,updraft,cloudburst,boom bot,blast pack,paint shells,showstopper,nanoswarm,poison cloud,toxic screen,snake bite,alarmbot,lockdown,trapwire,cyber cage,spycam,neural theft,barrier orb,slow orb,healing orb,recon dart,shock dart,hunter's fury,orbital strike,
+gg,ggwp,gl,hf,glhf,wp,ez,nt,ns,afk,ult,ults,eco,anti-eco,force buy,half buy,full buy,pistol round,save round,rush,peek,wide peek,shoulder peek,jiggle peek,flick,headshot,one tap,onetap,spray,crosshair placement,clutch,ace,flank,lurk,lurker,entry,entry frag,igl,duelist,initiator,controller,sentinel,smoke,molly,nade,flashbang,plant,defuse,rotate,retake,execute,stack,bait,trade,wallbang,camper,tilt,tilted,smurf,elo boost,boost,boosted,carry,hardstuck,hard stuck,throw,thrower,inting,int,feed,feeder,griefer,ragequit,rage quit,ping,fps,tickrate,tick rate,aimbot,wallhack,wh,cheater,vac,shadowban,matchmaking,premade,solo q,soloq,duo q,scrim,scrims,qualifier,bo1,bo3,bo5,overtime,ot,tactical timeout,comp,ranked,deathmatch,tdm,buff,nerf,meta,esports,e-sports,moba,mmo,mmorpg,rpg,rts,pvp,pve,npc,dlc,lan,fps,
+cs2,csgo,cs:go,counter-strike,counter strike,faceit,esea,premier,wingman,arms race,dust2,dust 2,mirage,inferno,nuke,ancient,anubis,vertigo,overpass,train,cache,cobblestone,italy,office,ak47,ak-47,m4a4,m4a1-s,m4a1s,awp,deagle,desert eagle,usp-s,glock,famas,galil,mp9,mac-10,p90,negev,ssg,scout,tec-9,five-seven,cz75,zeus,ct,global elite,supreme,legendary eagle,dmg,
+league of legends,lol,summoner's rift,aram,jungler,adc,top lane,mid lane,bot lane,baron,nashor,herald,nexus,inhibitor,ignite,smite,gank,ganks,kda,penta,pentakill,quadra,first blood,
+ahri,akali,ashe,aatrox,amumu,annie,caitlyn,camille,darius,diana,draven,ekko,elise,evelynn,ezreal,fiora,galio,garen,gwen,hecarim,irelia,jax,jayce,jhin,jinx,kaisa,katarina,kayle,kayn,kennen,khazix,leblanc,lee sin,leesin,leona,lucian,lulu,lux,malphite,morgana,nami,nasus,nautilus,nidalee,olaf,orianna,pantheon,pyke,qiyana,rakan,renekton,rengar,riven,samira,senna,seraphine,sett,shaco,shen,singed,sion,sivir,soraka,syndra,teemo,thresh,tristana,tryndamere,twisted fate,twitch,udyr,urgot,varus,vayne,veigar,viego,viktor,vladimir,volibear,warwick,xayah,xerath,yasuo,yone,yorick,yuumi,zac,zed,zeri,ziggs,zilean,zoe,zyra,blitzcrank,braum,corki,cassiopeia,fiddlesticks,gangplank,gragas,illaoi,janna,jarvan,karthus,kassadin,kled,lillia,lissandra,maokai,mordekaiser,naafiri,neeko,nilah,nocturne,nunu,ornn,poppy,quinn,rammus,rell,renata,rumble,ryze,sejuani,skarner,smolder,swain,sylas,taliyah,taric,tahm kench,trundle,velkoz,vex,wukong,
+dota,dota 2,roshan,aegis,offlaner,hard support,tinker,invoker,pudge,antimage,anti-mage,sven,juggernaut,phantom assassin,shadow fiend,crystal maiden,lina,rubick,techies,meepo,storm spirit,ember spirit,faceless void,bkb,blink dagger,the international,
+overwatch,ow2,tracer,widowmaker,genji,hanzo,reaper,mercy,lucio,zenyatta,d.va,dva,reinhardt,winston,zarya,roadhog,junkrat,sombra,mei,bastion,torbjorn,symmetra,pharah,moira,brigitte,baptiste,sigma,orisa,doomfist,wrecking ball,sojourn,kiriko,junker queen,ramattra,lifeweaver,illari,mauga,venture,juno,hazard,
+apex,apex legends,wraith,bloodhound,pathfinder,octane,wattson,lifeline,bangalore,caustic,gibraltar,horizon,fuse,valkyrie,seer,mad maggie,newcastle,vantage,catalyst,ballistic,conduit,r99,r-301,peacekeeper,kraber,flatline,prowler,devotion,havoc,spitfire,
+fortnite,battle royale,victory royale,tilted towers,pleasant park,zero build,box fight,v-bucks,vbucks,battle pass,chug jug,sweaty,
+rainbow six,siege,r6,thermite,thatcher,sledge,jager,mozzie,zofia,dokkaebi,vigil,lesion,maestro,alibi,
+rocket league,supersonic legend,grand champion,flip reset,ceiling shot,kickoff,rlcs,
+pubg,chicken dinner,erangel,miramar,sanhok,vikendi,taego,karakin,m416,akm,kar98,awm,m24,mk14,sks,bluezone,blue zone,
+minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of duty,cod,black ops,elden ring,steam,discord,twitch,ubisoft,blizzard`.split(/[,\n]+/).map((w) => w.trim().toLowerCase()).filter((w) => w.length >= 2)));
+  let transReKey = '', transRe = null;
+  const TRANS_TOK = /xq(\d+)x/gi;
+  // Korunacak kelimeleri Google'ın değiştirmeyeceği yer tutucularla (Xq0X ...) değiştirir
+  function transProtect(text) {
+    const user = transProtectedWords();
+    const found = [];
+    const all = Array.from(new Set(user.map((w) => w.toLowerCase()).concat(TRANS_BUILTIN)));
+    const key = all.join('|');
+    if (key !== transReKey) {
+      transReKey = key;
+      const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ +/g, '\\s+');
+      const byLen = all.sort((x, y) => y.length - x.length);
+      const lng = byLen.filter((w) => w.length >= 6).map(esc);   // ek alabilir: valorantta
+      const mid = byLen.filter((w) => w.length >= 4 && w.length < 6).map(esc);   // sadece ' ile ek
+      const sht = byLen.filter((w) => w.length < 4).map(esc);    // ek yok
+      const parts = [];
+      const noCon = "(?!['’](?:t|s|ll|re|ve|d|m)(?![\\p{L}]))";
+      if (lng.length) parts.push('(?:' + lng.join('|') + ')' + noCon + "(?:['’]?\\p{L}{0,4})");
+      if (mid.length) parts.push('(?:' + mid.join('|') + ')' + noCon + "(?:['’]\\p{L}{1,4})?");
+      if (sht.length) parts.push('(?:' + sht.join('|') + ')');
+      try { transRe = new RegExp('(?<![\\p{L}\\p{N}])(?:' + parts.join('|') + ')(?![\\p{L}\\p{N}])', 'giu'); } catch (e) { transRe = null; }
+    }
+    if (!transRe) return { text, found };
+    const out = text.replace(transRe, (m) => { found.push(m); return 'Xq' + (found.length - 1) + 'X'; });
+    return { text: out, found };
+  }
+  function transRestore(text, found) {
+    return text.replace(TRANS_TOK, (m, i) => (found[+i] !== undefined ? found[+i] : '')).replace(/\s+/g, ' ').trim();
+  }
+  let transOn = false;   // bu kanalda açık mı
+  function transRefresh() {
+    let slug = '';
+    try { slug = noChannel() ? '' : channelSlug(); } catch (e) { /* yoksay */ }
+    transOn = TRANS_CAN && !!slug && own(prefs.trans, slug) && !!prefs.trans[slug];
+  }
+  transRefresh();
+  const transCache = new Map();   // "dil|metin" -> { t: çeviri, s: kaynak dil }
+  const transQueue = [];
+  let transBusy = 0;
+  let transSig = new WeakMap();   // satır -> en son işlendiği andaki metin (değişmediyse tekrar okumayız)
+  const transRows = new Set();    // işlenecek satırlar (toplu, kısa gecikmeyle)
+  let transTimer = 0;
+  const isTransNode = (n) => n.nodeType === 1 && n.hasAttribute('data-kch-tr');
+  function transSchedule(rows) {
+    rows.forEach((r) => transRows.add(r));
+    if (transTimer || !transRows.size) return;
+    transTimer = setTimeout(() => {
+      transTimer = 0;
+      const list = Array.from(transRows);
+      transRows.clear();
+      list.forEach(translateRow);
+    }, 150);
+  }
+
+  const transClean = (t) => t.replace(/https?:\/\/\S+/g, ' ').replace(/@\w+/g, ' ').replace(/\s+/g, ' ').trim();
+  const transWorth = (t) => (t.match(/\p{L}/gu) || []).length >= 3 && t[0] !== '!';
+  const transNorm = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+  function transPump() {
+    while (transBusy < 3 && transQueue.length) {
+      const job = transQueue.shift();
+      transBusy++;
+      let done = false;
+      const finish = (res) => { if (done) return; done = true; transBusy--; job.cb(res); transPump(); };
+      try {
+        GM_xmlhttpRequest({
+          method: 'GET',
+          url: 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&dt=t&tl=' + job.tl + '&q=' + encodeURIComponent(job.text),
+          timeout: 8000,
+          onload: (r) => {
+            try {
+              const j = JSON.parse(r.responseText);
+              finish({ t: (j[0] || []).map((x) => x[0]).join(''), s: String(j[2] || '') });
+            } catch (e) { finish(null); }
+          },
+          onerror: () => finish(null),
+          ontimeout: () => finish(null),
+        });
+      } catch (e) { finish(null); }
+    }
+  }
+
+  function transFetch(text, cb) {
+    const tl = transTarget();
+    const key = tl + '|' + text;
+    const hit = transCache.get(key);
+    if (hit) { cb(hit); return; }
+    if (transQueue.length > 40) transQueue.shift().cb(null); // kuyruk dolarsa en eskiyi bırak
+    transQueue.push({ text, tl, cb: (res) => {
+      if (res && res.t) {
+        if (transCache.size > 800) transCache.delete(transCache.keys().next().value);
+        transCache.set(key, res);
+      }
+      cb(res);
+    } });
+    transPump();
+  }
+
+  function rowBlock(row) {
+    const btn = row.querySelector(NICK_SEL);
+    if (!btn) return null;
+    const prefix = btn.closest('div.max-w-full') || (btn.parentElement && btn.parentElement.parentElement);
+    return prefix ? prefix.parentElement : null;
+  }
+
+  function translateRow(row) {
+    try {
+      if (!transOn || !row.isConnected) return;
+      const sig0 = row.textContent;
+      if (transSig.get(row) === sig0) return;   // satır değişmedi
+      transSig.set(row, sig0);
+      const msg = parseRow(row, true);
+      const block = rowBlock(row);
+      if (!msg || !block) return;
+      const plain = transClean(msg.plain || '');
+      const old = block.querySelector(':scope > [data-kch-tr]');
+      const tgt = transTarget();
+      const key = tgt + '|' + plain;
+      const prot = transProtect(plain);
+      if (!plain || !transWorth(prot.text.replace(TRANS_TOK, ' '))) { if (old) old.remove(); return; }
+      if (old && old.getAttribute('data-kch-tr') === key) return;
+      if (old) old.remove();
+      transFetch(prot.text, (res0) => {
+        try {
+          const res = res0 && res0.t ? { t: transRestore(res0.t, prot.found), s: res0.s } : null;
+          if (!transOn || !res || !res.t || !row.isConnected) return;
+          if (res.s && res.s.toLowerCase().split('-')[0] === tgt.toLowerCase().split('-')[0]) return; // zaten hedef dilde
+          if (transNorm(res.t) === transNorm(plain)) return;           // çeviri aynı
+          // Kick listesi satırları yeniden kullanır: satır hâlâ aynı mesajı gösteriyor mu?
+          const cur = parseRow(row, true);
+          const b2 = rowBlock(row);
+          if (!cur || !b2 || transClean(cur.plain || '') !== plain) return;
+          const prev = b2.querySelector(':scope > [data-kch-tr]');
+          if (prev) prev.remove();
+          const el = document.createElement('div');
+          el.setAttribute('data-kch-tr', key);
+          el.appendChild(flagEl(tgt, 15, 10, 'margin:0 5px 1px 0;vertical-align:middle'));
+          el.appendChild(document.createTextNode(res.t));
+          // Sohbet en alttaysa satır uzayınca oradan kaymasın
+          const sc = row.closest('#chatroom-messages');
+          const atBottom = !!sc && sc.scrollHeight - sc.scrollTop - sc.clientHeight < 80;
+          b2.appendChild(el);
+          transSig.set(row, row.textContent);
+          if (atBottom) sc.scrollTop = sc.scrollHeight;
+        } catch (e) { /* yoksay */ }
+      });
+    } catch (e) { /* yoksay */ }
+  }
+
+  function transSweep() {
+    transSig = new WeakMap();
+    if (transOn) document.querySelectorAll(ROW_SEL).forEach(translateRow);
+    else document.querySelectorAll('[data-kch-tr]').forEach((n) => n.remove());
+  }
+
+  function setTrans(on) {
+    if (noChannel()) return;
+    const slug = channelSlug();
+    if (on && TRANS_CAN) prefs.trans[slug] = true; else delete prefs.trans[slug];
+    writeMap(TRANSCH_KEY, prefs.trans);
+    transRefresh();
+    transSweep();
+    refreshTransPane();
+  }
+
+  function saveTransCfg(patch) {
+    transCfg = Object.assign({}, transCfg, patch);
+    try { GM_setValue(TRANSTL_KEY, JSON.stringify(transCfg)); } catch (e) { /* yoksay */ }
+    transSweep();
+    refreshTransPane();
+  }
+
+  function refreshTransPane() {
+    if (!ctrlEl) return;
+    const sw = ctrlEl.querySelector('.kch-sw-trans');
+    if (!sw) return;
+    sw.classList.toggle('kch-off', !transOn);
+    sw.setAttribute('aria-checked', transOn ? 'true' : 'false');
+    sw.disabled = !TRANS_CAN || noChannel();
+    sw.querySelector('b').textContent = tr(transOn ? 'switchOn' : 'switchOff');
+    const sw2 = ctrlEl.querySelector('.kch-sw-tcustom');
+    sw2.setAttribute('aria-checked', transCfg.custom ? 'true' : 'false');
+    sw2.disabled = !TRANS_CAN;
+    const wrap = ctrlEl.querySelector('.kch-tselwrap');
+    wrap.style.display = transCfg.custom ? '' : 'none';
+    const sbtn = wrap.querySelector('.kch-tselbtn');
+    sbtn.textContent = '';
+    sbtn.appendChild(flagEl(transCfg.lang));
+    sbtn.appendChild(document.createTextNode(TRANS_LANGS[transCfg.lang] || transCfg.lang));
+    const chev = document.createElement('span'); chev.className = 'kch-tchev'; chev.textContent = '▾';
+    sbtn.appendChild(chev);
+    wrap.querySelectorAll('.kch-tli').forEach((it) => it.classList.toggle('kch-cur', it.dataset.code === transCfg.lang));
+    if (!transCfg.custom) wrap.querySelector('.kch-tlistbox').style.display = 'none';
+    const q1 = ctrlEl.querySelector('.kch-qt-custom'), q2 = ctrlEl.querySelector('.kch-qt-skip');
+    if (q1) q1.textContent = tr('transCustomNote');
+    if (q2) q2.textContent = tr('transSkipTip');
+    const tin = ctrlEl.querySelector('.kch-transin');
+    if (tin && document.activeElement !== tin) tin.value = transSkipRaw;
+    const tg = ctrlEl.querySelector('.kch-transtgt');
+    if (tg) {
+      tg.textContent = '';
+      if (TRANS_CAN) {
+        tg.appendChild(document.createTextNode(tr('transTarget') + ': '));
+        tg.appendChild(flagEl(transTarget(), 16, 11, 'margin:0 6px 2px 0'));
+        tg.appendChild(document.createTextNode(TRANS_LANGS[transTarget()] || LANGS[transTarget()] || transTarget()));
+      } else tg.textContent = tr('transNA');
+    }
+  }
+
   function markRow(node) {
     if (!(node instanceof Element)) return;
     const r = node.closest(ROW_SEL);
@@ -1730,6 +2083,9 @@
   function startObserver() {
     const observer = new MutationObserver((mutations) => {
       for (const m of mutations) {
+        if (m.type === 'childList' && (m.addedNodes.length || m.removedNodes.length) &&
+          Array.prototype.every.call(m.addedNodes, isTransNode) && Array.prototype.every.call(m.removedNodes, isTransNode)) continue; // sadece çeviri satırı eklendi/silindi
+        if (m.type === 'characterData' && m.target.parentElement && m.target.parentElement.closest('[data-kch-tr]')) continue;
         if (m.type === 'childList') {
           m.addedNodes.forEach(markRowsIn);
           markRow(m.target);
@@ -1737,7 +2093,11 @@
           markRow(m.target.parentElement);
         }
       }
-      if (dirtyRows.size) reconcile();
+      if (dirtyRows.size) {
+        const rows = transOn ? Array.from(dirtyRows) : null;
+        reconcile();
+        if (rows) transSchedule(rows);
+      }
     });
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
@@ -1951,7 +2311,7 @@
     #kch-intro .kch-q:hover .kch-qtip,#kch-intro .kch-q:focus .kch-qtip{display:block}
     #kch-intro .kch-tlangs{display:none;flex-wrap:wrap;gap:6px;margin-top:12px}
     #kch-intro .kch-tip.kch-first .kch-tlangs{display:flex}
-    #kch-intro .kch-tlang{padding:4px 9px;border:1px solid #3a3a3d;border-radius:6px;background:transparent;color:#efeff1;font-size:12px;cursor:pointer}
+    #kch-intro .kch-tlang{display:inline-flex;align-items:center;padding:4px 9px;border:1px solid #3a3a3d;border-radius:6px;background:transparent;color:#efeff1;font-size:12px;cursor:pointer}
     #kch-intro .kch-tlang:hover{border-color:#53fc18}
     #kch-intro .kch-tlang.kch-cur{background:#53fc18;border-color:#53fc18;color:#0b0e0f;font-weight:700}
     #kch-intro .kch-tfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
@@ -1979,6 +2339,27 @@
     .kch-root .kch-tabseg{position:relative}
     .kch-root .kch-segind{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 8px) / 3);border-radius:6px;background:#53fc18;transition:transform .22s ease}
     .kch-root .kch-tabseg[data-sel="fs"] .kch-segind{transform:translateX(calc(100% + 2px))}
+    .kch-root .kch-cb{width:18px;height:18px;flex:none;box-sizing:border-box;border-radius:5px;border:2px solid #6b6b73;background:transparent;padding:0;cursor:pointer;position:relative;transition:background .15s ease,border-color .15s ease}
+    .kch-root .kch-cb:hover{border-color:#adadb8}
+    .kch-root .kch-cb[aria-checked="true"]{background:#53fc18;border-color:#53fc18}
+    .kch-root .kch-cb[aria-checked="true"]::after{content:"";position:absolute;left:50%;top:46%;width:4px;height:8px;margin:-4px 0 0 -2px;box-sizing:content-box;border:solid #0b0e0f;border-width:0 2px 2px 0;transform:rotate(45deg)}
+    .kch-root .kch-cb:disabled{opacity:.4;cursor:not-allowed}
+    .kch-root .kch-q{display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;box-sizing:border-box;border:1.5px solid #53fc18;border-radius:50%;font-size:10px;font-weight:700;color:#53fc18;cursor:help;position:relative}
+    .kch-root .kch-q .kch-qtip{display:none;position:absolute;left:-90px;top:calc(100% + 8px);width:250px;padding:9px 11px;background:#232326;border:1px solid #53fc18;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.6);font-size:12px;font-weight:400;line-height:1.45;color:#efeff1;text-align:left;z-index:5;white-space:normal}
+    .kch-root .kch-q:hover .kch-qtip,.kch-root .kch-q:focus .kch-qtip{display:block}
+    .kch-root .kch-transsel,.kch-root .kch-transin{width:100%;box-sizing:border-box;margin:2px 0;padding:7px 8px;border-radius:8px;border:1px solid #3a3a3d;background:#18181b;color:#efeff1;font:inherit;font-size:13px}
+    .kch-root .kch-transin::placeholder{color:#7d7d85}
+    .kch-root .kch-tselbtn{display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer}
+    .kch-root .kch-tselbtn:hover{border-color:#53fc18}
+    .kch-root .kch-tselbtn .kch-tchev{margin-left:auto;color:#adadb8;font-size:11px}
+    .kch-root .kch-tlistbox{max-height:170px;overflow-y:auto;margin-top:4px;border:1px solid #3a3a3d;border-radius:8px;background:#18181b;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+    .kch-root .kch-tli{display:flex;align-items:center;gap:8px;padding:6px 9px;cursor:pointer;color:#efeff1;font-size:13px}
+    .kch-root .kch-tli:hover{background:#2a2a2e}
+    .kch-root .kch-tli.kch-cur{background:#232326;box-shadow:inset 2px 0 0 #53fc18}
+    .kch-root .kch-flrow{display:inline-flex;align-items:center;gap:8px}
+    .kch-root .kch-transsel option{background:#18181b;color:#efeff1}
+    .kch-root .kch-tabseg[data-sel="trans"] .kch-segind{transform:translateX(calc(200% + 4px))}
+    [data-kch-tr]{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:#9aa0a6;font-style:italic;word-break:break-word}
     .kch-root .kch-tabseg .kch-segbtn{position:relative;z-index:1;transition:color .22s ease;justify-content:center;line-height:1.2}
     .kch-root .kch-tabseg .kch-segbtn.kch-on{background:transparent}
     .kch-root .kch-seglabel{font-size:12px;color:#adadb8;padding:0 2px}
@@ -3202,7 +3583,10 @@
     Object.keys(LANGS).sort((a, b) => (b === lang) - (a === lang)).forEach((code) => {
       const b = h('button', 'kch-uitem' + (code === lang ? ' kch-cur' : ''));
       b.type = 'button';
-      b.appendChild(h('span', '', LANGS[code]));
+      const fr = h('span', 'kch-flrow');
+      fr.appendChild(flagEl(code));
+      fr.appendChild(document.createTextNode(LANGS[code]));
+      b.appendChild(fr);
       b.appendChild(h('span', 'kch-ucount', code === lang ? '✓' : ''));
       b.onclick = () => { setLanguage(code); closeLangWindow(); };
       box.appendChild(b);
@@ -3416,8 +3800,10 @@
     ]);
     const langBox = introEl.querySelector('.kch-tlangs');
     Object.keys(LANGS).forEach((code) => {
-      const b = h('button', 'kch-tlang', LANGS[code]);
+      const b = h('button', 'kch-tlang');
       b.type = 'button';
+      b.appendChild(flagEl(code, 18, 12, 'margin-right:6px'));
+      b.appendChild(document.createTextNode(LANGS[code]));
       b.dataset.code = code;
       b.onclick = () => setLanguage(code);
       langBox.appendChild(b);
@@ -3440,6 +3826,58 @@
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.43.2', [
+      'Diller artık **bayraklı**: arayüz dili, tur ve "Şu dile çevir" listesi. Çeviri satırlarında 🌐 yerine **hedef dilin bayrağı** görünür.',
+      'Çeviri sekmesindeki **?** balonları pencereden taşmaz; yer yoksa yukarı açılır.',
+    ], [
+      'Languages now show **flags**: interface language, tour and the "Translate to chosen language" list. Translated lines show the **target language flag** instead of 🌐.',
+      'The **?** tooltips in the translation tab no longer overflow the window; they open upward when there is no room below.',
+    ]],
+    ['1.43.1', [
+      'Çeviri: **Valorant, CS2, LoL, Dota 2, Overwatch, Apex, Fortnite** vb. oyunların ajan/şampiyon, harita, silah ve argo terimleri (gg, clutch, eco, ace…) artık **kendiliğinden korunur**; "valorantta" gibi ekli yazımlar da dahil.',
+    ], [
+      'Translation: agent/champion, map, weapon and slang terms from **Valorant, CS2, LoL, Dota 2, Overwatch, Apex, Fortnite** and more (gg, clutch, eco, ace…) are now **protected automatically**, including suffixed forms like "valorantta".',
+    ]],
+    ['1.43.0', [
+      'Çeviri: **kanal adı** ve "Çevrilmeyecek kelimeler" listesindeki kelimeler (yayıncı/oyun adı) çevrilmez; yer tutucu (`Xq0X`) ile korunur.',
+      'Kick\'in **Yan Sohbet** penceresindeki mesajlar da çevrilir.',
+      '"Şu dile çevir" açıklaması **?** balonuna taşındı; onay kutusundaki tik ortalandı.',
+    ], [
+      'Translation: the **channel name** and words in the "Words not to translate" list (streamer/game names) are kept as-is using placeholders (`Xq0X`).',
+      'Messages in Kick\'s **Side Chat** window are translated too.',
+      'The "Translate to chosen language" explanation moved into a **?** tooltip; the checkbox tick is centered.',
+    ]],
+    ['1.42.2', [
+      '"Bu kanalda mesajları çevir" yine **ON/OFF anahtarı**; sadece "Şu dile çevir" onay kutusu olarak kaldı.',
+    ], [
+      '"Translate messages in this channel" is an **ON/OFF switch** again; only "Translate to chosen language" stays a checkbox.',
+    ]],
+    ['1.42.1', [
+      'Anlık Çeviri sekmesindeki ON/OFF anahtarları **onay kutusuna** çevrildi; yazıya tıklayınca da kutu değişir.',
+      '"Şu dile çevir" altına açıklama eklendi: varsayılan olarak panelin diline çevrilir, seçenek açılırsa listedeki dillerden birine.',
+    ], [
+      'The ON/OFF switches in the Live translation tab are now **checkboxes**; clicking the label toggles them too.',
+      'Added an explanation under "Translate to chosen language": it translates to the panel language by default, or to a language from the list when enabled.',
+    ]],
+    ['1.42.0', [
+      'Anlık Çeviri artık **kanal bazlı**: her kanalda ayrı açılıp kapanır (`kch_trans_ch`).',
+      '**"Şu dile çevir"** seçeneği: varsayılan kapalı, çeviri panelin diline yapılır. Açınca panel dilinden bağımsız olarak 33 dilden biri seçilir (`kch_transtl`).',
+    ], [
+      'Live translation is now **per channel**: switch it on or off separately in each channel (`kch_trans_ch`).',
+      '**"Translate to chosen language"** option: off by default (translates to the panel language). When on, pick one of 33 languages independent of the panel language (`kch_transtl`).',
+    ]],
+    ['1.41.1', [
+      'Anlık Çeviri: sohbetin **takılması** giderildi. Satırlar toplu ve sadece değiştiyse işlenir, kendi eklediğimiz çeviri satırı yeni bir kayıt/çeviri işini tetiklemez; sohbet en alttaysa satır uzayınca oradan kaymaz.',
+    ], [
+      'Live translation: fixed **stuttering** chat. Rows are processed in batches and only when they changed, our own translation line no longer triggers more work; chat stays pinned to the bottom when a line grows.',
+    ]],
+    ['1.41.0', [
+      '**Anlık Çeviri:** Üçüncü sekmedeki anahtarla açılır; başka dildeki mesajların altına seçili dilde çeviri satırı eklenir (`translate.googleapis.com`). Emote adları, linkler ve @etiketler gönderilmez. Varsayılan kapalı.',
+      'Tampermonkey sürümünde çalışır; Firefox eklentisinde henüz yok.',
+    ], [
+      '**Live translation:** Enable it with the switch in the third tab; messages in other languages get a translation line in the selected language (`translate.googleapis.com`). Emote names, links and @mentions are not sent. Off by default.',
+      'Works in the Tampermonkey version; not yet in the Firefox extension.',
+    ]],
     ['1.40.3', [
       '**Otomatik güncelleme:** Tampermonkey artık yeni sürümleri GitHub\'dan kendisi bulup kurar (`@updateURL` / `@downloadURL`). Bu sürümü bir kere GitHub linkinden kurman yeterli.',
     ], [
@@ -4099,6 +4537,7 @@
     swAll.classList.toggle('kch-off', !all);
     swAll.setAttribute('aria-checked', all ? 'true' : 'false');
     swAll.title = tr(all ? 'clickDisable' : 'clickEnable');
+    refreshTransPane();
     ctrlEl.querySelectorAll('.kch-segbtn[data-fsmode]').forEach((b) => b.classList.toggle('kch-on', b.dataset.fsmode === fsSet.mode));
     ctrlEl.querySelector('.kch-fslabel').textContent = tr(fsSet.mode === 'popup' ? 'fsPopSettings' : 'fsColSettings');
     swAll.querySelector('b').textContent = tr(all ? 'switchOn' : 'switchOff');
@@ -4146,6 +4585,7 @@
     lang = code;
     if (!fromRemote) { try { GM_setValue(LANG_KEY, code); } catch (e) { /* yoksay */ } }
     document.querySelectorAll('.kch-root').forEach(localize);
+    if (!transCfg.custom) transSweep(); // çeviri dili panel dilini izliyor
     if (ctrlEl) { refreshControlWindow(); renderUserResults(); }
     if (introEl) renderIntro();
     renderLangList();
@@ -4199,7 +4639,7 @@
       '<div class="kch-tabbar"><div class="kch-seg kch-tabseg" data-sel="', ctrlTab, '"><i class="kch-segind"></i>',
       '<button type="button" class="kch-segbtn kch-tab" data-tab="history" data-i18n="tabHistory"></button>',
       '<button type="button" class="kch-segbtn kch-tab" data-tab="fs" data-i18n="tabFullscreen"></button>',
-      '<button type="button" class="kch-segbtn" disabled data-i18n-title="fsSoon"><span data-i18n="tabTranslate"></span><i data-i18n="fsSoon"></i></button></div></div>',
+      '<button type="button" class="kch-segbtn kch-tab" data-tab="trans" data-i18n="tabTranslate"></button></div></div>',
       // Sekme 1: chat geçmişi
       '<div class="kch-menu kch-tabpane" data-pane="history">',
       '<div class="kch-trow"><span data-i18n="onThisChannel"></span>',
@@ -4218,6 +4658,18 @@
       '<div class="kch-seg"><button type="button" class="kch-segbtn" data-fsmode="column" data-i18n="fsColumn"></button>',
       '<button type="button" class="kch-segbtn" data-fsmode="popup" data-i18n="fsPopup"></button></div>',
       '<button type="button" class="kch-menu-btn kch-m-fs"><span class="kch-fslabel"></span><span class="kch-mi-ico">', ICON.chevron, '</span></button>',
+      '</div>',
+      // Sekme 3: anlık çeviri
+      '<div class="kch-menu kch-tabpane" data-pane="trans">',
+      '<div class="kch-trow"><span data-i18n="transOn"></span>',
+      '<button type="button" class="kch-switch kch-sw-trans" role="switch" aria-checked="false"><i class="kch-knob"></i><b></b></button></div>',
+      '<div class="kch-trow kch-cbrow"><button type="button" class="kch-cb kch-sw-tcustom" role="checkbox" aria-checked="false"></button>',
+      '<span data-i18n="transCustom"></span><span class="kch-q" tabindex="0">?<span class="kch-qtip kch-qt-custom"></span></span></div>',
+      '<div class="kch-tselwrap" style="display:none"><button type="button" class="kch-transsel kch-tselbtn"></button><div class="kch-tlistbox" style="display:none"></div></div>',
+      '<div class="kch-seglabel kch-transtgt"></div>',
+      '<div class="kch-trow"><span data-i18n="transSkip"></span><span class="kch-q" tabindex="0">?<span class="kch-qtip kch-qt-skip"></span></span></div>',
+      '<input class="kch-transin" data-i18n-ph="transSkipPh" autocomplete="off" spellcheck="false">',
+      '<div class="kch-seglabel" data-i18n="transNote"></div>',
       '</div>',
     ]);
     ctrlEl.dataset.slug = channelSlug();
@@ -4245,6 +4697,49 @@
       renderPanelIfOpen();
     };
     ctrlEl.querySelector('.kch-m-dl').onclick = exportChannel;
+    ctrlEl.querySelector('.kch-sw-trans').onclick = () => setTrans(!transOn);
+    ctrlEl.querySelector('.kch-sw-tcustom').onclick = () => saveTransCfg({ custom: !transCfg.custom });
+    ctrlEl.querySelectorAll('.kch-cbrow').forEach((row) => { // yazıya tıklayınca da kutucuk değişir
+      row.onclick = (e) => { if (!e.target.closest('.kch-cb') && !e.target.closest('.kch-q')) row.querySelector('.kch-cb').click(); };
+      row.style.cursor = 'pointer';
+    });
+    const tbox = ctrlEl.querySelector('.kch-tlistbox');
+    Object.keys(TRANS_LANGS).forEach((code) => {
+      const it = document.createElement('div');
+      it.className = 'kch-tli';
+      it.dataset.code = code;
+      it.appendChild(flagEl(code));
+      it.appendChild(document.createTextNode(TRANS_LANGS[code]));
+      it.onclick = () => { tbox.style.display = 'none'; saveTransCfg({ lang: code }); };
+      tbox.appendChild(it);
+    });
+    ctrlEl.querySelector('.kch-tselbtn').onclick = () => {
+      const open = tbox.style.display === 'none';
+      tbox.style.display = open ? '' : 'none';
+      if (open) { const c = tbox.querySelector('.kch-cur'); if (c) tbox.scrollTop = Math.max(0, c.offsetTop - 60); }
+    };
+    // "?" balonları pencere içinde kalsın: yatayda sığdır, altta yer yoksa yukarı aç
+    ctrlEl.querySelectorAll('.kch-q').forEach((q) => {
+      const fit = () => {
+        const tip = q.querySelector('.kch-qtip');
+        if (!tip) return;
+        const w = ctrlEl.getBoundingClientRect(), r = q.getBoundingClientRect();
+        const tw = Math.min(250, w.width - 16);
+        tip.style.width = tw + 'px';
+        let l = r.left + r.width / 2 - tw / 2;
+        l = Math.max(w.left + 8, Math.min(l, w.right - 8 - tw));
+        tip.style.left = (l - r.left) + 'px';
+        const th = tip.offsetHeight;
+        const below = w.bottom - r.bottom - 8, above = r.top - w.top - 8;
+        if (th <= below || below >= above) { tip.style.top = 'calc(100% + 8px)'; tip.style.bottom = 'auto'; }
+        else { tip.style.top = 'auto'; tip.style.bottom = 'calc(100% + 8px)'; }
+      };
+      q.addEventListener('mouseenter', fit);
+      q.addEventListener('focus', fit);
+    });
+    const tskip = ctrlEl.querySelector('.kch-transin');
+    tskip.onchange = () => saveTransSkip(tskip.value);
+    tskip.onkeydown = (e) => { if (e.key === 'Enter') tskip.blur(); e.stopPropagation(); };
     // Favoriler ve Dil, kontrol penceresinin yerinde ayrı bir pencere olarak açılır
     const openFromCtrl = (open) => () => {
       const r = ctrlEl.getBoundingClientRect();
@@ -4262,7 +4757,7 @@
 
     // Sekmeler: son seçilen sekme hatırlanır
     const showTab = (tab, animate) => {
-      if (animate && tab !== ctrlTab) ctrlEl.dataset.tabdir = tab === 'fs' ? 'r' : 'l'; // sağa/sola kayarak geçer
+      if (animate && tab !== ctrlTab) ctrlEl.dataset.tabdir = ['history', 'fs', 'trans'].indexOf(tab) > ['history', 'fs', 'trans'].indexOf(ctrlTab) ? 'r' : 'l'; // sağa/sola kayarak geçer
       ctrlTab = tab;
       ctrlEl.querySelector('.kch-tabseg').dataset.sel = tab;
       ctrlEl.querySelectorAll('.kch-tab').forEach((b) => b.classList.toggle('kch-on', b.dataset.tab === tab));
@@ -4611,6 +5106,13 @@
     bindUiEvents();
     registerMenu();
     try {
+      GM_addValueChangeListener(TRANSCH_KEY, (name, oldV, newV, remote) => { if (remote) { prefs.trans = readMap(TRANSCH_KEY); transRefresh(); transSweep(); refreshTransPane(); } });
+      GM_addValueChangeListener(TRANSSKIP_KEY, (name, oldV, newV, remote) => { if (remote) { transSkipRaw = String(newV || ''); transSweep(); refreshTransPane(); } });
+      GM_addValueChangeListener(TRANSTL_KEY, (name, oldV, newV, remote) => {
+        if (!remote) return;
+        try { const v = JSON.parse(newV); transCfg = { custom: !!v.custom, lang: own(TRANS_LANGS, v.lang) ? v.lang : 'en' }; } catch (e) { /* yoksay */ }
+        transSweep(); refreshTransPane();
+      });
       GM_addValueChangeListener(ALL_KEY, (name, oldV, newV, remote) => { if (remote) { prefs.all = readMap(ALL_KEY); refreshControlWindow(); } });
       GM_addValueChangeListener(LANG_KEY, (name, oldV, newV, remote) => { if (remote) setLanguage(newV, true); });
     } catch (e) { /* yoksay */ }
