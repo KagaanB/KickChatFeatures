@@ -2,6 +2,11 @@
   <h1>KickChatFeatures</h1>
   <p><strong>A comprehensive toolkit for Kick.com: per-user chat history, reply chains, fullscreen column & liquid-glass pop-up chat, and live message translation.</strong></p>
 
+  <p><a href="README.tr.md">🇹🇷 Türkçe Açıklama</a></p>
+  
+  <h1>KickChatFeatures</h1>
+  <p><strong>A comprehensive toolkit for Kick.com: per-user chat history, reply chains, fullscreen column & liquid-glass pop-up chat, and live message translation.</strong></p>
+
   <p>
     <img src="https://img.shields.io/badge/Version-1.42.2-53fc18?style=flat-square&logo=tampermonkey&logoColor=black" alt="Version">
     <img src="https://img.shields.io/badge/Platform-Kick.com-0b0e0f?style=flat-square" alt="Platform">
