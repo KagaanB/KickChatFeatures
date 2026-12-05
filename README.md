@@ -39,7 +39,7 @@
 * **Column Chat:** Brings the native chat panel beside the video player in fullscreen mode with customizable width (*Narrow, Default, Wide, Max*), side placement (*Left / Right*), and smooth slide animations.
 * **Liquid-Glass Pop-Up Chat:** A floating, translucent glass overlay (`backdrop-filter`) over the fullscreen video with adjustable opacity, blur, preset sizes, corner snapping, and drag/resize locks.
 
-#### 🌐 Live Translation
+#### 🌐 Live Chat Translation
 * **Per-Channel Toggle:** Automatically appends a translated line below foreign-language messages in chat.
 * **33 Target Languages:** Translates into your panel language by default, or choose any of 33 supported languages independently. Emote names, links, and `@mentions` are excluded from translation requests.
 
@@ -83,7 +83,7 @@
 * **Sütun Sohbet:** Tam ekranda sohbeti oynatıcının yanında sütun olarak açar; genişlik (*Dar, Varsayılan, Geniş, Maksimum*), konum (*Sol / Sağ*) ve kayma animasyonlarıyla özelleştirilebilir.
 * **Cam Efektli Pop-Up Sohbet:** Tam ekran videonun üzerinde yarı saydam, bulanık cam (`backdrop-filter`) görünümünde yüzen bir sohbet penceresi sunar; boyut, köşe konumu, saydamlık, bulanıklık ve sürükleme/boyutlandırma kilitleri ayarlanabilir.
 
-#### 🌐 Anlık Çeviri
+#### 🌐 Anlık Chat Çevirisi
 * **Kanal Bazlı Kullanım:** Açık olduğu kanalda yabancı dildeki mesajların altına çeviri satırı ekler.
 * **33 Hedef Dil:** Varsayılan olarak panel diline çevirir; istersen 33 dil arasından bağımsız bir hedef dil seçebilirsin. Emote adları, bağlantılar ve `@etiketler` çeviri isteğine gönderilmez.
 
