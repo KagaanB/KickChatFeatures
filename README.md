@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="assets/logo.png" alt="KickChatFeatures Logo" width="140">
   <h1>KickChatFeatures</h1>
   <p><strong>A comprehensive toolkit for Kick.com: per-user chat history, reply chains, fullscreen column &amp; liquid-glass pop-up chat, and live message translation.</strong></p>
   <p><em>Kick.com için kapsamlı sohbet aracı: kullanıcı bazlı sohbet geçmişi, yanıt zincirleri, tam ekran sütun ve cam efektli pop-up sohbet ile anlık mesaj çevirisi.</em></p>
