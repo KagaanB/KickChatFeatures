@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.45.10
+// @version      1.45.11
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -16,6 +16,7 @@
 // @grant        GM_addValueChangeListener
 // @grant        GM_listValues
 // @grant        GM_xmlhttpRequest
+// @grant        GM_openInTab
 // @connect      translate.googleapis.com
 // @connect      api-free.deepl.com
 // @connect      api.deepl.com
@@ -3867,7 +3868,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       let found = false;
       const say = (k, vars, green) => { txt.removeAttribute('data-i18n'); txt.textContent = tr(k, vars); txt.style.color = green ? '#53fc18' : ''; };
       ub.onclick = () => {
-        if (found) { window.open(UPDATE_URL, '_blank'); say('updWait'); armUpdateReload(); return; }
+        if (found) {
+          if (typeof GM_openInTab === 'function') { try { GM_openInTab(UPDATE_URL, { active: true, insert: true, setParent: true }); } catch (e) { window.open(UPDATE_URL, '_blank'); } }
+          else window.open(UPDATE_URL, '_blank');
+          say('updWait'); armUpdateReload(); return;
+        }
         say('updChecking');
         gReq({ method: 'GET', url: UPDATE_URL + '?t=' + Date.now(), headers: { 'Cache-Control': 'no-cache' } }, (r) => {
           const m = /@version\s+([\d.]+)/.exec(String(r.responseText || ''));
@@ -4158,6 +4163,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.45.11', [
+      '**Güncelleme:** "kur" artık açılır pencere yerine Tampermonkey\'in kendi **sekme açma** komutunu kullanır; kurulum sayfası normal bir sekmede açılır.',
+    ], [
+      '**Update:** "install" now uses Tampermonkey\'s own **open-in-tab** command instead of a pop-up window; the install page opens in a normal tab.',
+    ]],
     ['1.45.10', [
       '**Güncelleme:** "kur"a basıp Tampermonkey sekmesinden yayın sekmesine dönünce sayfa **kendiliğinden yenilenir**, yeni sürüm hemen devreye girer.',
     ], [
