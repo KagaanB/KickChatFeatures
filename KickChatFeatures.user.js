@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.43.2
+// @version      1.45.8
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -17,6 +17,9 @@
 // @grant        GM_listValues
 // @grant        GM_xmlhttpRequest
 // @connect      translate.googleapis.com
+// @connect      api-free.deepl.com
+// @connect      api.deepl.com
+// @connect      raw.githubusercontent.com
 // @run-at       document-idle
 // ==/UserScript==
 
@@ -161,6 +164,8 @@
     chevron: svgIcon('<path d="m9 18 6-6-6-6"/>', 16, 'currentColor', 2),
     back: svgIcon('<path d="m15 18-6-6 6-6"/>', 16, 'currentColor', 2),
     fsChat: svgIcon('<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>', 16, 'currentColor', 2),
+    gear: svgIcon('<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>', 16, 'currentColor', 2),
+    refresh: svgIcon('<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>', 16, 'currentColor', 2),
     search: svgIcon('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>', 16, 'currentColor', 2),
   };
 
@@ -253,7 +258,28 @@
       transSkip: "Çevrilmeyecek kelimeler",
       transSkipTip: "Yayıncı adı, oyun adı gibi çevrilmesini istemediğin kelimeleri virgülle yaz. Kanal adı ve yaygın oyun terimleri (Valorant, CS2, LoL vb. ajan, harita, silah, argo) kendiliğinden korunur.",
       transSkipPh: "örn: valorant, aspas",
-      transNote: "Başka dildeki mesajların altına çeviri satırı eklenir. Çevrilecek metinler Google Translate'e gönderilir.",
+      tourTr1: "Bu kanalda **diğer dillerdeki mesajların altına çeviri** ekler. Her kanal için ayrı açılıp kapanır. Kick'in **Yan Sohbet** penceresinde de çalışır.",
+      tourTr2: "Varsayılan olarak mesajlar **eklentinin diline** çevrilir. Bunu işaretlersen aşağıdan **istediğin bir dili** seçersin.",
+      tourTr3: "Yayıncı adı, oyun adı gibi **çevrilmesini istemediğin kelimeleri** virgülle yaz. Kanal adı, @etiketler ve Valorant, CS2, LoL gibi oyunların yaygın terimleri **kendiliğinden korunur**.",
+      tourTr4: "Çeviriyi hangi servisin yapacağını seçersin: **Google** (varsayılan) ya da kendi anahtarınla **DeepL**. Altındaki satır son çevirinin **çalışıp çalışmadığını** gösterir.",
+      tourLogo: "**Logoya tıkla**, sürüm notlarını (nelerin değiştiğini) görürsün.",
+      tourSUpd: "**Güncellemeleri denetle:** GitHub'daki en son sürüme bakar. Yeni sürüm varsa yazıya tıklayıp kurarsın.",
+      engStatOk: "Son çeviri: {e} ✓",
+      engStatFall: "{e} çalışmadı, Google kullanıldı",
+      engStatFail: "Çeviri alınamadı",
+      engStatNoKey: "DeepL anahtarı yok, Google kullanıldı",
+      engStatNoLang: "DeepL bu dili desteklemiyor, Google kullanıldı",
+      menuSettings: "Ayarlar",
+      tourBSet: "**Ayarlar:** güncellemeleri kontrol etme, yedekleme, dil ve bu rehberi yeniden başlatma burada.",
+      transEngine: "Çeviri motoru",
+      transEngineTip: "Google: varsayılan. DeepL: kendi API anahtarını gir (ücretsiz plan yeter); anahtar yoksa ya da dil desteklenmiyorsa Google kullanılır. Mesajlar seçtiğin servise gönderilir.",
+      transKeyPh: "DeepL API anahtarı (…:fx)",
+      updCheck: "Güncellemeleri denetle",
+      updChecking: "Kontrol ediliyor…",
+      updLatest: "Güncel ✓",
+      updNew: "Yeni sürüm v{v} — kur",
+      updFail: "Kontrol edilemedi",
+      transNote: "Başka dildeki mesajların altına çeviri satırı eklenir. Çevrilecek metinler seçtiğin çeviri servisine gönderilir.",
       transTarget: "Çeviri dili",
       transNA: "Bu sürümde kullanılamıyor",
       newsOpen: "Sürüm notları",
@@ -322,15 +348,15 @@
       tourT3: "Chat Geçmişi'ni Aç/Kapat",
       tourB0: "Kick chat'inde bir **nick'e tıkla**: o kişinin kayıtlı mesajları Kick'in kartının altında açılır. Şimdi paneli kısaca gezelim.",
       tourB1: "Her şey **bu düğmeden** açılır.\n\nYayını tam ekran veya tiyatro modunda izlerken **oynatıcı çubuğunda** bulunur.",
-      tourB2: "Sekmeler: **Chat Geçmişi** ve **Tam Ekran Chat** ayarları. **Anlık Çeviri** yakında geliyor!",
+      tourB2: "Sekmeler: **Chat Geçmişi**, **Tam Ekran Chat** ve **Anlık Çeviri** ayarları.",
       tourB3: "Bulunduğun kanalda chat geçmişini kaydetmeyi açıp kapatır. Kapalıyken **hiçbir şey kaydedilmez**.",
       tourB4: "Varsayılan olarak **sadece senin mesajların** kaydedilir.\n\nDiğer kullanıcıların mesajlarını da kaydetmek için açman gerekir.",
       tourB5: "Bu kanalda kaydedilen mesajları **.txt dosyası** olarak indirir.",
       tourB6: "**Geçmiş panelinde** mesajların yanındaki **★** ile favorilediğin mesajlar, **tüm kanallardan** burada toplanır.",
       tourB7: "Kayıtlı bir kullanıcıyı **nick yazarak** bulur ve mesajlarını gösterir.",
       tourB8: "Sütun chat'in **genişliğini**, **sağ/sol konumunu** ve tam ekranda **otomatik açılmasını** buradan ayarlarsın.",
-      tourB9: "Eklentinin dilini buradan değiştirirsin.",
-      tourB10: "Bu turu istediğin zaman buradan **tekrar başlatabilirsin**.",
+      tourB9: "**Ayarlar → Dil:** eklentinin dilini buradan değiştirirsin.",
+      tourB10: "**Ayarlar → Kısa rehber:** bu turu istediğin zaman **tekrar başlatabilirsin**.",
       tourB11: "Tam ekranda chat'in **nasıl görüneceğini** buradan seçersin.",
       tourB12: "**Sütun chat:** chat, videonun yanında bir sütun olarak açılır.",
       tourB13: "**Pop-up chat:** chat, videonun üstünde yüzen cam gibi bir pencerede açılır.",
@@ -378,7 +404,7 @@
       backupWhy: "Kayıtların yalnızca bu tarayıcıda (Tampermonkey içinde) durur. Bilgisayarı değiştirirsen, format atarsan ya da tarayıcıyı sıfırlarsan silinir. Önceden yedek alıp saklarsan istediğin yerde geri yükleyebilirsin.",
       backupSub: "Tüm kayıtlarını, favorilerini ve ayarlarını bir .json dosyası olarak indirir.",
       restoreSub: "Aldığın yedek dosyasını seçersin, her şey geri gelir. Aynı kanallardaki kayıtların üzerine yazılır.",
-      tourB14: "Kayıtların **sadece bu tarayıcıda** durur. Bilgisayarı değiştirirsen ya da format atarsan **kaybolur**.\n\nBu düğme **yedekleme penceresini** açar.",
+      tourB14: "Kayıtların **sadece bu tarayıcıda** durur. Bilgisayarı değiştirirsen ya da format atarsan **kaybolur**.\n\n**Ayarlar → Yedekleme** penceresini açar.",
       tourB15: "Tüm kayıtlarını, favorilerini ve ayarlarını bir **.json dosyası** olarak indirir. Dosyayı **güvenli bir yerde** sakla (bulut, USB gibi).",
       tourB16: "Yeni bilgisayarda eklentiyi kurup bu düğmeyle **yedek dosyanı seç**: her şey geri gelir. Aynı kanallardaki kayıtların **üzerine yazılır**.",
       confirmWipe: '{slug} kanalının tüm kayıtlı mesajları silinsin mi?',
@@ -390,7 +416,28 @@
       transSkip: "Words not to translate",
       transSkipTip: "Type words you don't want translated, like streamer or game names, separated by commas. The channel name and common game terms (Valorant, CS2, LoL etc. agents, maps, weapons, slang) are protected automatically.",
       transSkipPh: "e.g. valorant, aspas",
-      transNote: "A translation line is added under messages in other languages. The text to translate is sent to Google Translate.",
+      tourTr1: "Adds a **translation under messages in other languages** in this channel. On/off per channel. Also works in Kick's **Side Chat**.",
+      tourTr2: "By default messages are translated into the **extension's language**. Tick this to pick **another language** below.",
+      tourTr3: "Type **words you don't want translated** (streamer or game names), separated by commas. The channel name, @mentions and common terms from Valorant, CS2, LoL etc. are **protected automatically**.",
+      tourTr4: "Pick which service translates: **Google** (default) or **DeepL** with your own key. The line below shows whether the **last translation worked**.",
+      tourLogo: "**Click the logo** to see the release notes (what changed).",
+      tourSUpd: "**Check for updates:** looks at the latest version on GitHub. If there is a new one, click the text to install it.",
+      engStatOk: "Last translation: {e} ✓",
+      engStatFall: "{e} failed, Google was used",
+      engStatFail: "Translation failed",
+      engStatNoKey: "No DeepL key, Google was used",
+      engStatNoLang: "DeepL doesn't support this language, Google was used",
+      menuSettings: "Settings",
+      tourBSet: "**Settings:** update check, backup, language and restarting this tour live here.",
+      transEngine: "Translation engine",
+      transEngineTip: "Google: default. DeepL: enter your own API key (free plan is enough); without a key or for unsupported languages Google is used. Messages are sent to the service you pick.",
+      transKeyPh: "DeepL API key (…:fx)",
+      updCheck: "Check for updates",
+      updChecking: "Checking…",
+      updLatest: "Up to date ✓",
+      updNew: "New version v{v} — install",
+      updFail: "Could not check",
+      transNote: "A translation line is added under messages in other languages. The text to translate is sent to the translation service you pick.",
       transTarget: "Translate to",
       transNA: "Not available in this version",
       newsOpen: "Release notes",
@@ -459,15 +506,15 @@
       tourT3: "Turn Chat History on/off",
       tourB0: "In Kick chat, **click a nick**: that person's saved messages open under Kick's card. Now a quick tour of the panel.",
       tourB1: "Everything opens from **this button**.\n\nWhile watching in fullscreen or theater mode, it's on the **player bar**.",
-      tourB2: "Tabs: **Chat History** and **Fullscreen Chat** settings. **Live Translation** is coming soon!",
+      tourB2: "Tabs: **Chat History**, **Fullscreen Chat** and **Live Translation** settings.",
       tourB3: "Turns saving chat history on or off for the channel you're on. While off, **nothing is saved**.",
       tourB4: "By default **only your own messages** are saved.\n\nTo save other users' messages too, you need to turn this on.",
       tourB5: "Downloads the messages saved in this channel as a **.txt file**.",
       tourB6: "Messages you favorite with the **★** next to them in the history panel are collected here, **from all channels**.",
       tourB7: "Finds a saved user by **typing a nick** and shows their messages.",
       tourB8: "Set the column chat's **width**, **side (right/left)** and **auto-open** in fullscreen here.",
-      tourB9: "Change the extension's language here.",
-      tourB10: "You can **restart this tour** from here any time.",
+      tourB9: "**Settings → Language:** change the extension's language here.",
+      tourB10: "**Settings → Quick guide:** you can **restart this tour** any time.",
       tourB11: "Choose **how chat looks** in fullscreen here.",
       tourB12: "**Column chat:** chat opens as a column beside the video.",
       tourB13: "**Pop-up chat:** chat opens in a floating glass-like window over the video.",
@@ -515,7 +562,7 @@
       backupWhy: "Your records are stored only in this browser (inside Tampermonkey). If you switch computers, reformat, or reset the browser, they are lost. If you keep a backup, you can restore it anywhere.",
       backupSub: "Downloads all your records, favorites and settings as a .json file.",
       restoreSub: "Pick a backup file you saved and everything comes back. Records in the same channels are overwritten.",
-      tourB14: "Your records live **only in this browser**. If you switch computers or reformat, they are **lost**.\n\nThis button opens the **backup window**.",
+      tourB14: "Your records live **only in this browser**. If you switch computers or reformat, they are **lost**.\n\n**Settings → Backup** opens the backup window.",
       tourB15: "Downloads all your records, favorites and settings as a **.json file**. Keep it **somewhere safe** (cloud, USB, etc.).",
       tourB16: "On a new computer, install the extension and **pick your backup file** with this button: everything comes back. Records in the same channels are **overwritten**.",
       confirmWipe: 'Delete all saved messages of {slug}?',
@@ -527,6 +574,27 @@
       transSkip: "Palavras a não traduzir",
       transSkipTip: "Escreva, separadas por vírgulas, as palavras que não devem ser traduzidas, como nomes de streamers ou jogos. O nome do canal e termos comuns de jogos (agentes, mapas, armas, gírias de Valorant, CS2, LoL etc.) são protegidos automaticamente.",
       transSkipPh: "ex.: valorant, aspas",
+      tourTr1: "Adiciona uma **tradução abaixo das mensagens em outros idiomas** neste canal. Liga/desliga por canal. Funciona também no **Chat lateral** da Kick.",
+      tourTr2: "Por padrão as mensagens são traduzidas para o **idioma da extensão**. Marcando isto, você escolhe **outro idioma** abaixo.",
+      tourTr3: "Digite, separadas por vírgulas, as **palavras que não devem ser traduzidas** (nomes de streamers, jogos). O nome do canal, as @menções e termos comuns de Valorant, CS2, LoL etc. são **protegidos automaticamente**.",
+      tourTr4: "Escolha qual serviço traduz: **Google** (padrão) ou **DeepL** com sua própria chave. A linha abaixo mostra se a **última tradução funcionou**.",
+      tourLogo: "**Clique no logo** para ver as notas de versão (o que mudou).",
+      tourSUpd: "**Verificar atualizações:** consulta a versão mais recente no GitHub. Se houver uma nova, clique no texto para instalar.",
+      engStatOk: "Última tradução: {e} ✓",
+      engStatFall: "{e} falhou, o Google foi usado",
+      engStatFail: "Falha na tradução",
+      engStatNoKey: "Sem chave do DeepL, o Google foi usado",
+      engStatNoLang: "O DeepL não suporta este idioma, o Google foi usado",
+      menuSettings: "Configurações",
+      tourBSet: "**Configurações:** verificar atualizações, backup, idioma e reiniciar este guia ficam aqui.",
+      transEngine: "Mecanismo de tradução",
+      transEngineTip: "Google: padrão. DeepL: use sua própria chave de API (o plano gratuito basta); sem chave ou idioma não suportado, usa-se o Google. As mensagens são enviadas ao serviço escolhido.",
+      transKeyPh: "Chave de API do DeepL (…:fx)",
+      updCheck: "Verificar atualizações",
+      updChecking: "Verificando…",
+      updLatest: "Atualizado ✓",
+      updNew: "Nova versão v{v} — instalar",
+      updFail: "Não foi possível verificar",
       transNote: "Uma linha de tradução é adicionada abaixo das mensagens em outros idiomas. O texto a traduzir é enviado ao Google Tradutor.",
       transTarget: "Traduzir para",
       transNA: "Indisponível nesta versão",
@@ -596,15 +664,15 @@
       tourT3: "Ligar/desligar Histórico do chat",
       tourB0: "No chat da Kick, **clique em um nick**: as mensagens salvas dessa pessoa abrem abaixo do cartão da Kick. Agora um tour rápido pelo painel.",
       tourB1: "Tudo abre por **este botão**.\n\nAo assistir em tela cheia ou modo cinema, ele fica na **barra do player**.",
-      tourB2: "Abas: **Histórico do chat** e configurações de **Chat em tela cheia**. **Tradução ao vivo** em breve!",
+      tourB2: "Abas: configurações de **Histórico do chat**, **Chat em tela cheia** e **Tradução ao vivo**.",
       tourB3: "Liga ou desliga o salvamento do histórico do chat no canal em que você está. Desligado, **nada é salvo**.",
       tourB4: "Por padrão, **só as suas mensagens** são salvas.\n\nPara salvar também as mensagens de outros usuários, você precisa ativar isto.",
       tourB5: "Baixa as mensagens salvas neste canal como **arquivo .txt**.",
       tourB6: "As mensagens que você favorita com a **★** ao lado delas no painel de histórico ficam aqui, **de todos os canais**.",
       tourB7: "Encontra um usuário salvo **digitando o nick** e mostra as mensagens dele.",
       tourB8: "Ajuste aqui a **largura**, o **lado (direita/esquerda)** e a **abertura automática** do chat em coluna em tela cheia.",
-      tourB9: "Mude o idioma da extensão aqui.",
-      tourB10: "Você pode **reiniciar este tour** por aqui a qualquer momento.",
+      tourB9: "**Configurações → Idioma:** mude o idioma da extensão aqui.",
+      tourB10: "**Configurações → Guia rápido:** você pode **reiniciar este tour** a qualquer momento.",
       tourB11: "Escolha aqui **como o chat aparece** em tela cheia.",
       tourB12: "**Chat em coluna:** o chat abre como uma coluna ao lado do vídeo.",
       tourB13: "**Chat pop-up:** o chat abre em uma janela flutuante, tipo vidro, sobre o vídeo.",
@@ -652,7 +720,7 @@
       backupWhy: "Seus registros ficam apenas neste navegador (dentro do Tampermonkey). Se você trocar de computador, formatar ou redefinir o navegador, eles são perdidos. Se guardar um backup, poderá restaurá-lo em qualquer lugar.",
       backupSub: "Baixa todos os seus registros, favoritos e configurações como um arquivo .json.",
       restoreSub: "Escolha um arquivo de backup salvo e tudo volta. Os registros dos mesmos canais são sobrescritos.",
-      tourB14: "Seus registros ficam **só neste navegador**. Se você trocar de computador ou formatar, eles **se perdem**.\n\nEste botão abre a **janela de backup**.",
+      tourB14: "Seus registros ficam **apenas neste navegador**. Se trocar de computador ou formatar, eles são **perdidos**.\n\n**Configurações → Backup** abre a janela de backup.",
       tourB15: "Baixa todos os seus registros, favoritos e configurações como um **arquivo .json**. Guarde-o em **local seguro** (nuvem, USB etc.).",
       tourB16: "No computador novo, instale a extensão e **escolha seu arquivo de backup** com este botão: tudo volta. Os registros dos mesmos canais são **sobrescritos**.",
       confirmWipe: "Excluir todas as mensagens salvas de {slug}?",
@@ -664,6 +732,27 @@
       transSkip: "Nicht zu übersetzende Wörter",
       transSkipTip: "Wörter, die nicht übersetzt werden sollen (z. B. Streamer- oder Spielnamen), durch Kommas getrennt eingeben. Kanalname und gängige Spielbegriffe (Agenten, Maps, Waffen, Slang aus Valorant, CS2, LoL usw.) werden automatisch geschützt.",
       transSkipPh: "z. B. valorant, aspas",
+      tourTr1: "Fügt in diesem Kanal **unter Nachrichten in anderen Sprachen eine Übersetzung** ein. Pro Kanal ein-/ausschaltbar. Funktioniert auch im **Seitenchat** von Kick.",
+      tourTr2: "Standardmäßig wird in die **Sprache der Erweiterung** übersetzt. Wenn du das anhakst, wählst du unten **eine andere Sprache**.",
+      tourTr3: "Gib, durch Kommas getrennt, **Wörter ein, die nicht übersetzt werden sollen** (Streamer- oder Spielnamen). Kanalname, @Erwähnungen und gängige Begriffe aus Valorant, CS2, LoL usw. werden **automatisch geschützt**.",
+      tourTr4: "Wähle, welcher Dienst übersetzt: **Google** (Standard) oder **DeepL** mit eigenem Schlüssel. Die Zeile darunter zeigt, ob die **letzte Übersetzung geklappt hat**.",
+      tourLogo: "**Klick aufs Logo**, um die Versionshinweise (was sich geändert hat) zu sehen.",
+      tourSUpd: "**Nach Updates suchen:** prüft die neueste Version auf GitHub. Gibt es eine neue, klickst du auf den Text zum Installieren.",
+      engStatOk: "Letzte Übersetzung: {e} ✓",
+      engStatFall: "{e} fehlgeschlagen, Google wurde genutzt",
+      engStatFail: "Übersetzung fehlgeschlagen",
+      engStatNoKey: "Kein DeepL-Schlüssel, Google wurde genutzt",
+      engStatNoLang: "DeepL unterstützt diese Sprache nicht, Google wurde genutzt",
+      menuSettings: "Einstellungen",
+      tourBSet: "**Einstellungen:** Update-Prüfung, Sicherung, Sprache und Neustart dieser Tour findest du hier.",
+      transEngine: "Übersetzungsdienst",
+      transEngineTip: "Google: Standard. DeepL: eigenen API-Schlüssel eingeben (kostenloser Tarif reicht); ohne Schlüssel oder bei nicht unterstützter Sprache wird Google genutzt. Nachrichten gehen an den gewählten Dienst.",
+      transKeyPh: "DeepL-API-Schlüssel (…:fx)",
+      updCheck: "Nach Updates suchen",
+      updChecking: "Prüfe…",
+      updLatest: "Aktuell ✓",
+      updNew: "Neue Version v{v} — installieren",
+      updFail: "Prüfung fehlgeschlagen",
       transNote: "Unter Nachrichten in anderen Sprachen wird eine Übersetzungszeile eingefügt. Der Text wird an Google Übersetzer gesendet.",
       transTarget: "Übersetzen nach",
       transNA: "In dieser Version nicht verfügbar",
@@ -733,15 +822,15 @@
       tourT3: "Chat-Verlauf ein-/ausschalten",
       tourB0: "Klicke im Kick-Chat **auf einen Nick**: Die gespeicherten Nachrichten der Person öffnen sich unter der Kick-Karte. Jetzt eine kurze Tour durch das Fenster.",
       tourB1: "Alles öffnet sich über **diese Schaltfläche**.\n\nBeim Schauen im Vollbild- oder Kinomodus befindet sie sich in der **Player-Leiste**.",
-      tourB2: "Tabs: **Chat-Verlauf** und Einstellungen für **Vollbild-Chat**. **Live-Übersetzung** kommt bald!",
+      tourB2: "Tabs: Einstellungen für **Chat-Verlauf**, **Vollbild-Chat** und **Live-Übersetzung**.",
       tourB3: "Schaltet das Speichern des Chat-Verlaufs in dem Kanal ein oder aus, in dem du bist. Solange es aus ist, wird **nichts gespeichert**.",
       tourB4: "Standardmäßig werden **nur deine eigenen Nachrichten** gespeichert.\n\nUm auch die Nachrichten anderer Nutzer zu speichern, musst du dies aktivieren.",
       tourB5: "Lädt die in diesem Kanal gespeicherten Nachrichten als **.txt-Datei** herunter.",
       tourB6: "Nachrichten, die du im Verlaufspanel mit dem **★** daneben als Favorit markierst, werden hier gesammelt, **aus allen Kanälen**.",
       tourB7: "Findet einen gespeicherten Nutzer, wenn du **den Nick eingibst**, und zeigt seine Nachrichten.",
       tourB8: "Stelle hier **Breite**, **Seite (rechts/links)** und **automatisches Öffnen** des Spalten-Chats im Vollbild ein.",
-      tourB9: "Hier änderst du die Sprache der Erweiterung.",
-      tourB10: "Du kannst diese Tour hier jederzeit **neu starten**.",
+      tourB9: "**Einstellungen → Sprache:** Hier änderst du die Sprache der Erweiterung.",
+      tourB10: "**Einstellungen → Kurzanleitung:** Du kannst diese Tour jederzeit **neu starten**.",
       tourB11: "Wähle hier, **wie der Chat** im Vollbild **aussieht**.",
       tourB12: "**Spalten-Chat:** Der Chat öffnet sich als Spalte neben dem Video.",
       tourB13: "**Pop-up-Chat:** Der Chat öffnet sich in einem schwebenden, glasartigen Fenster über dem Video.",
@@ -789,7 +878,7 @@
       backupWhy: "Deine Einträge liegen nur in diesem Browser (im Tampermonkey). Wechselst du den Computer, formatierst oder setzt den Browser zurück, gehen sie verloren. Mit einer Sicherung kannst du sie überall wiederherstellen.",
       backupSub: "Lädt alle deine Einträge, Favoriten und Einstellungen als .json-Datei herunter.",
       restoreSub: "Wähle eine gespeicherte Sicherungsdatei, und alles kommt zurück. Einträge in denselben Kanälen werden überschrieben.",
-      tourB14: "Deine Einträge liegen **nur in diesem Browser**. Wechselst du den Computer oder formatierst, **gehen sie verloren**.\n\nDiese Schaltfläche öffnet das **Sicherungsfenster**.",
+      tourB14: "Deine Aufzeichnungen liegen **nur in diesem Browser**. Bei Computerwechsel oder Neuinstallation gehen sie **verloren**.\n\n**Einstellungen → Sicherung** öffnet das Sicherungsfenster.",
       tourB15: "Lädt alle deine Einträge, Favoriten und Einstellungen als **.json-Datei** herunter. Bewahre sie **sicher auf** (Cloud, USB usw.).",
       tourB16: "Installiere die Erweiterung auf dem neuen Computer und **wähle deine Sicherungsdatei** mit dieser Schaltfläche: Alles kommt zurück. Einträge in denselben Kanälen werden **überschrieben**.",
       confirmWipe: "Alle gespeicherten Nachrichten von {slug} löschen?",
@@ -801,6 +890,27 @@
       transSkip: "Mots à ne pas traduire",
       transSkipTip: "Saisissez, séparés par des virgules, les mots à ne pas traduire, comme les noms de streamers ou de jeux. Le nom de la chaîne et les termes de jeu courants (agents, cartes, armes, argot de Valorant, CS2, LoL, etc.) sont protégés automatiquement.",
       transSkipPh: "ex. : valorant, aspas",
+      tourTr1: "Ajoute une **traduction sous les messages en d'autres langues** sur cette chaîne. S'active/désactive par chaîne. Fonctionne aussi dans le **chat latéral** de Kick.",
+      tourTr2: "Par défaut, les messages sont traduits dans la **langue de l'extension**. Cochez ceci pour choisir **une autre langue** ci-dessous.",
+      tourTr3: "Saisissez, séparés par des virgules, les **mots à ne pas traduire** (noms de streamers, de jeux). Le nom de la chaîne, les @mentions et les termes courants de Valorant, CS2, LoL, etc. sont **protégés automatiquement**.",
+      tourTr4: "Choisissez le service qui traduit : **Google** (par défaut) ou **DeepL** avec votre propre clé. La ligne en dessous indique si la **dernière traduction a fonctionné**.",
+      tourLogo: "**Cliquez sur le logo** pour voir les notes de version (ce qui a changé).",
+      tourSUpd: "**Vérifier les mises à jour :** consulte la dernière version sur GitHub. S'il y en a une nouvelle, cliquez sur le texte pour l'installer.",
+      engStatOk: "Dernière traduction : {e} ✓",
+      engStatFall: "{e} a échoué, Google a été utilisé",
+      engStatFail: "Échec de la traduction",
+      engStatNoKey: "Pas de clé DeepL, Google a été utilisé",
+      engStatNoLang: "DeepL ne gère pas cette langue, Google a été utilisé",
+      menuSettings: "Réglages",
+      tourBSet: "**Réglages :** vérification des mises à jour, sauvegarde, langue et relance de cette visite sont ici.",
+      transEngine: "Moteur de traduction",
+      transEngineTip: "Google : par défaut. DeepL : saisissez votre propre clé API (l'offre gratuite suffit) ; sans clé ou langue non prise en charge, Google est utilisé. Les messages sont envoyés au service choisi.",
+      transKeyPh: "Clé API DeepL (…:fx)",
+      updCheck: "Vérifier les mises à jour",
+      updChecking: "Vérification…",
+      updLatest: "À jour ✓",
+      updNew: "Nouvelle version v{v} — installer",
+      updFail: "Vérification impossible",
       transNote: "Une ligne de traduction est ajoutée sous les messages dans d'autres langues. Le texte à traduire est envoyé à Google Traduction.",
       transTarget: "Traduire en",
       transNA: "Indisponible dans cette version",
@@ -870,15 +980,15 @@
       tourT3: "Activer/désactiver l’historique du chat",
       tourB0: "Dans le chat Kick, **clique sur un pseudo** : ses messages enregistrés s’ouvrent sous la carte Kick. Voici un tour rapide de la fenêtre.",
       tourB1: "Tout s’ouvre depuis **ce bouton**.\n\nEn regardant en plein écran ou en mode cinéma, il se trouve dans la **barre du lecteur**.",
-      tourB2: "Onglets : **Historique du chat** et réglages du **Chat plein écran**. **Traduction en direct** arrive bientôt !",
+      tourB2: "Onglets : réglages de l'**historique du chat**, du **chat plein écran** et de la **traduction en direct**.",
       tourB3: "Active ou désactive l’enregistrement de l’historique du chat sur la chaîne où tu te trouves. Désactivé, **rien n’est enregistré**.",
       tourB4: "Par défaut, **seuls tes messages** sont enregistrés.\n\nPour enregistrer aussi ceux des autres utilisateurs, tu dois l’activer.",
       tourB5: "Télécharge les messages enregistrés sur cette chaîne en **fichier .txt**.",
       tourB6: "Les messages que tu mets en favori avec l’**★** à côté dans le panneau d’historique sont regroupés ici, **tous canaux confondus**.",
       tourB7: "Retrouve un utilisateur enregistré en **tapant son pseudo** et affiche ses messages.",
       tourB8: "Règle ici la **largeur**, le **côté (droite/gauche)** et l’**ouverture automatique** du chat en colonne en plein écran.",
-      tourB9: "Change ici la langue de l’extension.",
-      tourB10: "Tu peux **relancer cette visite** d’ici à tout moment.",
+      tourB9: "**Réglages → Langue** : changez ici la langue de l'extension.",
+      tourB10: "**Réglages → Guide rapide** : vous pouvez **relancer cette visite** à tout moment.",
       tourB11: "Choisis ici **l’apparence du chat** en plein écran.",
       tourB12: "**Chat en colonne :** le chat s’ouvre en colonne à côté de la vidéo.",
       tourB13: "**Chat pop-up :** le chat s’ouvre dans une fenêtre flottante façon verre au-dessus de la vidéo.",
@@ -926,7 +1036,7 @@
       backupWhy: "Tes données sont stockées uniquement dans ce navigateur (dans Tampermonkey). Si tu changes d’ordinateur, formates ou réinitialises le navigateur, elles sont perdues. Avec une sauvegarde, tu peux les restaurer n’importe où.",
       backupSub: "Télécharge tous tes enregistrements, favoris et réglages dans un fichier .json.",
       restoreSub: "Choisis un fichier de sauvegarde et tout revient. Les entrées des mêmes chaînes sont écrasées.",
-      tourB14: "Tes données restent **uniquement dans ce navigateur**. Si tu changes d’ordinateur ou formates, elles sont **perdues**.\n\nCe bouton ouvre la **fenêtre de sauvegarde**.",
+      tourB14: "Vos enregistrements restent **uniquement dans ce navigateur**. Si vous changez d'ordinateur ou le réinitialisez, ils sont **perdus**.\n\n**Réglages → Sauvegarde** ouvre la fenêtre de sauvegarde.",
       tourB15: "Télécharge tous tes enregistrements, favoris et réglages dans un **fichier .json**. Garde-le **en lieu sûr** (cloud, clé USB, etc.).",
       tourB16: "Sur le nouvel ordinateur, installe l’extension et **choisis ton fichier de sauvegarde** avec ce bouton : tout revient. Les entrées des mêmes chaînes sont **écrasées**.",
       confirmWipe: "Supprimer tous les messages enregistrés de {slug} ?",
@@ -938,6 +1048,27 @@
       transSkip: "Parole da non tradurre",
       transSkipTip: "Scrivi, separate da virgole, le parole da non tradurre, come nomi di streamer o giochi. Il nome del canale e i termini di gioco comuni (agenti, mappe, armi, gergo di Valorant, CS2, LoL ecc.) sono protetti automaticamente.",
       transSkipPh: "es.: valorant, aspas",
+      tourTr1: "Aggiunge una **traduzione sotto i messaggi in altre lingue** su questo canale. Si attiva/disattiva per canale. Funziona anche nella **chat laterale** di Kick.",
+      tourTr2: "Di default i messaggi sono tradotti nella **lingua dell'estensione**. Spuntando questa opzione scegli **un'altra lingua** qui sotto.",
+      tourTr3: "Scrivi, separate da virgole, le **parole da non tradurre** (nomi di streamer o giochi). Nome del canale, @menzioni e termini comuni di Valorant, CS2, LoL ecc. sono **protetti automaticamente**.",
+      tourTr4: "Scegli quale servizio traduce: **Google** (predefinito) o **DeepL** con la tua chiave. La riga sotto mostra se l'**ultima traduzione ha funzionato**.",
+      tourLogo: "**Clicca sul logo** per vedere le note di rilascio (cosa è cambiato).",
+      tourSUpd: "**Controlla aggiornamenti:** guarda l'ultima versione su GitHub. Se ce n'è una nuova, clicca sul testo per installarla.",
+      engStatOk: "Ultima traduzione: {e} ✓",
+      engStatFall: "{e} non ha funzionato, è stato usato Google",
+      engStatFail: "Traduzione non riuscita",
+      engStatNoKey: "Nessuna chiave DeepL, è stato usato Google",
+      engStatNoLang: "DeepL non supporta questa lingua, è stato usato Google",
+      menuSettings: "Impostazioni",
+      tourBSet: "**Impostazioni:** controllo aggiornamenti, backup, lingua e riavvio di questo tour sono qui.",
+      transEngine: "Motore di traduzione",
+      transEngineTip: "Google: predefinito. DeepL: inserisci la tua chiave API (il piano gratuito basta); senza chiave o con lingua non supportata si usa Google. I messaggi vengono inviati al servizio scelto.",
+      transKeyPh: "Chiave API DeepL (…:fx)",
+      updCheck: "Controlla aggiornamenti",
+      updChecking: "Controllo…",
+      updLatest: "Aggiornato ✓",
+      updNew: "Nuova versione v{v} — installa",
+      updFail: "Controllo non riuscito",
       transNote: "Sotto i messaggi in altre lingue viene aggiunta una riga di traduzione. Il testo da tradurre viene inviato a Google Traduttore.",
       transTarget: "Traduci in",
       transNA: "Non disponibile in questa versione",
@@ -1007,15 +1138,15 @@
       tourT3: "Attiva/disattiva Cronologia chat",
       tourB0: "Nella chat di Kick, **clicca su un nick**: i messaggi salvati di quella persona si aprono sotto la scheda di Kick. Ora un breve giro della finestra.",
       tourB1: "Tutto si apre da **questo pulsante**.\n\nGuardando a schermo intero o in modalità cinema, si trova nella **barra del player**.",
-      tourB2: "Schede: **Cronologia chat** e impostazioni della **Chat a schermo intero**. **Traduzione in tempo reale** in arrivo!",
+      tourB2: "Schede: impostazioni di **Cronologia chat**, **Chat a schermo intero** e **Traduzione dal vivo**.",
       tourB3: "Attiva o disattiva il salvataggio della cronologia chat nel canale in cui ti trovi. Se è disattivato, **non viene salvato nulla**.",
       tourB4: "Di default vengono salvati **solo i tuoi messaggi**.\n\nPer salvare anche i messaggi degli altri utenti devi attivarlo.",
       tourB5: "Scarica i messaggi salvati in questo canale come **file .txt**.",
       tourB6: "I messaggi che aggiungi ai preferiti con la **★** accanto nel pannello della cronologia sono raccolti qui, **da tutti i canali**.",
       tourB7: "Trova un utente salvato **scrivendo il nick** e mostra i suoi messaggi.",
       tourB8: "Imposta qui **larghezza**, **lato (destra/sinistra)** e **apertura automatica** della chat a colonna a schermo intero.",
-      tourB9: "Qui cambi la lingua dell’estensione.",
-      tourB10: "Puoi **riavviare questo giro** da qui in qualsiasi momento.",
+      tourB9: "**Impostazioni → Lingua:** cambia qui la lingua dell'estensione.",
+      tourB10: "**Impostazioni → Guida rapida:** puoi **riavviare questo tour** quando vuoi.",
       tourB11: "Scegli qui **come appare la chat** a schermo intero.",
       tourB12: "**Chat a colonna:** la chat si apre come colonna accanto al video.",
       tourB13: "**Chat pop-up:** la chat si apre in una finestra mobile effetto vetro sopra il video.",
@@ -1063,7 +1194,7 @@
       backupWhy: "I tuoi dati sono salvati solo in questo browser (dentro Tampermonkey). Se cambi computer, formatti o reimposti il browser, vanno persi. Con un backup puoi ripristinarli ovunque.",
       backupSub: "Scarica tutti i tuoi dati, preferiti e impostazioni come file .json.",
       restoreSub: "Scegli un file di backup salvato e tutto torna. I dati degli stessi canali vengono sovrascritti.",
-      tourB14: "I tuoi dati restano **solo in questo browser**. Se cambi computer o formatti, **vanno persi**.\n\nQuesto pulsante apre la **finestra di backup**.",
+      tourB14: "I tuoi dati restano **solo in questo browser**. Se cambi computer o lo formatti, vengono **persi**.\n\n**Impostazioni → Backup** apre la finestra di backup.",
       tourB15: "Scarica tutti i tuoi dati, preferiti e impostazioni come **file .json**. Conservalo **in un posto sicuro** (cloud, USB, ecc.).",
       tourB16: "Sul nuovo computer installa l’estensione e **scegli il tuo file di backup** con questo pulsante: tutto torna. I dati degli stessi canali vengono **sovrascritti**.",
       confirmWipe: "Eliminare tutti i messaggi salvati di {slug}?",
@@ -1075,6 +1206,27 @@
       transSkip: "翻訳しない単語",
       transSkipTip: "配信者名やゲーム名など、翻訳したくない単語をカンマ区切りで入力してください。チャンネル名と一般的なゲーム用語(Valorant、CS2、LoLなどのエージェント・マップ・武器・スラング)は自動的に保護されます。",
       transSkipPh: "例: valorant, aspas",
+      tourTr1: "このチャンネルで、**他の言語のメッセージの下に翻訳**を表示します。チャンネルごとにオン/オフできます。Kickの**サイドチャット**でも動作します。",
+      tourTr2: "既定ではメッセージは**拡張機能の言語**に翻訳されます。これにチェックすると、下で**好きな言語**を選べます。",
+      tourTr3: "配信者名やゲーム名など、**翻訳したくない単語**をカンマ区切りで入力します。チャンネル名、@メンション、Valorant・CS2・LoLなどの一般的な用語は**自動的に保護**されます。",
+      tourTr4: "翻訳するサービスを選びます: **Google**(既定)または自分のキーを使う**DeepL**。下の行は**直近の翻訳が成功したか**を示します。",
+      tourLogo: "**ロゴをクリック**すると、リリースノート(変更点)が見られます。",
+      tourSUpd: "**アップデートを確認:** GitHubの最新バージョンを調べます。新しいものがあれば、テキストをクリックしてインストールします。",
+      engStatOk: "直近の翻訳: {e} ✓",
+      engStatFall: "{e} は失敗したため Google を使用しました",
+      engStatFail: "翻訳できませんでした",
+      engStatNoKey: "DeepL キーがないため Google を使用しました",
+      engStatNoLang: "DeepL は この言語に未対応のため Google を使用しました",
+      menuSettings: "設定",
+      tourBSet: "**設定:** アップデート確認、バックアップ、言語、このツアーの再開はここにあります。",
+      transEngine: "翻訳エンジン",
+      transEngineTip: "Google: 既定。DeepL: 自分の API キーを入力(無料プランで十分)。キーがない場合や未対応の言語では Google を使います。メッセージは選んだサービスに送信されます。",
+      transKeyPh: "DeepL APIキー (…:fx)",
+      updCheck: "アップデートを確認",
+      updChecking: "確認中…",
+      updLatest: "最新です ✓",
+      updNew: "新バージョン v{v} — インストール",
+      updFail: "確認できませんでした",
       transNote: "他の言語のメッセージの下に翻訳が表示されます。翻訳するテキストはGoogle翻訳に送信されます。",
       transTarget: "翻訳先",
       transNA: "このバージョンでは利用できません",
@@ -1144,15 +1296,15 @@
       tourT3: "チャット履歴のオン／オフ",
       tourB0: "Kickのチャットで**ニックネームをクリック**すると、その人の保存済みメッセージがKickのカードの下に開きます。では、パネルを簡単にご案内します。",
       tourB1: "すべて**このボタン**から開きます。\n\n全画面またはシアターモードで視聴中は、**プレーヤーバー**にあります。",
-      tourB2: "タブ：**チャット履歴**と**全画面チャット**の設定。**リアルタイム翻訳**は近日公開です！",
+      tourB2: "タブ: **チャット履歴**、**全画面チャット**、**リアルタイム翻訳**の設定です。",
       tourB3: "今いるチャンネルでチャット履歴の保存をオン／オフします。オフの間は**何も保存されません**。",
       tourB4: "デフォルトでは**自分のメッセージだけ**が保存されます。\n\n他のユーザーのメッセージも保存するには、オンにする必要があります。",
       tourB5: "このチャンネルで保存したメッセージを**.txtファイル**でダウンロードします。",
       tourB6: "履歴パネルでメッセージ横の**★**を押してお気に入りにしたものが、**全チャンネル分**ここに集まります。",
       tourB7: "**ニックネームを入力**して保存済みユーザーを探し、メッセージを表示します。",
       tourB8: "全画面での縦列チャットの**幅**、**位置（右／左）**、**自動で開くか**をここで設定します。",
-      tourB9: "ここで拡張機能の言語を変更できます。",
-      tourB10: "このガイドはここからいつでも**やり直せます**。",
+      tourB9: "**設定 → 言語:** 拡張機能の言語をここで変更します。",
+      tourB10: "**設定 → クイックガイド:** このツアーはいつでも**再開**できます。",
       tourB11: "全画面での**チャットの表示形式**をここで選びます。",
       tourB12: "**縦列チャット：**チャットが動画の横に縦列で開きます。",
       tourB13: "**ポップアップチャット：**チャットが動画の上に、ガラスのような浮かぶウィンドウで開きます。",
@@ -1200,7 +1352,7 @@
       backupWhy: "記録はこのブラウザ（Tampermonkey内）にだけ保存されます。パソコンを変えたり、初期化したり、ブラウザをリセットすると失われます。バックアップを取っておけば、どこでも復元できます。",
       backupSub: "すべての記録、お気に入り、設定を.jsonファイルとしてダウンロードします。",
       restoreSub: "保存しておいたバックアップファイルを選ぶと、すべて元に戻ります。同じチャンネルの記録は上書きされます。",
-      tourB14: "記録は**このブラウザにだけ**保存されます。パソコンを変えたり初期化すると**失われます**。\n\nこのボタンで**バックアップ画面**が開きます。",
+      tourB14: "記録は**このブラウザ内だけ**に保存されます。パソコンを替えたり初期化すると**失われます**。\n\n**設定 → バックアップ**でバックアップ画面が開きます。",
       tourB15: "すべての記録、お気に入り、設定を**.jsonファイル**としてダウンロードします。ファイルは**安全な場所**（クラウドやUSBなど）に保管してください。",
       tourB16: "新しいパソコンで拡張機能をインストールし、このボタンで**バックアップファイルを選ぶ**と、すべて元に戻ります。同じチャンネルの記録は**上書き**されます。",
       confirmWipe: "{slug} の保存済みメッセージをすべて削除しますか？",
@@ -1815,8 +1967,18 @@
     he: 'עברית', az: 'Azərbaycanca', bg: 'Български', sr: 'Српски',
   };
   prefs.trans = readMap(TRANSCH_KEY);
-  let transCfg = { custom: false, lang: 'en' };
-  try { const v = JSON.parse(GM_getValue(TRANSTL_KEY, '{}')); if (v && typeof v === 'object') transCfg = { custom: !!v.custom, lang: own(TRANS_LANGS, v.lang) ? v.lang : 'en' }; } catch (e) { /* yoksay */ }
+  const normTransCfg = (v) => ({ custom: !!v.custom, lang: own(TRANS_LANGS, v.lang) ? v.lang : 'en', engine: v.engine === 'deepl' ? 'deepl' : 'google' });
+  let transCfg = { custom: false, lang: 'en', engine: 'google' };
+  try { const v = JSON.parse(GM_getValue(TRANSTL_KEY, '{}')); if (v && typeof v === 'object') transCfg = normTransCfg(v); } catch (e) { /* yoksay */ }
+  const TRANSKEY_KEY = 'kch_transkey'; // DeepL anahtarı (yedeğe girmez)
+  let transKey = '';
+  try { transKey = String(GM_getValue(TRANSKEY_KEY, '') || '').trim(); } catch (e) { /* yoksay */ }
+  function saveTransKey(v) {
+    transKey = String(v || '').trim().slice(0, 100);
+    try { GM_setValue(TRANSKEY_KEY, transKey); } catch (e) { /* yoksay */ }
+    transCache.clear();
+    transSweep();
+  }
   // Çeviri hedefi: varsayılan panelin dili; "şu dile çevir" açıksa seçilen dil
   const transTarget = () => (transCfg.custom ? transCfg.lang : lang);
   const TRANSSKIP_KEY = 'kch_transskip'; // çevrilmeyecek kelimeler (virgülle ayrılmış metin)
@@ -1874,7 +2036,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       const lng = byLen.filter((w) => w.length >= 6).map(esc);   // ek alabilir: valorantta
       const mid = byLen.filter((w) => w.length >= 4 && w.length < 6).map(esc);   // sadece ' ile ek
       const sht = byLen.filter((w) => w.length < 4).map(esc);    // ek yok
-      const parts = [];
+      const parts = ['@[\\p{L}\\p{N}_]+'];
       const noCon = "(?!['’](?:t|s|ll|re|ve|d|m)(?![\\p{L}]))";
       if (lng.length) parts.push('(?:' + lng.join('|') + ')' + noCon + "(?:['’]?\\p{L}{0,4})");
       if (mid.length) parts.push('(?:' + mid.join('|') + ')' + noCon + "(?:['’]\\p{L}{1,4})?");
@@ -1913,9 +2075,69 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     }, 150);
   }
 
-  const transClean = (t) => t.replace(/https?:\/\/\S+/g, ' ').replace(/@\w+/g, ' ').replace(/\s+/g, ' ').trim();
+  const transClean = (t) => t.replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim();
   const transWorth = (t) => (t.match(/\p{L}/gu) || []).length >= 3 && t[0] !== '!';
   const transNorm = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+  // ---- Çeviri motorları: Google (varsayılan), Microsoft Edge (anahtarsız), DeepL (kendi anahtarın). Biri başarısız olursa Google'a düşer.
+  function gReq(opts, ok, fail) {
+    try {
+      GM_xmlhttpRequest(Object.assign({
+        timeout: 8000,
+        onerror: () => fail(),
+        ontimeout: () => fail(),
+        onload: (r) => { try { ok(r); } catch (e) { fail(); } },
+      }, opts));
+    } catch (e) { fail(); }
+  }
+  const engGoogle = (job, done) => gReq({
+    method: 'GET',
+    url: 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&dt=t&tl=' + job.tl + '&q=' + encodeURIComponent(job.text),
+  }, (r) => {
+    const j = JSON.parse(r.responseText);
+    done({ t: (j[0] || []).map((x) => x[0]).join(''), s: String(j[2] || '') });
+  }, () => done(null));
+
+  const DEEPL_OK = ['ar', 'bg', 'cs', 'da', 'de', 'el', 'en', 'es', 'fi', 'fr', 'hu', 'id', 'it', 'ja', 'ko', 'nl', 'no', 'pl', 'pt', 'ro', 'ru', 'sv', 'tr', 'uk', 'zh-CN', 'zh-TW'];
+  const DEEPL_T = { en: 'EN-US', pt: 'PT-BR', 'zh-CN': 'ZH-HANS', 'zh-TW': 'ZH-HANT', no: 'NB' };
+  const engDeepl = (job, done) => {
+    if (!transKey) { job.why = 'nokey'; done(null); return; }
+    if (DEEPL_OK.indexOf(job.tl) < 0) { job.why = 'nolang'; done(null); return; }
+    const host = /:fx$/.test(transKey) ? 'api-free.deepl.com' : 'api.deepl.com';
+    gReq({
+      method: 'POST',
+      url: 'https://' + host + '/v2/translate',
+      headers: { Authorization: 'DeepL-Auth-Key ' + transKey, 'Content-Type': 'application/json' },
+      data: JSON.stringify({ text: [job.text], target_lang: DEEPL_T[job.tl] || job.tl.toUpperCase() }),
+    }, (r) => {
+      const x = ((JSON.parse(r.responseText) || {}).translations || [])[0];
+      done(x ? { t: x.text, s: String(x.detected_source_language || '').toLowerCase() } : null);
+    }, () => done(null));
+  };
+
+  const TRANS_ENGN = { google: 'Google', deepl: 'DeepL' };
+  let transStat = null; // son çevirinin durumu: { k: ok | fall | fail | nokey | nolang, e: motor }
+  function updateEngStat() {
+    if (!ctrlEl) return;
+    const el = ctrlEl.querySelector('.kch-engstat');
+    if (!el) return;
+    if (!transStat) { el.textContent = ''; return; }
+    const key = { ok: 'engStatOk', fall: 'engStatFall', fail: 'engStatFail', nokey: 'engStatNoKey', nolang: 'engStatNoLang' }[transStat.k];
+    el.textContent = tr(key, { e: TRANS_ENGN[transStat.e] });
+    el.style.color = transStat.k === 'ok' ? '#53fc18' : '#f5a623';
+  }
+  function setTransStat(k, e) { transStat = { k, e }; updateEngStat(); }
+  function transRun(job, finish) {
+    const eng = transCfg.engine;
+    const viaGoogle = () => engGoogle(job, (r) => {
+      if (eng === 'google') setTransStat(r && r.t ? 'ok' : 'fail', 'google');
+      else setTransStat(r && r.t ? (job.why || 'fall') : 'fail', eng);
+      finish(r);
+    });
+    const pick = (r) => { if (r && r.t) { setTransStat('ok', eng); finish(r); } else viaGoogle(); };
+    if (eng === 'deepl') engDeepl(job, pick);
+    else viaGoogle();
+  }
 
   function transPump() {
     while (transBusy < 3 && transQueue.length) {
@@ -1923,27 +2145,13 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       transBusy++;
       let done = false;
       const finish = (res) => { if (done) return; done = true; transBusy--; job.cb(res); transPump(); };
-      try {
-        GM_xmlhttpRequest({
-          method: 'GET',
-          url: 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&dt=t&tl=' + job.tl + '&q=' + encodeURIComponent(job.text),
-          timeout: 8000,
-          onload: (r) => {
-            try {
-              const j = JSON.parse(r.responseText);
-              finish({ t: (j[0] || []).map((x) => x[0]).join(''), s: String(j[2] || '') });
-            } catch (e) { finish(null); }
-          },
-          onerror: () => finish(null),
-          ontimeout: () => finish(null),
-        });
-      } catch (e) { finish(null); }
+      try { transRun(job, finish); } catch (e) { finish(null); }
     }
   }
 
   function transFetch(text, cb) {
     const tl = transTarget();
-    const key = tl + '|' + text;
+    const key = transCfg.engine + '|' + tl + '|' + text;
     const hit = transCache.get(key);
     if (hit) { cb(hit); return; }
     if (transQueue.length > 40) transQueue.shift().cb(null); // kuyruk dolarsa en eskiyi bırak
@@ -1976,7 +2184,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       const plain = transClean(msg.plain || '');
       const old = block.querySelector(':scope > [data-kch-tr]');
       const tgt = transTarget();
-      const key = tgt + '|' + plain;
+      const key = transCfg.engine + '|' + tgt + '|' + plain;
       const prot = transProtect(plain);
       if (!plain || !transWorth(prot.text.replace(TRANS_TOK, ' '))) { if (old) old.remove(); return; }
       if (old && old.getAttribute('data-kch-tr') === key) return;
@@ -2025,6 +2233,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   function saveTransCfg(patch) {
+    if (patch.engine && patch.engine !== transCfg.engine) transCache.clear();
     transCfg = Object.assign({}, transCfg, patch);
     try { GM_setValue(TRANSTL_KEY, JSON.stringify(transCfg)); } catch (e) { /* yoksay */ }
     transSweep();
@@ -2055,8 +2264,20 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     const q1 = ctrlEl.querySelector('.kch-qt-custom'), q2 = ctrlEl.querySelector('.kch-qt-skip');
     if (q1) q1.textContent = tr('transCustomNote');
     if (q2) q2.textContent = tr('transSkipTip');
-    const tin = ctrlEl.querySelector('.kch-transin');
+    const tin = ctrlEl.querySelector('.kch-transin:not(.kch-deeplkey)');
     if (tin && document.activeElement !== tin) tin.value = transSkipRaw;
+    const engNames = { google: 'Google', deepl: 'DeepL' };
+    const ebtn = ctrlEl.querySelector('.kch-engbtn');
+    ebtn.textContent = '';
+    ebtn.appendChild(document.createTextNode(engNames[transCfg.engine]));
+    updateEngStat();
+    const echev = document.createElement('span'); echev.className = 'kch-tchev'; echev.textContent = '▾';
+    ebtn.appendChild(echev);
+    ctrlEl.querySelectorAll('.kch-englist .kch-tli').forEach((it) => it.classList.toggle('kch-cur', it.dataset.eng === transCfg.engine));
+    const q3 = ctrlEl.querySelector('.kch-qt-eng');
+    if (q3) q3.textContent = tr('transEngineTip');
+    const dk = ctrlEl.querySelector('.kch-deeplkey');
+    if (dk) { dk.style.display = transCfg.engine === 'deepl' ? '' : 'none'; if (document.activeElement !== dk) dk.value = transKey; }
     const tg = ctrlEl.querySelector('.kch-transtgt');
     if (tg) {
       tg.textContent = '';
@@ -2356,6 +2577,15 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     .kch-root .kch-tli{display:flex;align-items:center;gap:8px;padding:6px 9px;cursor:pointer;color:#efeff1;font-size:13px}
     .kch-root .kch-tli:hover{background:#2a2a2e}
     .kch-root .kch-tli.kch-cur{background:#232326;box-shadow:inset 2px 0 0 #53fc18}
+    .kch-root .kch-tselwrap,.kch-root .kch-engwrap{width:68%}
+    .kch-root .kch-engs{display:flex;gap:6px;margin:3px 0}
+    .kch-root .kch-engcard{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 6px 8px;border:1px solid #3a3a3d;border-radius:9px;background:#18181b;color:#adadb8;font-size:12px;cursor:pointer}
+    .kch-root .kch-engcard:hover{border-color:#53fc18}
+    .kch-root .kch-engcard.kch-on{border-color:#53fc18;background:rgba(83,252,24,.1);color:#efeff1;font-weight:700}
+    .kch-root .kch-engbadge{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#2a2a2e;color:#adadb8;font-size:15px;font-weight:700}
+    .kch-root .kch-engcard.kch-on .kch-engbadge{background:#53fc18;color:#0b0e0f}
+    #kch-settings{width:260px}
+    .kch-root .kch-setbody{padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px}
     .kch-root .kch-flrow{display:inline-flex;align-items:center;gap:8px}
     .kch-root .kch-transsel option{background:#18181b;color:#efeff1}
     .kch-root .kch-tabseg[data-sel="trans"] .kch-segind{transform:translateX(calc(200% + 4px))}
@@ -2856,6 +3086,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     closeControlWindow(); // düğme değişeceği için kontrol penceresi kapanır
     closeFavs();
     closeLangWindow();
+    closeSettings();
     closeFsSettings();
     closeBackup();
     if (introEl) { restoreTourMode(); window.removeEventListener('resize', placeIntro); introEl.remove(); introEl = null; } // tam ekran değişince tur kapanır (görülmüş sayılmaz, tekrar açılır)
@@ -3566,6 +3797,66 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // ---- Dil penceresi (favoriler gibi kontrol penceresinin yerinde açılır; seçince kapanır) ----
+  // ---- Ayarlar penceresi: güncelleme kontrolü, yedekleme, dil, tur, sürüm notları
+  let setEl = null;
+  let fromSettingsRet = null; // Ayarlar'dan açılan pencerede geri → Ayarlar (konum burada saklanır)
+  function closeSettings() {
+    if (!setEl) return;
+    setEl.remove();
+    setEl = null;
+    document.removeEventListener('pointerdown', onSetOutsidePointer, true);
+  }
+  function onSetOutsidePointer(e) {
+    if (setEl && e.target instanceof Node && !setEl.contains(e.target) && !(introEl && introEl.contains(e.target))) closeSettings();
+  }
+  const vnum = (v) => String(v).split('.').map((x) => parseInt(x, 10) || 0);
+  const newerVer = (a, b) => { const x = vnum(a), y = vnum(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+  function openSettingsWindow(rect, up) {
+    closeSettings();
+    fromSettingsRet = null;
+    const canUpd = typeof GM_xmlhttpRequest === 'function';
+    setEl = createWindow('kch-settings', [
+      '<div class="kch-head"><button class="kch-x kch-back" data-i18n-title="back">', ICON.back, '</button>', ICON.gear,
+      '<span class="kch-title kch-plain" data-i18n="menuSettings"></span>',
+      '<button class="kch-x kch-close" data-i18n-title="close">', ICON.close, '</button></div>',
+      '<div class="kch-setbody">',
+      canUpd ? '<button type="button" class="kch-menu-btn kch-s-upd"><span class="kch-updtxt" data-i18n="updCheck"></span><span class="kch-mi-ico">' + ICON.refresh + '</span></button>' : '',
+      '<button type="button" class="kch-menu-btn kch-s-bak"><span data-i18n="backupTitle"></span><span class="kch-mi-ico">', ICON.backup, '</span></button>',
+      '<button type="button" class="kch-menu-btn kch-s-lang"><span data-i18n="menuLang"></span><span class="kch-mi-ico">', ICON.globe, '</span></button>',
+      '<button type="button" class="kch-menu-btn kch-s-tour"><span data-i18n="introHelp"></span><span class="kch-mi-ico">', ICON.help, '</span></button>',
+      '</div>',
+    ], 'kch-anim-' + (up ? 'up' : 'down'));
+    setEl.querySelector('.kch-back').onclick = backToMenu;
+    setEl.querySelector('.kch-close').onclick = closeSettings;
+    placeBeside(setEl, rect, up, 260);
+    const from = (open) => () => {
+      const r = setEl.getBoundingClientRect();
+      const u = setEl.classList.contains('kch-anim-up');
+      closeSettings();
+      open(r, u);
+      fromSettingsRet = { r, u };
+    };
+    setEl.querySelector('.kch-s-bak').onclick = from(openBackupWindow);
+    setEl.querySelector('.kch-s-lang').onclick = from(openLangWindow);
+    setEl.querySelector('.kch-s-tour').onclick = () => { closeSettings(); openIntro(); };
+    const ub = setEl.querySelector('.kch-s-upd');
+    if (ub) {
+      const txt = ub.querySelector('.kch-updtxt');
+      let found = false;
+      const say = (k, vars, green) => { txt.removeAttribute('data-i18n'); txt.textContent = tr(k, vars); txt.style.color = green ? '#53fc18' : ''; };
+      ub.onclick = () => {
+        if (found) { window.open(UPDATE_URL, '_blank'); return; }
+        say('updChecking');
+        gReq({ method: 'GET', url: UPDATE_URL + '?t=' + Date.now(), headers: { 'Cache-Control': 'no-cache' } }, (r) => {
+          const m = /@version\s+([\d.]+)/.exec(String(r.responseText || ''));
+          if (!m) { say('updFail'); return; }
+          if (newerVer(m[1], scriptVersion())) { found = true; say('updNew', { v: m[1] }, true); } else say('updLatest');
+        }, () => say('updFail'));
+      };
+    }
+    document.addEventListener('pointerdown', onSetOutsidePointer, true);
+  }
+
   function closeLangWindow() {
     if (!langEl) return;
     langEl.remove();
@@ -3633,11 +3924,22 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     { title: () => tr('fsColSettings'), body: 'tourB8', ctrl: true, tab: 'fs', mode: 'column', get: tourSel('.kch-m-fs') },
     { title: () => tr('fsPopup'), body: 'tourB13', ctrl: true, tab: 'fs', mode: 'popup', get: paneSel('.kch-seg .kch-segbtn[data-fsmode="popup"]') },
     { title: () => tr('fsPopSettings'), body: 'tourB17', ctrl: true, tab: 'fs', mode: 'popup', get: tourSel('.kch-m-fs') },
-    { title: () => tr('backupTitle'), body: 'tourB14', ctrl: true, get: tourSel('.kch-hbak') },
+    ...(TRANS_CAN ? [
+      { title: () => tr('transOn'), body: 'tourTr1', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-trow') },
+      { title: () => tr('transCustom'), body: 'tourTr2', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-cbrow') },
+      { title: () => tr('transSkip'), body: 'tourTr3', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-transin:not(.kch-deeplkey)') },
+      { title: () => tr('transEngine'), body: 'tourTr4', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-engwrap') },
+    ] : []),
+    // Ayarlar penceresi tur sırasında kendiliğinden açılır; içindekiler tanıtılır, en sonda yedekleme gösterilir
+    { title: () => tr('menuSettings'), body: 'tourBSet', win: 'set', get: () => setEl && setEl.querySelector('.kch-setbody') },
+    ...(typeof GM_xmlhttpRequest === 'function' ? [
+      { title: () => tr('updCheck'), body: 'tourSUpd', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-upd') },
+    ] : []),
+    { title: () => tr('menuLang'), body: 'tourB9', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-lang') },
+    { title: () => tr('introHelp'), body: 'tourB10', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-tour') },
+    { title: () => tr('backupTitle'), body: 'tourB14', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-bak') },
     { title: () => tr('menuBackup'), body: 'tourB15', win: 'bak', get: () => bakEl && bakEl.querySelector('.kch-b-save') },
     { title: () => tr('menuRestore'), body: 'tourB16', win: 'bak', get: () => bakEl && bakEl.querySelector('.kch-b-load') },
-    { title: () => tr('menuLang'), body: 'tourB9', ctrl: true, get: tourSel('.kch-hlang') },
-    { title: () => tr('introHelp'), body: 'tourB10', ctrl: true, get: tourSel('.kch-hintro') },
   ];
 
   let tourOrigMode = null; // tur chat şeklini geçici değiştirir; bitince eskisine döner
@@ -3656,6 +3958,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     introEl.remove();
     introEl = null;
     closeControlWindow();
+    closeSettings();
     closeBackup();
     introSeen = true;
     try { GM_setValue(INTRO_KEY, true); } catch (e) { /* yoksay */ }
@@ -3693,7 +3996,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     spot.style.cssText = 'left:' + (r.left - 4) + 'px;top:' + (r.top - 4) + 'px;width:' + (r.width + 8) + 'px;height:' + (r.height + 8) + 'px';
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-    const boxEl = step.win ? bakEl : (step.ctrl ? ctrlEl : null);
+    const boxEl = step.win === 'set' ? setEl : (step.win ? bakEl : (step.ctrl ? ctrlEl : null));
     const box = boxEl ? boxEl.getBoundingClientRect() : r; // kutunun kaçınacağı alan
     let side;
     if (box.left - gap - tw >= 8) side = 'left';
@@ -3724,19 +4027,26 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     // Gerekli pencere / sekme durumunu hazırla
     if (step.closeCtrl) closeControlWindow();
     let delay = 40;
-    if (step.win === 'bak') { // yedekleme penceresi kontrol penceresinin yerinde açılır
-      if (!bakEl) {
-        if (!ctrlEl) { const a = tourBtn(); if (a) openControlWindow(a); }
-        if (ctrlEl) {
-          const r0 = ctrlEl.getBoundingClientRect();
-          const up0 = ctrlEl.classList.contains('kch-anim-up');
+    const wantWin = step.win || '';
+    if (wantWin) { // Ayarlar / yedekleme penceresi kontrol penceresinin yerinde açılır
+      if ((wantWin === 'set' && !setEl) || (wantWin === 'bak' && !bakEl)) {
+        if (!ctrlEl && !setEl && !bakEl) { const a = tourBtn(); if (a) openControlWindow(a); }
+        const src = setEl || bakEl || ctrlEl;
+        if (src) {
+          const r0 = src.getBoundingClientRect();
+          const up0 = src.classList.contains('kch-anim-up');
           closeControlWindow();
-          openBackupWindow(r0, up0);
+          closeSettings();
+          closeBackup();
+          (wantWin === 'set' ? openSettingsWindow : openBackupWindow)(r0, up0);
           getHost().appendChild(introEl);
           delay = 200;
         }
       }
-    } else if (bakEl) closeBackup();
+    } else {
+      if (bakEl) closeBackup();
+      if (setEl) closeSettings();
+    }
     if (step.ctrl) {
       if (!ctrlEl) {
         const anchor = tourBtn();
@@ -3826,6 +4136,62 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.45.8', [
+      '"Güncellemeleri kontrol et" düğmesinin adı **"Güncellemeleri denetle"** oldu.',
+    ], [
+      'Small wording change in the Turkish interface: the update button is now called "Güncellemeleri denetle".',
+    ]],
+    ['1.45.7', [
+      '**Kısa rehber:** Ayarlar penceresi tur sırasında kendiliğinden açılır; güncelleme kontrolü, dil ve rehber tanıtılır, en sonda yedekleme gösterilir. Logo adımı kaldırıldı.',
+    ], [
+      '**Quick guide:** the Settings window opens by itself during the tour and introduces the update check, language and guide, then shows backup last. The logo step was removed.',
+    ]],
+    ['1.45.6', [
+      '**Kısa rehber** yenilendi: Anlık Çeviri sekmesi (çeviri, dil seçimi, çevrilmeyecek kelimeler, motor), Ayarlar düğmesi ve logoya tıklayınca açılan sürüm notları eklendi; eski "yakında" ve "bu düğme" ifadeleri düzeltildi.',
+    ], [
+      'The **quick guide** was refreshed: it now covers the Live Translation tab (translation, language choice, words not to translate, engine), the Settings button and the release notes opened by clicking the logo; the old "coming soon" and "this button" wording was fixed.',
+    ]],
+    ['1.45.5', [
+      'Microsoft Edge çeviri motoru **kaldırıldı** (kullandığı resmî olmayan adres artık çalışmıyor). Motorlar: Google ve DeepL.',
+    ], [
+      'The Microsoft Edge translation engine was **removed** (the unofficial endpoint it used no longer works). Engines: Google and DeepL.',
+    ]],
+    ['1.45.4', [
+      'Ayarlar penceresinden "Sürüm notları" satırı kaldırıldı; sürüm notlarına yine paneldeki **logoya tıklayarak** ulaşılır.',
+    ], [
+      'The "Release notes" row was removed from Settings; release notes are still opened by **clicking the logo** in the panel.',
+    ]],
+    ['1.45.3', [
+      'Çeviri motoru kutusunun altına **durum satırı**: son çeviri seçilen motorla mı yapıldı, yoksa hata/anahtar eksikliği yüzünden Google\'a mı dönüldü, orada yazar.',
+    ], [
+      'A **status line** under the engine box shows whether the last translation used the selected engine or fell back to Google (error or missing key).',
+    ]],
+    ['1.45.2', [
+      'Ayarlar\'dan açılan pencerelerde (dil, yedekleme) **geri** düğmesi artık Ayarlar\'a döner; çeviri sekmesindeki seçim kutuları daraltıldı.',
+    ], [
+      'In windows opened from Settings (language, backup) the **back** button now returns to Settings; the selection boxes in the translation tab are narrower.',
+    ]],
+    ['1.45.1', [
+      'Çeviri motoru seçimi tek bir **açılır kutu** oldu: kutuda seçili servis yazar, tıklayınca servis listesi açılır.',
+    ], [
+      'The translation engine picker is now a single **dropdown box**: it shows the selected service and opens a list when clicked.',
+    ]],
+    ['1.45.0', [
+      'Başlıktaki dört düğme tek **Ayarlar** (dişli) düğmesinde toplandı: güncelleme kontrolü, yedekleme, dil, tur ve sürüm notları ayrı bir pencerede.',
+      'Çeviri motoru seçimi **kartlara** dönüştü.',
+    ], [
+      'The four header buttons are now one **Settings** (gear) button: update check, backup, language, tour and release notes open in a separate window.',
+      'The translation engine picker is now a set of **cards**.',
+    ]],
+    ['1.44.0', [
+      '**Güncellemeleri kontrol et** düğmesi (başlıkta, yenile simgesi): GitHub\'daki sürümü bakar; yeni sürüm varsa "kur" yazısına tıklayınca Tampermonkey kurar.',
+      'Çeviri: **Çeviri motoru** seçimi — Google, Microsoft Edge (anahtarsız) veya DeepL (kendi API anahtarın). Biri çalışmazsa otomatik Google\'a düşer.',
+      'Çeviri: **@etiketler** artık silinmez, korunarak çevrilir; cümle yapısı bozulmaz.',
+    ], [
+      'New **Check for updates** button (refresh icon in the header): looks up the version on GitHub; if a newer one exists, click the "install" text and Tampermonkey installs it.',
+      'Translation: pick a **translation engine** — Google, Microsoft Edge (keyless) or DeepL (your own API key). If one fails it falls back to Google.',
+      'Translation: **@mentions** are no longer removed; they are protected so the sentence stays intact.',
+    ]],
     ['1.43.2', [
       'Diller artık **bayraklı**: arayüz dili, tur ve "Şu dile çevir" listesi. Çeviri satırlarında 🌐 yerine **hedef dilin bayrağı** görünür.',
       'Çeviri sekmesindeki **?** balonları pencereden taşmaz; yer yoksa yukarı açılır.',
@@ -4632,9 +4998,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   function openControlWindow(anchor) {
     ctrlEl = createWindow('kch-ctrl', [
       '<div class="kch-head"><img class="kch-logo" alt=""><span class="kch-title">KickChatFeatures</span><span class="kch-ver"></span>',
-      '<button class="kch-x kch-hbak" data-i18n-title="backupTitle">', ICON.backup, '</button>',
-      '<button class="kch-x kch-hintro" data-i18n-title="introHelp">', ICON.help, '</button>',
-      '<button class="kch-x kch-hlang" data-i18n-title="menuLang">', ICON.globe, '</button>',
+      '<button class="kch-x kch-hset" data-i18n-title="menuSettings">', ICON.gear, '</button>',
       '<button class="kch-x kch-close" data-i18n-title="close">', ICON.close, '</button></div>',
       '<div class="kch-tabbar"><div class="kch-seg kch-tabseg" data-sel="', ctrlTab, '"><i class="kch-segind"></i>',
       '<button type="button" class="kch-segbtn kch-tab" data-tab="history" data-i18n="tabHistory"></button>',
@@ -4667,6 +5031,10 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       '<span data-i18n="transCustom"></span><span class="kch-q" tabindex="0">?<span class="kch-qtip kch-qt-custom"></span></span></div>',
       '<div class="kch-tselwrap" style="display:none"><button type="button" class="kch-transsel kch-tselbtn"></button><div class="kch-tlistbox" style="display:none"></div></div>',
       '<div class="kch-seglabel kch-transtgt"></div>',
+      '<div class="kch-trow"><span data-i18n="transEngine"></span><span class="kch-q" tabindex="0">?<span class="kch-qtip kch-qt-eng"></span></span></div>',
+      '<div class="kch-engwrap"><button type="button" class="kch-transsel kch-tselbtn kch-engbtn"></button><div class="kch-tlistbox kch-englist" style="display:none"></div></div>',
+      '<div class="kch-seglabel kch-engstat"></div>',
+      '<input class="kch-transin kch-deeplkey" type="password" data-i18n-ph="transKeyPh" autocomplete="off" spellcheck="false" style="display:none">',
       '<div class="kch-trow"><span data-i18n="transSkip"></span><span class="kch-q" tabindex="0">?<span class="kch-qtip kch-qt-skip"></span></span></div>',
       '<input class="kch-transin" data-i18n-ph="transSkipPh" autocomplete="off" spellcheck="false">',
       '<div class="kch-seglabel" data-i18n="transNote"></div>',
@@ -4737,19 +5105,31 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       q.addEventListener('mouseenter', fit);
       q.addEventListener('focus', fit);
     });
-    const tskip = ctrlEl.querySelector('.kch-transin');
+    const engBox = ctrlEl.querySelector('.kch-englist');
+    [['google', 'Google'], ['deepl', 'DeepL']].forEach(([id, name]) => {
+      const it = document.createElement('div');
+      it.className = 'kch-tli';
+      it.dataset.eng = id;
+      it.textContent = name;
+      it.onclick = () => { engBox.style.display = 'none'; saveTransCfg({ engine: id }); };
+      engBox.appendChild(it);
+    });
+    ctrlEl.querySelector('.kch-engbtn').onclick = () => { engBox.style.display = engBox.style.display === 'none' ? '' : 'none'; };
+    const tkey = ctrlEl.querySelector('.kch-deeplkey');
+    tkey.onchange = () => saveTransKey(tkey.value);
+    tkey.onkeydown = (e) => { if (e.key === 'Enter') tkey.blur(); e.stopPropagation(); };
+    const tskip = ctrlEl.querySelector('.kch-transin:not(.kch-deeplkey)');
     tskip.onchange = () => saveTransSkip(tskip.value);
     tskip.onkeydown = (e) => { if (e.key === 'Enter') tskip.blur(); e.stopPropagation(); };
     // Favoriler ve Dil, kontrol penceresinin yerinde ayrı bir pencere olarak açılır
     const openFromCtrl = (open) => () => {
       const r = ctrlEl.getBoundingClientRect();
       const up = ctrlEl.classList.contains('kch-anim-up');
+      fromSettingsRet = null;
       closeControlWindow();
       open(r, up);
     };
-    ctrlEl.querySelector('.kch-hlang').onclick = openFromCtrl(openLangWindow);
-    ctrlEl.querySelector('.kch-hbak').onclick = openFromCtrl(openBackupWindow);
-    ctrlEl.querySelector('.kch-hintro').onclick = () => { closeControlWindow(); openIntro(); };
+    ctrlEl.querySelector('.kch-hset').onclick = openFromCtrl(openSettingsWindow);
     ctrlEl.querySelector('.kch-m-fs').onclick = openFromCtrl(openFsSettings);
     ctrlEl.querySelectorAll('.kch-segbtn[data-fsmode]').forEach((b) => { b.onclick = () => setFsMode(b.dataset.fsmode); });
     ctrlEl.querySelector('.kch-m-fav').onclick = openFromCtrl(openFavs);
@@ -4772,11 +5152,15 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
 
   // Favoriler / Dil / Tam ekran chat ayarları pencerelerinden ana menüye (kontrol penceresine) döner
   function backToMenu() {
+    const toSet = fromSettingsRet;
+    fromSettingsRet = null;
     const anchor = document.getElementById(ctrlAnchorId);
     closeFavs();
     closeLangWindow();
+    closeSettings();
     closeFsSettings();
     closeBackup();
+    if (toSet) { openSettingsWindow(toSet.r, toSet.u); return; }
     if (anchor) openControlWindow(anchor);
   }
 
@@ -4938,6 +5322,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       if (introEl) { closeIntro(); return; }
       if (bakEl) { closeBackup(); return; }
       if (fsSetEl) { closeFsSettings(); return; }
+      if (setEl) { closeSettings(); return; }
       if (langEl) { closeLangWindow(); return; }
       if (favEl) { closeFavs(); return; }
       if (ctrlEl) { closeControlWindow(); return; }
@@ -4948,6 +5333,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // =====================================================================
   // 15. MENÜ KOMUTLARI (Tampermonkey menüsü)
   // =====================================================================
+  const UPDATE_URL = 'https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js';
   const scriptVersion = () => (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) || '';
 
   function debugSnapshot() {
@@ -4980,7 +5366,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // ---- Yedekle / yedekten yükle (ad değişikliği ya da başka bilgisayara taşıma için) ----
-  const BACKUP_SKIP = [LEADER_KEY, INTRO_KEY, VER_KEY]; // geçici / kullanıcıya özel işaretler yedeklenmez
+  const BACKUP_SKIP = [LEADER_KEY, INTRO_KEY, VER_KEY, 'kch_transkey']; // geçici / kullanıcıya özel işaretler yedeklenmez
 
   function backupAll() {
     flush();
@@ -5110,7 +5496,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       GM_addValueChangeListener(TRANSSKIP_KEY, (name, oldV, newV, remote) => { if (remote) { transSkipRaw = String(newV || ''); transSweep(); refreshTransPane(); } });
       GM_addValueChangeListener(TRANSTL_KEY, (name, oldV, newV, remote) => {
         if (!remote) return;
-        try { const v = JSON.parse(newV); transCfg = { custom: !!v.custom, lang: own(TRANS_LANGS, v.lang) ? v.lang : 'en' }; } catch (e) { /* yoksay */ }
+        try { transCfg = normTransCfg(JSON.parse(newV)); } catch (e) { /* yoksay */ }
         transSweep(); refreshTransPane();
       });
       GM_addValueChangeListener(ALL_KEY, (name, oldV, newV, remote) => { if (remote) { prefs.all = readMap(ALL_KEY); refreshControlWindow(); } });
