@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.45.8
+// @version      1.45.9
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -3931,7 +3931,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       { title: () => tr('transEngine'), body: 'tourTr4', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-engwrap') },
     ] : []),
     // Ayarlar penceresi tur sırasında kendiliğinden açılır; içindekiler tanıtılır, en sonda yedekleme gösterilir
-    { title: () => tr('menuSettings'), body: 'tourBSet', win: 'set', get: () => setEl && setEl.querySelector('.kch-setbody') },
+    { title: () => tr('menuSettings'), body: 'tourBSet', ctrl: true, get: tourSel('.kch-hset') }, // önce düğme gösterilir, sonraki adımda pencere açılır
     ...(typeof GM_xmlhttpRequest === 'function' ? [
       { title: () => tr('updCheck'), body: 'tourSUpd', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-upd') },
     ] : []),
@@ -4136,6 +4136,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.45.9', [
+      '**Kısa rehber:** Ayarlar adımı önce **dişli düğmesini** gösterir; pencere bir sonraki adımda açılır.',
+    ], [
+      '**Quick guide:** the Settings step first points at the **gear button**; the window opens on the next step.',
+    ]],
     ['1.45.8', [
       '"Güncellemeleri kontrol et" düğmesinin adı **"Güncellemeleri denetle"** oldu.',
     ], [
