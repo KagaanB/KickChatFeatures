@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.45.9
+// @version      1.45.10
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -264,6 +264,7 @@
       tourTr4: "Çeviriyi hangi servisin yapacağını seçersin: **Google** (varsayılan) ya da kendi anahtarınla **DeepL**. Altındaki satır son çevirinin **çalışıp çalışmadığını** gösterir.",
       tourLogo: "**Logoya tıkla**, sürüm notlarını (nelerin değiştiğini) görürsün.",
       tourSUpd: "**Güncellemeleri denetle:** GitHub'daki en son sürüme bakar. Yeni sürüm varsa yazıya tıklayıp kurarsın.",
+      updWait: "Kurulumdan sonra bu sekmeye dönünce sayfa yenilenecek",
       engStatOk: "Son çeviri: {e} ✓",
       engStatFall: "{e} çalışmadı, Google kullanıldı",
       engStatFail: "Çeviri alınamadı",
@@ -422,6 +423,7 @@
       tourTr4: "Pick which service translates: **Google** (default) or **DeepL** with your own key. The line below shows whether the **last translation worked**.",
       tourLogo: "**Click the logo** to see the release notes (what changed).",
       tourSUpd: "**Check for updates:** looks at the latest version on GitHub. If there is a new one, click the text to install it.",
+      updWait: "After installing, this page reloads when you come back to this tab",
       engStatOk: "Last translation: {e} ✓",
       engStatFall: "{e} failed, Google was used",
       engStatFail: "Translation failed",
@@ -580,6 +582,7 @@
       tourTr4: "Escolha qual serviço traduz: **Google** (padrão) ou **DeepL** com sua própria chave. A linha abaixo mostra se a **última tradução funcionou**.",
       tourLogo: "**Clique no logo** para ver as notas de versão (o que mudou).",
       tourSUpd: "**Verificar atualizações:** consulta a versão mais recente no GitHub. Se houver uma nova, clique no texto para instalar.",
+      updWait: "Depois de instalar, esta página recarrega quando você voltar a esta aba",
       engStatOk: "Última tradução: {e} ✓",
       engStatFall: "{e} falhou, o Google foi usado",
       engStatFail: "Falha na tradução",
@@ -738,6 +741,7 @@
       tourTr4: "Wähle, welcher Dienst übersetzt: **Google** (Standard) oder **DeepL** mit eigenem Schlüssel. Die Zeile darunter zeigt, ob die **letzte Übersetzung geklappt hat**.",
       tourLogo: "**Klick aufs Logo**, um die Versionshinweise (was sich geändert hat) zu sehen.",
       tourSUpd: "**Nach Updates suchen:** prüft die neueste Version auf GitHub. Gibt es eine neue, klickst du auf den Text zum Installieren.",
+      updWait: "Nach der Installation lädt diese Seite neu, sobald du zu diesem Tab zurückkehrst",
       engStatOk: "Letzte Übersetzung: {e} ✓",
       engStatFall: "{e} fehlgeschlagen, Google wurde genutzt",
       engStatFail: "Übersetzung fehlgeschlagen",
@@ -896,6 +900,7 @@
       tourTr4: "Choisissez le service qui traduit : **Google** (par défaut) ou **DeepL** avec votre propre clé. La ligne en dessous indique si la **dernière traduction a fonctionné**.",
       tourLogo: "**Cliquez sur le logo** pour voir les notes de version (ce qui a changé).",
       tourSUpd: "**Vérifier les mises à jour :** consulte la dernière version sur GitHub. S'il y en a une nouvelle, cliquez sur le texte pour l'installer.",
+      updWait: "Après l'installation, cette page se recharge quand vous revenez sur cet onglet",
       engStatOk: "Dernière traduction : {e} ✓",
       engStatFall: "{e} a échoué, Google a été utilisé",
       engStatFail: "Échec de la traduction",
@@ -1054,6 +1059,7 @@
       tourTr4: "Scegli quale servizio traduce: **Google** (predefinito) o **DeepL** con la tua chiave. La riga sotto mostra se l'**ultima traduzione ha funzionato**.",
       tourLogo: "**Clicca sul logo** per vedere le note di rilascio (cosa è cambiato).",
       tourSUpd: "**Controlla aggiornamenti:** guarda l'ultima versione su GitHub. Se ce n'è una nuova, clicca sul testo per installarla.",
+      updWait: "Dopo l'installazione questa pagina si ricarica quando torni a questa scheda",
       engStatOk: "Ultima traduzione: {e} ✓",
       engStatFall: "{e} non ha funzionato, è stato usato Google",
       engStatFail: "Traduzione non riuscita",
@@ -1212,6 +1218,7 @@
       tourTr4: "翻訳するサービスを選びます: **Google**(既定)または自分のキーを使う**DeepL**。下の行は**直近の翻訳が成功したか**を示します。",
       tourLogo: "**ロゴをクリック**すると、リリースノート(変更点)が見られます。",
       tourSUpd: "**アップデートを確認:** GitHubの最新バージョンを調べます。新しいものがあれば、テキストをクリックしてインストールします。",
+      updWait: "インストール後、このタブに戻るとページが再読み込みされます",
       engStatOk: "直近の翻訳: {e} ✓",
       engStatFall: "{e} は失敗したため Google を使用しました",
       engStatFail: "翻訳できませんでした",
@@ -3811,6 +3818,21 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
   const vnum = (v) => String(v).split('.').map((x) => parseInt(x, 10) || 0);
   const newerVer = (a, b) => { const x = vnum(a), y = vnum(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+  // Kur'a basılınca açılan Tampermonkey sekmesinden bu sekmeye dönülünce sayfa yenilenir (yeni sürüm yüklensin)
+  let updArmed = false;
+  function armUpdateReload() {
+    if (updArmed) return;
+    updArmed = true;
+    let wasHidden = document.hidden;
+    const f = () => {
+      if (document.hidden) { wasHidden = true; return; }
+      if (!wasHidden) return;
+      document.removeEventListener('visibilitychange', f);
+      updArmed = false;
+      setTimeout(() => location.reload(), 1200);
+    };
+    document.addEventListener('visibilitychange', f);
+  }
   function openSettingsWindow(rect, up) {
     closeSettings();
     fromSettingsRet = null;
@@ -3845,7 +3867,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       let found = false;
       const say = (k, vars, green) => { txt.removeAttribute('data-i18n'); txt.textContent = tr(k, vars); txt.style.color = green ? '#53fc18' : ''; };
       ub.onclick = () => {
-        if (found) { window.open(UPDATE_URL, '_blank'); return; }
+        if (found) { window.open(UPDATE_URL, '_blank'); say('updWait'); armUpdateReload(); return; }
         say('updChecking');
         gReq({ method: 'GET', url: UPDATE_URL + '?t=' + Date.now(), headers: { 'Cache-Control': 'no-cache' } }, (r) => {
           const m = /@version\s+([\d.]+)/.exec(String(r.responseText || ''));
@@ -4136,6 +4158,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.45.10', [
+      '**Güncelleme:** "kur"a basıp Tampermonkey sekmesinden yayın sekmesine dönünce sayfa **kendiliğinden yenilenir**, yeni sürüm hemen devreye girer.',
+    ], [
+      '**Update:** after clicking "install" and returning from the Tampermonkey tab, the page **reloads by itself** so the new version takes effect right away.',
+    ]],
     ['1.45.9', [
       '**Kısa rehber:** Ayarlar adımı önce **dişli düğmesini** gösterir; pencere bir sonraki adımda açılır.',
     ], [
