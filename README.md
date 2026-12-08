@@ -66,7 +66,6 @@
 
 - **Everything stays in your browser.** Chat logs, favorites and settings are saved in your userscript storage. There is no server of ours and nothing is uploaded.
 - **Live translation** is off by default. When on, only the plain text of incoming messages (no emotes, links or `@mentions`) goes to the service you chose (Google Translate or DeepL). A DeepL key, if you add one, stays in your browser.
-- **Ad Blocker** is off by default. When on, it asks Kick's own public channel API for your stream's playback address, using your normal Kick session. Nothing else is collected or sent.
 - No analytics, no tracking.
 
 ### ❓ Good to know
@@ -124,7 +123,6 @@ Released under the **[GNU GPL v3.0](LICENSE)**. You are free to use, study, modi
 
 - **Her şey tarayıcında kalır.** Sohbet kayıtları, favoriler ve ayarlar userscript depolamasında tutulur. Bize ait bir sunucu yoktur, hiçbir şey yüklenmez.
 - **Anlık çeviri** varsayılan kapalıdır. Açıkken yalnızca gelen mesajların düz metni (emote, bağlantı ve `@etiket` hariç) seçtiğin servise (Google Çeviri veya DeepL) gider. DeepL anahtarı eklersen tarayıcında kalır.
-- **Reklam Engelleyici** varsayılan kapalıdır. Açıkken normal Kick oturumunla Kick'in kendi herkese açık kanal API'sinden yayının oynatma adresini ister. Başka hiçbir şey toplanmaz ya da gönderilmez.
 - Analitik ve izleme yoktur.
 
 ### ❓ Bilmekte fayda var
