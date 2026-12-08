@@ -3,10 +3,13 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.45.11
+// @version      1.47.8
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
+// @copyright    2026, KaganB (https://github.com/KagaanB)
+// @homepageURL  https://github.com/KagaanB/KickChatFeatures
+// @supportURL   https://github.com/KagaanB/KickChatFeatures/issues
 // @icon         data:image/png;base64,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
 // @match        https://kick.com/*
 // @match        https://www.kick.com/*
@@ -17,11 +20,12 @@
 // @grant        GM_listValues
 // @grant        GM_xmlhttpRequest
 // @grant        GM_openInTab
+// @grant        unsafeWindow
 // @connect      translate.googleapis.com
 // @connect      api-free.deepl.com
 // @connect      api.deepl.com
 // @connect      raw.githubusercontent.com
-// @run-at       document-idle
+// @run-at       document-start
 // ==/UserScript==
 
 (function () {
@@ -49,7 +53,8 @@
   const MAX_MSG_PER_USER = 500;     // Bir kullanıcı için saklanacak en fazla mesaj (eklentiyi kullananın kendi hesabı hariç: sınırsız)
   const MAX_USERS = 5000;           // Kanal başına saklanacak en fazla kullanıcı
   const MAX_EMOTES = 3000;          // Kanal başına saklanacak en fazla emote resmi
-  const SAVE_DEBOUNCE_MS = 3000;    // Kaydetme gecikmesi
+  const KB_TAG = 'K\u200bagan\u200bB'; // imza (pencerelerde ve hata ayıklama çıktısında kullanılır)
+  const SAVE_DEBOUNCE_MS = 15000;   // Kaydetme gecikmesi (kanal verisi her seferinde bütün olarak yazıldığı için seyrek tutulur; sayfa gizlenirken/kapanırken hemen kaydedilir)
   const STORAGE_PREFIX = 'kch_v1_'; // Depolama anahtarı öneki
   const CLOSE_ON_OUTSIDE_CLICK = false; // true: sayfada başka bir yere tıklayınca panel kapanır
   const CLOSE_WITH_CARD = false;        // true: Kick'in kartı her kapandığında panel de kapanır (false: sadece kartın ✕ düğmesiyle kapanırsa kapanır)
@@ -166,6 +171,7 @@
     back: svgIcon('<path d="m15 18-6-6 6-6"/>', 16, 'currentColor', 2),
     fsChat: svgIcon('<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>', 16, 'currentColor', 2),
     gear: svgIcon('<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>', 16, 'currentColor', 2),
+    shield: svgIcon('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>', 16, 'currentColor', 2),
     refresh: svgIcon('<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>', 16, 'currentColor', 2),
     search: svgIcon('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>', 16, 'currentColor', 2),
   };
@@ -263,8 +269,19 @@
       tourTr2: "Varsayılan olarak mesajlar **eklentinin diline** çevrilir. Bunu işaretlersen aşağıdan **istediğin bir dili** seçersin.",
       tourTr3: "Yayıncı adı, oyun adı gibi **çevrilmesini istemediğin kelimeleri** virgülle yaz. Kanal adı, @etiketler ve Valorant, CS2, LoL gibi oyunların yaygın terimleri **kendiliğinden korunur**.",
       tourTr4: "Çeviriyi hangi servisin yapacağını seçersin: **Google** (varsayılan) ya da kendi anahtarınla **DeepL**. Altındaki satır son çevirinin **çalışıp çalışmadığını** gösterir.",
-      tourLogo: "**Logoya tıkla**, sürüm notlarını (nelerin değiştiğini) görürsün.",
       tourSUpd: "**Güncellemeleri denetle:** GitHub'daki en son sürüme bakar. Yeni sürüm varsa yazıya tıklayıp kurarsın.",
+      adBlock: "Reklam Engelleyici (Deneysel)",
+      adNote: "Açtıktan sonra sayfayı yenile.",
+      adWorkers: "Kanca: {w}",
+      adHud: "Hata ayıklama bilgisi",
+      adHudOn: "Reklam engelleme: açık",
+      adHudOff: "Reklam engelleme: kapalı",
+      adHudAd: "REKLAM",
+      adLists: "reklamlı liste: {n}",
+      adClean: "Reklam Engelleyici: {s}",
+      adOk: "Çalışıyor",
+      adNo: "Çalışmıyor",
+      adWait: "Bekleniyor",
       updWait: "Kurulumdan sonra bu sekmeye dönünce sayfa yenilenecek",
       engStatOk: "Son çeviri: {e} ✓",
       engStatFall: "{e} çalışmadı, Google kullanıldı",
@@ -273,6 +290,7 @@
       engStatNoLang: "DeepL bu dili desteklemiyor, Google kullanıldı",
       menuSettings: "Ayarlar",
       tourBSet: "**Ayarlar:** güncellemeleri kontrol etme, yedekleme, dil ve bu rehberi yeniden başlatma burada.",
+      tourAd: "**Reklam Engelleyici:** buradan açıp kapatabilirsin. Açıkken simge yeşil, kapalıyken kırmızı olur.",
       transEngine: "Çeviri motoru",
       transEngineTip: "Google: varsayılan. DeepL: kendi API anahtarını gir (ücretsiz plan yeter); anahtar yoksa ya da dil desteklenmiyorsa Google kullanılır. Mesajlar seçtiğin servise gönderilir.",
       transKeyPh: "DeepL API anahtarı (…:fx)",
@@ -316,7 +334,6 @@
       downloadChannel: 'Bu kanaldaki mesajları indir',
       menuLang: 'Dil',
       fsChatShow: "Chat'i göster",
-      fsSettings: "Tam ekran chat ayarları",
       fsColumn: "Sütun chat",
       fsPopup: "Pop-up chat",
       tabHistory: "Chat Geçmişi",
@@ -339,7 +356,6 @@
       posCustom: "Özel",
       popLock: "Konumu kilitle",
       popLockSize: "Boyutu kilitle",
-      popPin: "Sabitlenmiş mesajı göster/gizle",
       popHide: "Chat'i gizle",
       fsPopSettings: "Pop-up chat ayarları",
       introHelp: "Kısa rehber",
@@ -364,7 +380,6 @@
       tourB13: "**Pop-up chat:** chat, videonun üstünde yüzen cam gibi bir pencerede açılır.",
       tourB17: "Pop-up chat'in **boyutunu**, **köşesini**, **saydamlığını** ve **bulanıklığını** buradan ayarlarsın. **Kilit** simgeleri boyutu ve konumu sabitler.",
       tourH4: "Diğer kullanıcıların mesajlarını kaydetmek depolamada daha fazla yer kaplar. Ancak yalnızca metin kaydedildiği için çok büyük bir alan tutmaz; çok kalabalık kanallarda zamanla artabilir.",
-      fsSoon: "Yakında",
       fsWidth: "Chat genişliği",
       fsAuto: "Tam ekranda chati otomatik aç",
       fsSide: "Chat yeri",
@@ -422,8 +437,19 @@
       tourTr2: "By default messages are translated into the **extension's language**. Tick this to pick **another language** below.",
       tourTr3: "Type **words you don't want translated** (streamer or game names), separated by commas. The channel name, @mentions and common terms from Valorant, CS2, LoL etc. are **protected automatically**.",
       tourTr4: "Pick which service translates: **Google** (default) or **DeepL** with your own key. The line below shows whether the **last translation worked**.",
-      tourLogo: "**Click the logo** to see the release notes (what changed).",
       tourSUpd: "**Check for updates:** looks at the latest version on GitHub. If there is a new one, click the text to install it.",
+      adBlock: "Ad Blocker (Experimental)",
+      adNote: "Reload the page after turning it on.",
+      adWorkers: "Hook: {w}",
+      adHud: "Debug info",
+      adHudOn: "Ad blocking: on",
+      adHudOff: "Ad blocking: off",
+      adHudAd: "AD",
+      adLists: "lists with ads: {n}",
+      adClean: "Ad Blocker: {s}",
+      adOk: "Working",
+      adNo: "Not working",
+      adWait: "Waiting",
       updWait: "After installing, this page reloads when you come back to this tab",
       engStatOk: "Last translation: {e} ✓",
       engStatFall: "{e} failed, Google was used",
@@ -432,6 +458,7 @@
       engStatNoLang: "DeepL doesn't support this language, Google was used",
       menuSettings: "Settings",
       tourBSet: "**Settings:** update check, backup, language and restarting this tour live here.",
+      tourAd: "**Ad Blocker:** switch it on or off here. The icon is green while it is on and red while it is off.",
       transEngine: "Translation engine",
       transEngineTip: "Google: default. DeepL: enter your own API key (free plan is enough); without a key or for unsupported languages Google is used. Messages are sent to the service you pick.",
       transKeyPh: "DeepL API key (…:fx)",
@@ -475,7 +502,6 @@
       downloadChannel: 'Download messages from this channel',
       menuLang: 'Language',
       fsChatShow: "Show chat",
-      fsSettings: "Fullscreen chat settings",
       fsColumn: "Column chat",
       fsPopup: "Pop-up chat",
       tabHistory: "Chat History",
@@ -498,7 +524,6 @@
       posCustom: "Custom",
       popLock: "Lock position",
       popLockSize: "Lock size",
-      popPin: "Show/hide pinned message",
       popHide: "Hide chat",
       fsPopSettings: "Pop-up chat settings",
       introHelp: "Quick guide",
@@ -523,7 +548,6 @@
       tourB13: "**Pop-up chat:** chat opens in a floating glass-like window over the video.",
       tourB17: "Set the pop-up chat's **size**, **corner**, **transparency** and **blur** here. The **lock** icons fix the size and position.",
       tourH4: "Saving other users' messages uses more storage. Since only text is saved it doesn't take up a huge amount, but it can add up over time in very busy channels.",
-      fsSoon: "Coming soon",
       fsWidth: "Chat width",
       fsAuto: "Open chat automatically in fullscreen",
       fsSide: "Chat position",
@@ -581,8 +605,19 @@
       tourTr2: "Por padrão as mensagens são traduzidas para o **idioma da extensão**. Marcando isto, você escolhe **outro idioma** abaixo.",
       tourTr3: "Digite, separadas por vírgulas, as **palavras que não devem ser traduzidas** (nomes de streamers, jogos). O nome do canal, as @menções e termos comuns de Valorant, CS2, LoL etc. são **protegidos automaticamente**.",
       tourTr4: "Escolha qual serviço traduz: **Google** (padrão) ou **DeepL** com sua própria chave. A linha abaixo mostra se a **última tradução funcionou**.",
-      tourLogo: "**Clique no logo** para ver as notas de versão (o que mudou).",
       tourSUpd: "**Verificar atualizações:** consulta a versão mais recente no GitHub. Se houver uma nova, clique no texto para instalar.",
+      adBlock: "Bloqueador de Anúncios (Experimental)",
+      adNote: "Recarregue a página após ativar.",
+      adWorkers: "Gancho: {w}",
+      adHud: "Informações de depuração",
+      adHudOn: "Bloqueio de anúncios: ativo",
+      adHudOff: "Bloqueio de anúncios: desativado",
+      adHudAd: "ANÚNCIO",
+      adLists: "listas com anúncios: {n}",
+      adClean: "Bloqueador de Anúncios: {s}",
+      adOk: "Funcionando",
+      adNo: "Não funciona",
+      adWait: "Aguardando",
       updWait: "Depois de instalar, esta página recarrega quando você voltar a esta aba",
       engStatOk: "Última tradução: {e} ✓",
       engStatFall: "{e} falhou, o Google foi usado",
@@ -591,6 +626,7 @@
       engStatNoLang: "O DeepL não suporta este idioma, o Google foi usado",
       menuSettings: "Configurações",
       tourBSet: "**Configurações:** verificar atualizações, backup, idioma e reiniciar este guia ficam aqui.",
+      tourAd: "**Bloqueador de Anúncios:** ative ou desative aqui. O ícone fica verde quando ativo e vermelho quando desativado.",
       transEngine: "Mecanismo de tradução",
       transEngineTip: "Google: padrão. DeepL: use sua própria chave de API (o plano gratuito basta); sem chave ou idioma não suportado, usa-se o Google. As mensagens são enviadas ao serviço escolhido.",
       transKeyPh: "Chave de API do DeepL (…:fx)",
@@ -634,7 +670,6 @@
       downloadChannel: "Baixar as mensagens deste canal",
       menuLang: "Idioma",
       fsChatShow: "Mostrar chat",
-      fsSettings: "Configurações do chat em tela cheia",
       fsColumn: "Chat em coluna",
       fsPopup: "Chat pop-up",
       tabHistory: "Histórico do chat",
@@ -657,7 +692,6 @@
       posCustom: "Personalizada",
       popLock: "Bloquear posição",
       popLockSize: "Bloquear tamanho",
-      popPin: "Mostrar/ocultar mensagem fixada",
       popHide: "Ocultar chat",
       fsPopSettings: "Configurações do chat pop-up",
       introHelp: "Guia rápido",
@@ -682,7 +716,6 @@
       tourB13: "**Chat pop-up:** o chat abre em uma janela flutuante, tipo vidro, sobre o vídeo.",
       tourB17: "Ajuste aqui **tamanho**, **canto**, **transparência** e **desfoque** do chat pop-up. Os ícones de **cadeado** fixam tamanho e posição.",
       tourH4: "Salvar as mensagens de outros usuários usa mais armazenamento. Como só texto é salvo, não ocupa tanto espaço, mas pode crescer com o tempo em canais muito movimentados.",
-      fsSoon: "Em breve",
       fsWidth: "Largura do chat",
       fsAuto: "Abrir o chat automaticamente em tela cheia",
       fsSide: "Posição do chat",
@@ -740,8 +773,19 @@
       tourTr2: "Standardmäßig wird in die **Sprache der Erweiterung** übersetzt. Wenn du das anhakst, wählst du unten **eine andere Sprache**.",
       tourTr3: "Gib, durch Kommas getrennt, **Wörter ein, die nicht übersetzt werden sollen** (Streamer- oder Spielnamen). Kanalname, @Erwähnungen und gängige Begriffe aus Valorant, CS2, LoL usw. werden **automatisch geschützt**.",
       tourTr4: "Wähle, welcher Dienst übersetzt: **Google** (Standard) oder **DeepL** mit eigenem Schlüssel. Die Zeile darunter zeigt, ob die **letzte Übersetzung geklappt hat**.",
-      tourLogo: "**Klick aufs Logo**, um die Versionshinweise (was sich geändert hat) zu sehen.",
       tourSUpd: "**Nach Updates suchen:** prüft die neueste Version auf GitHub. Gibt es eine neue, klickst du auf den Text zum Installieren.",
+      adBlock: "Werbeblocker (Experimentell)",
+      adNote: "Seite nach dem Einschalten neu laden.",
+      adWorkers: "Hook: {w}",
+      adHud: "Debug-Infos",
+      adHudOn: "Werbeblocker: an",
+      adHudOff: "Werbeblocker: aus",
+      adHudAd: "WERBUNG",
+      adLists: "Listen mit Werbung: {n}",
+      adClean: "Werbeblocker: {s}",
+      adOk: "Funktioniert",
+      adNo: "Funktioniert nicht",
+      adWait: "Wartet",
       updWait: "Nach der Installation lädt diese Seite neu, sobald du zu diesem Tab zurückkehrst",
       engStatOk: "Letzte Übersetzung: {e} ✓",
       engStatFall: "{e} fehlgeschlagen, Google wurde genutzt",
@@ -750,6 +794,7 @@
       engStatNoLang: "DeepL unterstützt diese Sprache nicht, Google wurde genutzt",
       menuSettings: "Einstellungen",
       tourBSet: "**Einstellungen:** Update-Prüfung, Sicherung, Sprache und Neustart dieser Tour findest du hier.",
+      tourAd: "**Werbeblocker:** hier ein- und ausschalten. Das Symbol ist grün, solange er an ist, und rot, solange er aus ist.",
       transEngine: "Übersetzungsdienst",
       transEngineTip: "Google: Standard. DeepL: eigenen API-Schlüssel eingeben (kostenloser Tarif reicht); ohne Schlüssel oder bei nicht unterstützter Sprache wird Google genutzt. Nachrichten gehen an den gewählten Dienst.",
       transKeyPh: "DeepL-API-Schlüssel (…:fx)",
@@ -793,7 +838,6 @@
       downloadChannel: "Nachrichten dieses Kanals herunterladen",
       menuLang: "Sprache",
       fsChatShow: "Chat anzeigen",
-      fsSettings: "Vollbild-Chat-Einstellungen",
       fsColumn: "Spalten-Chat",
       fsPopup: "Pop-up-Chat",
       tabHistory: "Chat-Verlauf",
@@ -816,7 +860,6 @@
       posCustom: "Benutzerdefiniert",
       popLock: "Position sperren",
       popLockSize: "Größe sperren",
-      popPin: "Angepinnte Nachricht ein-/ausblenden",
       popHide: "Chat ausblenden",
       fsPopSettings: "Pop-up-Chat-Einstellungen",
       introHelp: "Kurzanleitung",
@@ -841,7 +884,6 @@
       tourB13: "**Pop-up-Chat:** Der Chat öffnet sich in einem schwebenden, glasartigen Fenster über dem Video.",
       tourB17: "Stelle hier **Größe**, **Ecke**, **Transparenz** und **Unschärfe** des Pop-up-Chats ein. Die **Schloss**-Symbole fixieren Größe und Position.",
       tourH4: "Das Speichern der Nachrichten anderer Nutzer braucht mehr Speicher. Da nur Text gespeichert wird, ist das nicht riesig, kann sich in sehr belebten Kanälen aber mit der Zeit summieren.",
-      fsSoon: "Demnächst",
       fsWidth: "Chat-Breite",
       fsAuto: "Chat im Vollbild automatisch öffnen",
       fsSide: "Chat-Position",
@@ -899,8 +941,19 @@
       tourTr2: "Par défaut, les messages sont traduits dans la **langue de l'extension**. Cochez ceci pour choisir **une autre langue** ci-dessous.",
       tourTr3: "Saisissez, séparés par des virgules, les **mots à ne pas traduire** (noms de streamers, de jeux). Le nom de la chaîne, les @mentions et les termes courants de Valorant, CS2, LoL, etc. sont **protégés automatiquement**.",
       tourTr4: "Choisissez le service qui traduit : **Google** (par défaut) ou **DeepL** avec votre propre clé. La ligne en dessous indique si la **dernière traduction a fonctionné**.",
-      tourLogo: "**Cliquez sur le logo** pour voir les notes de version (ce qui a changé).",
       tourSUpd: "**Vérifier les mises à jour :** consulte la dernière version sur GitHub. S'il y en a une nouvelle, cliquez sur le texte pour l'installer.",
+      adBlock: "Bloqueur de Pubs (Expérimental)",
+      adNote: "Rechargez la page après activation.",
+      adWorkers: "Crochet : {w}",
+      adHud: "Infos de débogage",
+      adHudOn: "Blocage des pubs : activé",
+      adHudOff: "Blocage des pubs : désactivé",
+      adHudAd: "PUB",
+      adLists: "listes avec pub : {n}",
+      adClean: "Bloqueur de pubs : {s}",
+      adOk: "Actif",
+      adNo: "Inactif",
+      adWait: "En attente",
       updWait: "Après l'installation, cette page se recharge quand vous revenez sur cet onglet",
       engStatOk: "Dernière traduction : {e} ✓",
       engStatFall: "{e} a échoué, Google a été utilisé",
@@ -909,6 +962,7 @@
       engStatNoLang: "DeepL ne gère pas cette langue, Google a été utilisé",
       menuSettings: "Réglages",
       tourBSet: "**Réglages :** vérification des mises à jour, sauvegarde, langue et relance de cette visite sont ici.",
+      tourAd: "**Bloqueur de pubs :** activez-le ou désactivez-le ici. L'icône est verte quand il est actif et rouge quand il est désactivé.",
       transEngine: "Moteur de traduction",
       transEngineTip: "Google : par défaut. DeepL : saisissez votre propre clé API (l'offre gratuite suffit) ; sans clé ou langue non prise en charge, Google est utilisé. Les messages sont envoyés au service choisi.",
       transKeyPh: "Clé API DeepL (…:fx)",
@@ -952,7 +1006,6 @@
       downloadChannel: "Télécharger les messages de cette chaîne",
       menuLang: "Langue",
       fsChatShow: "Afficher le chat",
-      fsSettings: "Paramètres du chat en plein écran",
       fsColumn: "Chat en colonne",
       fsPopup: "Chat pop-up",
       tabHistory: "Historique du chat",
@@ -975,7 +1028,6 @@
       posCustom: "Personnalisée",
       popLock: "Verrouiller la position",
       popLockSize: "Verrouiller la taille",
-      popPin: "Afficher/masquer le message épinglé",
       popHide: "Masquer le chat",
       fsPopSettings: "Réglages du chat pop-up",
       introHelp: "Guide rapide",
@@ -1000,7 +1052,6 @@
       tourB13: "**Chat pop-up :** le chat s’ouvre dans une fenêtre flottante façon verre au-dessus de la vidéo.",
       tourB17: "Règle ici la **taille**, le **coin**, la **transparence** et le **flou** du chat pop-up. Les icônes de **cadenas** verrouillent la taille et la position.",
       tourH4: "Enregistrer les messages des autres utilisateurs utilise plus de stockage. Comme seul le texte est enregistré, cela reste modeste, mais cela peut s’accumuler avec le temps sur les chaînes très actives.",
-      fsSoon: "Bientôt",
       fsWidth: "Largeur du chat",
       fsAuto: "Ouvrir le chat automatiquement en plein écran",
       fsSide: "Position du chat",
@@ -1058,8 +1109,19 @@
       tourTr2: "Di default i messaggi sono tradotti nella **lingua dell'estensione**. Spuntando questa opzione scegli **un'altra lingua** qui sotto.",
       tourTr3: "Scrivi, separate da virgole, le **parole da non tradurre** (nomi di streamer o giochi). Nome del canale, @menzioni e termini comuni di Valorant, CS2, LoL ecc. sono **protetti automaticamente**.",
       tourTr4: "Scegli quale servizio traduce: **Google** (predefinito) o **DeepL** con la tua chiave. La riga sotto mostra se l'**ultima traduzione ha funzionato**.",
-      tourLogo: "**Clicca sul logo** per vedere le note di rilascio (cosa è cambiato).",
       tourSUpd: "**Controlla aggiornamenti:** guarda l'ultima versione su GitHub. Se ce n'è una nuova, clicca sul testo per installarla.",
+      adBlock: "Blocco Pubblicità (Sperimentale)",
+      adNote: "Ricarica la pagina dopo l'attivazione.",
+      adWorkers: "Hook: {w}",
+      adHud: "Info di debug",
+      adHudOn: "Blocco pubblicità: attivo",
+      adHudOff: "Blocco pubblicità: disattivo",
+      adHudAd: "PUBBLICITÀ",
+      adLists: "liste con pubblicità: {n}",
+      adClean: "Blocco pubblicità: {s}",
+      adOk: "Funziona",
+      adNo: "Non funziona",
+      adWait: "In attesa",
       updWait: "Dopo l'installazione questa pagina si ricarica quando torni a questa scheda",
       engStatOk: "Ultima traduzione: {e} ✓",
       engStatFall: "{e} non ha funzionato, è stato usato Google",
@@ -1068,6 +1130,7 @@
       engStatNoLang: "DeepL non supporta questa lingua, è stato usato Google",
       menuSettings: "Impostazioni",
       tourBSet: "**Impostazioni:** controllo aggiornamenti, backup, lingua e riavvio di questo tour sono qui.",
+      tourAd: "**Blocco pubblicità:** attivalo o disattivalo qui. L'icona è verde quando è attivo e rossa quando è disattivo.",
       transEngine: "Motore di traduzione",
       transEngineTip: "Google: predefinito. DeepL: inserisci la tua chiave API (il piano gratuito basta); senza chiave o con lingua non supportata si usa Google. I messaggi vengono inviati al servizio scelto.",
       transKeyPh: "Chiave API DeepL (…:fx)",
@@ -1111,7 +1174,6 @@
       downloadChannel: "Scarica i messaggi di questo canale",
       menuLang: "Lingua",
       fsChatShow: "Mostra chat",
-      fsSettings: "Impostazioni chat a schermo intero",
       fsColumn: "Chat in colonna",
       fsPopup: "Chat pop-up",
       tabHistory: "Cronologia chat",
@@ -1134,7 +1196,6 @@
       posCustom: "Personalizzata",
       popLock: "Blocca posizione",
       popLockSize: "Blocca dimensione",
-      popPin: "Mostra/nascondi messaggio fissato",
       popHide: "Nascondi chat",
       fsPopSettings: "Impostazioni chat pop-up",
       introHelp: "Guida rapida",
@@ -1159,7 +1220,6 @@
       tourB13: "**Chat pop-up:** la chat si apre in una finestra mobile effetto vetro sopra il video.",
       tourB17: "Imposta qui **dimensione**, **angolo**, **trasparenza** e **sfocatura** della chat pop-up. Le icone del **lucchetto** bloccano dimensione e posizione.",
       tourH4: "Salvare i messaggi degli altri utenti usa più spazio. Poiché viene salvato solo testo, non è enorme, ma nei canali molto affollati può crescere nel tempo.",
-      fsSoon: "In arrivo",
       fsWidth: "Larghezza della chat",
       fsAuto: "Apri la chat automaticamente a schermo intero",
       fsSide: "Posizione della chat",
@@ -1217,8 +1277,19 @@
       tourTr2: "既定ではメッセージは**拡張機能の言語**に翻訳されます。これにチェックすると、下で**好きな言語**を選べます。",
       tourTr3: "配信者名やゲーム名など、**翻訳したくない単語**をカンマ区切りで入力します。チャンネル名、@メンション、Valorant・CS2・LoLなどの一般的な用語は**自動的に保護**されます。",
       tourTr4: "翻訳するサービスを選びます: **Google**(既定)または自分のキーを使う**DeepL**。下の行は**直近の翻訳が成功したか**を示します。",
-      tourLogo: "**ロゴをクリック**すると、リリースノート(変更点)が見られます。",
       tourSUpd: "**アップデートを確認:** GitHubの最新バージョンを調べます。新しいものがあれば、テキストをクリックしてインストールします。",
+      adBlock: "広告ブロッカー（実験的）",
+      adNote: "オンにしたらページを再読み込みしてください。",
+      adWorkers: "フック: {w}",
+      adHud: "デバッグ情報",
+      adHudOn: "広告ブロック：オン",
+      adHudOff: "広告ブロック：オフ",
+      adHudAd: "広告",
+      adLists: "広告入りリスト: {n}",
+      adClean: "広告ブロッカー: {s}",
+      adOk: "動作中",
+      adNo: "動作していません",
+      adWait: "待機中",
       updWait: "インストール後、このタブに戻るとページが再読み込みされます",
       engStatOk: "直近の翻訳: {e} ✓",
       engStatFall: "{e} は失敗したため Google を使用しました",
@@ -1227,6 +1298,7 @@
       engStatNoLang: "DeepL は この言語に未対応のため Google を使用しました",
       menuSettings: "設定",
       tourBSet: "**設定:** アップデート確認、バックアップ、言語、このツアーの再開はここにあります。",
+      tourAd: "**広告ブロッカー:** ここでオン・オフを切り替えます。オンのときはアイコンが緑、オフのときは赤になります。",
       transEngine: "翻訳エンジン",
       transEngineTip: "Google: 既定。DeepL: 自分の API キーを入力(無料プランで十分)。キーがない場合や未対応の言語では Google を使います。メッセージは選んだサービスに送信されます。",
       transKeyPh: "DeepL APIキー (…:fx)",
@@ -1270,7 +1342,6 @@
       downloadChannel: "このチャンネルのメッセージをダウンロード",
       menuLang: "言語",
       fsChatShow: "チャットを表示",
-      fsSettings: "全画面チャットの設定",
       fsColumn: "カラムチャット",
       fsPopup: "ポップアップチャット",
       tabHistory: "チャット履歴",
@@ -1293,7 +1364,6 @@
       posCustom: "カスタム",
       popLock: "位置をロック",
       popLockSize: "サイズをロック",
-      popPin: "固定メッセージの表示/非表示",
       popHide: "チャットを非表示",
       fsPopSettings: "ポップアップチャット設定",
       introHelp: "クイックガイド",
@@ -1318,7 +1388,6 @@
       tourB13: "**ポップアップチャット：**チャットが動画の上に、ガラスのような浮かぶウィンドウで開きます。",
       tourB17: "ポップアップチャットの**サイズ**、**位置（隅）**、**透明度**、**ぼかし**をここで設定します。**鍵**アイコンでサイズと位置を固定できます。",
       tourH4: "他のユーザーのメッセージも保存すると、その分ストレージを使います。保存されるのはテキストだけなので大きな容量にはなりませんが、非常に活発なチャンネルでは時間とともに増えることがあります。",
-      fsSoon: "近日公開",
       fsWidth: "チャットの幅",
       fsAuto: "全画面で自動的にチャットを開く",
       fsSide: "チャットの位置",
@@ -1505,14 +1574,18 @@
 
   let restoring = false; // yedekten yükleme sırasında bellekteki eski veri üzerine yazılmasın
 
+  let saveFails = 0;
   function flush() {
-    saveTimer = null;
+    if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
     if (restoring) return;
-    dirtySlugs.forEach((slug) => {
-      if (!cache[slug]) return;
-      try { GM_setValue(storageKey(slug), cache[slug]); } catch (e) { console.warn('[KickChatFeatures] kaydedilemedi', e); }
+    let failed = false;
+    Array.from(dirtySlugs).forEach((slug) => {
+      if (!cache[slug]) { dirtySlugs.delete(slug); return; }
+      try { GM_setValue(storageKey(slug), cache[slug]); dirtySlugs.delete(slug); } catch (e) { failed = true; console.warn('[KickChatFeatures] kaydedilemedi', e); }
     });
-    dirtySlugs.clear();
+    // Kaydedilemeyen kanallar listede kalır ve bir sonraki kayıtta yeniden denenir (art arda 5 başarısızlıktan sonra yeni mesaj gelene kadar beklenir)
+    if (!failed) { saveFails = 0; return; }
+    if (++saveFails < 5) saveTimer = setTimeout(flush, SAVE_DEBOUNCE_MS);
   }
 
   function pruneUsers(data) {
@@ -1841,6 +1914,22 @@
     }
   }
 
+  // Son 5 kayıttan biri, 2 saniye içinde kaydedilmiş aynı metin/yanıt ise ve saat etiketleri tam 1 dakika farklıysa etiketi günceller (true döner)
+  function kbEchoMerge(list, msg, now) {
+    const lm = labelMinutes(msg.timeLabel);
+    if (lm < 0) return false;
+    for (let i = list.length - 1; i >= 0 && i >= list.length - 5; i--) {
+      const m = list[i];
+      if (now - m[0] > 2000) break;
+      if (m[1] !== msg.text || (m[2] || '') !== (msg.reply || '') || m[3] === msg.timeLabel) continue;
+      const om = labelMinutes(m[3]);
+      if (om < 0) continue;
+      const d = (lm - om + 1440) % 1440;
+      if (d === 1 || d === 1439) { m[3] = msg.timeLabel; return true; }
+    }
+    return false;
+  }
+
   // Yeni bir mesajı kullanıcının kayıtlarına ekler. Yenileme/devralma sonrası mükerrerse null döner.
   function recordMessage(slug, msg) {
     const lk = ukey(msg.name);
@@ -1857,6 +1946,14 @@
         dbg('yenileme-tekrari-atlandi', { nick: msg.name, label: msg.timeLabel, text: msg.text.slice(0, 60) });
         return null;
       }
+    }
+
+    // Aynı mesajın yerel eko satırı ile sunucu satırı art arda gelebilir ve Kick saatleri 1 dakika farklı olabilir: ikinci kez ekleme, saat etiketini güncelle
+    if (existing && kbEchoMerge(existing.msgs, msg, Date.now())) {
+      dbg('eko-tekrari-birlestirildi', { nick: msg.name, label: msg.timeLabel, text: msg.text.slice(0, 60) });
+      scheduleSave(slug);
+      refreshUI(slug, lk);
+      return null;
     }
 
     const u = existing || (data.users[lk] = { name: msg.name, msgs: [] });
@@ -2012,7 +2109,7 @@
     transSkipRaw.split(/[,\n;]+/).forEach(add);
     return Array.from(set.values()).sort((a, b) => b.length - a.length);
   }
-  const TRANS_BUILTIN = Array.from(new Set(`valorant,vct,riot games,riot,agent,agents,spike,spike rush,swiftplay,unrated,ascendant,immortal,radiant,radianite,rr,mmr,elo,
+  const TRANS_BUILTIN = Array.from(new Set(`kaganb,kagaanb,kickchatfeatures,valorant,vct,riot games,riot,agent,agents,spike,spike rush,swiftplay,unrated,ascendant,immortal,radiant,radianite,rr,mmr,elo,
 astra,breach,brimstone,chamber,clove,cypher,deadlock,fade,gekko,harbor,iso,jett,kay/o,kayo,killjoy,miks,neon,omen,phoenix,raze,reyna,sage,skye,sova,tejo,veto,viper,vyse,waylay,yoru,
 abyss,ascent,haven,lotus,split,summit,sunset,bind,breeze,icebox,corrode,fracture,pearl,district,kasbah,piazza,drift,glitch,
 vandal,phantom,operator,sheriff,spectre,bulldog,marshal,outlaw,odin,ares,bucky,
@@ -2362,12 +2459,15 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   let playerMode = false; // tam ekran / tiyatro modunda mıyız
   let fsChatHidden = false; // tam ekranda sütun chat şu an gizli mi (her girişte 'otomatik aç' ayarına göre başlar)
   let bakEl = null;       // yedekleme penceresi
+  let adEl = null;        // reklam engelleyici penceresi
   let introEl = null;     // kısa rehber penceresi
   let introIdx = 0;       // rehberde açık adım
   let fsSetEl = null;     // tam ekran chat ayarları penceresi
   let fsChat = null;      // tam ekran sütun chat durumu: { unit, parent, next, container, ro, marked }
 
   const css = `
+    .kch-adhud{position:fixed;z-index:2147483646;pointer-events:none;max-width:min(60vw,420px);padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.38);color:rgba(255,255,255,.88);font:600 11px/1.35 system-ui,sans-serif;text-align:right;white-space:pre-line;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+    .kch-adhud.kch-hot{background:rgba(255,160,0,.5);color:#fff}
     .kch-root{position:fixed;z-index:2147483647;display:flex;flex-direction:column;max-width:calc(100vw - 16px);
       background:#18181b;color:#efeff1;border:1px solid #3a3a3d;border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.6);
       font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
@@ -2466,6 +2566,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     #kch-panel.kch-docked .kch-head{cursor:default}
     .kch-root .kch-logo{width:18px;height:18px;border-radius:4px;flex:none;object-fit:cover}
     .kch-root .kch-title{font-weight:700;color:#53fc18;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .kch-root .kch-hshield.kch-on{color:#53fc18}
+    .kch-root .kch-hshield.kch-bad{color:#ff5a5f}
+    .kch-root#kch-adwin .kch-title{white-space:normal;line-height:1.2}
     .kch-root .kch-ver{color:#8a8a90;font-size:11px;flex:none;white-space:nowrap}
     .kch-root .kch-title.kch-plain{color:#efeff1}
     .kch-root .kch-count{color:#adadb8;font-size:12px}
@@ -2919,31 +3022,6 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     }
   }
 
-  // Kaydırma çubuğu: tutamacı sürükle ya da çubuğa tıkla
-  function bindPopScrollbar(sb, thumb) {
-    sb.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 || !fsChat || !fsChat.msgs) return;
-      e.preventDefault();
-      e.stopPropagation();
-      const msgs = fsChat.msgs;
-      const th = sb.clientHeight, tH = thumb.offsetHeight;
-      const over = msgs.scrollHeight - msgs.clientHeight;
-      if (over <= 1) return;
-      if (e.target !== thumb) { // çubuğa tıklayınca tutamaç o noktaya gelir
-        const y = e.clientY - sb.getBoundingClientRect().top - tH / 2;
-        msgs.scrollTop = Math.max(0, Math.min(1, y / Math.max(1, th - tH))) * over;
-      }
-      const start = { y: e.clientY, top: msgs.scrollTop };
-      try { sb.setPointerCapture(e.pointerId); } catch (err) { /* yoksay */ }
-      const move = (ev) => { msgs.scrollTop = start.top + (ev.clientY - start.y) * over / Math.max(1, th - tH); popTick(); };
-      const up = () => { sb.removeEventListener('pointermove', move); sb.removeEventListener('pointerup', up); sb.removeEventListener('pointercancel', up); };
-      sb.addEventListener('pointermove', move);
-      sb.addEventListener('pointerup', up);
-      sb.addEventListener('pointercancel', up);
-      popTick();
-    });
-  }
-
   function enterPopChat(fs, unit) {
     fsChat = { mode: 'popup', unit, parent: unit.parentElement, next: unit.nextSibling, container: fs, ro: null, marked: [], onClick: null };
     fsChatHidden = fsEnterHidden || !fsSet.auto;
@@ -3097,6 +3175,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     closeSettings();
     closeFsSettings();
     closeBackup();
+    closeAdWindow();
     if (introEl) { restoreTourMode(); window.removeEventListener('resize', placeIntro); introEl.remove(); introEl = null; } // tam ekran değişince tur kapanır (görülmüş sayılmaz, tekrar açılır)
     fsChangeAt = Date.now();
     const host = getHost();
@@ -3128,6 +3207,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     const w = document.createElement('div');
     w.id = id;
     w.className = 'kch-root' + (extraClass ? ' ' + extraClass : '');
+    w.setAttribute('data-kb', KB_TAG);
     w.innerHTML = htmlParts.join('');
     localize(w);
     getHost().appendChild(w);
@@ -3770,9 +3850,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     favEl = null;
     document.removeEventListener('pointerdown', onFavsOutsidePointer, true);
   }
-  function onFavsOutsidePointer(e) {
-    if (favEl && e.target instanceof Node && !favEl.contains(e.target) && !(chainEl && chainEl.contains(e.target))) closeFavs();
+  // Pencere dışına tıklanınca kapatır (skipEl: tıklaması "dışarı" sayılmayacak başka bir öğe, örn. rehber ya da zincir penceresi)
+  function closeOnOutside(e, el, close, skipEl) {
+    if (el && e.target instanceof Node && !el.contains(e.target) && !(skipEl && skipEl.contains(e.target))) close();
   }
+  function onFavsOutsidePointer(e) { closeOnOutside(e, favEl, closeFavs, chainEl); }
 
   // Kontrol penceresinin kapladığı yere (rect) yerleşir: up ise alt kenarı, değilse üst kenarı hizalanır
   function placeBeside(win, rect, up, width) {
@@ -3814,11 +3896,264 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     setEl = null;
     document.removeEventListener('pointerdown', onSetOutsidePointer, true);
   }
-  function onSetOutsidePointer(e) {
-    if (setEl && e.target instanceof Node && !setEl.contains(e.target) && !(introEl && introEl.contains(e.target))) closeSettings();
-  }
+  function onSetOutsidePointer(e) { closeOnOutside(e, setEl, closeSettings, introEl); }
   const vnum = (v) => String(v).split('.').map((x) => parseInt(x, 10) || 0);
   const newerVer = (a, b) => { const x = vnum(a), y = vnum(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+  // ---- Reklam engelleme (DENEYSEL): oynatıcının ana liste isteğindeki token, Kick'in genel API'sinin verdiği reklamsız
+  // (aws:ads-opt-out=true) token ile değiştirilir; sunucu yayına hiç reklam dikmez. Oynatıcı işçisi (Web Worker) kancalanır.
+  const ADBLOCK_KEY = 'kch_adblock';
+  let adOn = false;
+  try { adOn = !!GM_getValue(ADBLOCK_KEY, false); } catch (e) { /* yoksay */ }
+  const AD_CAN = typeof unsafeWindow !== 'undefined' && typeof GM_xmlhttpRequest === 'function';
+  const adStat = { workers: 0, wtot: 0, err: '', log: [], swaps: 0, swapWhy: '', ad: false, adAt: 0, adLists: 0 };
+  const AD_PID = Math.random().toString(36).slice(2, 10); // bu sekmeye özel kanal adı: başka sekmelerin işçileriyle karışmaz
+  // Tanı günlüğü: konsolda `__kchAdLog` yazarak okunur (oluşturulan işçilerin türü, boyutu, sarılıp sarılmadığı, ilk karakterleri)
+  function adLog(o) {
+    adStat.log.push(o);
+    if (adStat.log.length > 12) adStat.log.shift();
+    try { unsafeWindow.__kchAdLog = JSON.stringify(adStat.log); } catch (e) { /* yoksay */ }
+  }
+  const AD_WK_RE = /live-video|amazon-ivs/i; // yalnız oynatıcı (IVS) işçisi sarılır; sitenin kendi işçilerine dokunulmaz
+  let adHooked = false, adBc = null;
+  const adState = () => (adStat.swapWhy === 'ok' ? tr('adOk') : adStat.swapWhy ? tr('adNo') + ' (' + adStat.swapWhy + ')' : tr('adWait'));
+  const adWorkLine = () => tr('adWorkers', { w: adStat.workers + '/' + adStat.wtot }) + ' · ' + tr('adClean', { s: adState() }) + (adStat.adLists ? ' · ' + tr('adLists', { n: adStat.adLists }) : '') + (adStat.err ? ' · ' + adStat.err : '');
+  const adShown = () => adStat.ad && Date.now() - adStat.adAt < 15000; // son 15 sn içinde reklamlı liste geldi
+  function adUpdateStat() {
+    const el = adEl && adEl.querySelector('.kch-adstat');
+    if (el) el.textContent = adWorkLine();
+    adHudRender();
+  }
+  // Yayının sağ üst köşesinde şeffaf durum yazısı (panel açık tutulmadan durumu görmek için)
+  const ADHUD_KEY = 'kch_adhud';
+  let adHud = false, hudEl = null, hudTimer = 0;
+  try { adHud = !!GM_getValue(ADHUD_KEY, false); } catch (e) { /* yoksay */ }
+  function adHudPlace() {
+    if (!hudEl) return;
+    try {
+      const host = getHost();
+      if (hudEl.parentElement !== host) host.appendChild(hudEl);
+      const v = document.getElementById('video-player');
+      const r = v && v.getBoundingClientRect();
+      if (!r || r.width < 50) { hudEl.style.display = 'none'; return; }
+      hudEl.style.display = '';
+      hudEl.style.top = Math.round(Math.max(r.top, 0) + 8) + 'px';
+      hudEl.style.right = Math.round(Math.max(innerWidth - r.right, 0) + 8) + 'px';
+      hudEl.classList.toggle('kch-hot', adShown() || (adOn && !!adStat.swapWhy && adStat.swapWhy !== 'ok')); // turuncu: reklam görüldü ya da reklamsız kaynak alınamadı
+    } catch (e) { /* yoksay */ }
+  }
+  function adHudRender() {
+    try {
+      if (!document.body) return; // document-start'ta henüz gövde yok
+      if (!adHud || !AD_CAN) {
+        if (hudEl) { hudEl.remove(); hudEl = null; }
+        if (hudTimer) { clearInterval(hudTimer); hudTimer = 0; window.removeEventListener('resize', adHudPlace); }
+        return;
+      }
+      if (!hudEl) {
+        hudEl = document.createElement('div');
+        hudEl.className = 'kch-adhud';
+        hudTimer = setInterval(adHudRender, 1000);
+        window.addEventListener('resize', adHudPlace);
+      }
+      const txt = tr(adOn ? 'adHudOn' : 'adHudOff') + (adShown() ? ' · ' + tr('adHudAd') : '') + '\n' + adWorkLine();
+      if (hudEl.textContent !== txt) hudEl.textContent = txt;
+      adHudPlace();
+    } catch (e) { /* yoksay */ }
+  }
+  // Web Worker içinde çalışacak kanca (metin olarak işçiye eklenir)
+  function adWorkerMain(on0, base, chan) {
+    let on = on0, bc = null, clean = null, cleanAt = 0;
+    const waiters = [];
+    try {
+      bc = new BroadcastChannel(chan || 'kch-ad');
+      bc.onmessage = (e) => {
+        const d = e.data;
+        if (!d) return;
+        if (d.t === 'cfg') on = !!d.on;
+        else if (d.t === 'tok') { clean = d.url || null; cleanAt = Date.now(); waiters.splice(0).forEach((f) => f(d)); }
+      };
+    } catch (e) { /* yoksay */ }
+    try { self.addEventListener('error', (ev) => { if (bc) bc.postMessage({ t: 'err', m: String((ev && ev.message) || 'error').slice(0, 70) }); }); } catch (e) { /* yoksay */ }
+    // Sarılan işçi blob'dan çalışır: göreli adresler çözülemez. base verilmişse adresler özgün işçi adresine göre çözülür.
+    const abs = (u) => { try { if (typeof u === 'string') return /^[a-z][a-z0-9+.-]*:/i.test(u) ? u : new URL(u, base).href; if (typeof URL !== 'undefined' && u instanceof URL) return u; } catch (e) { /* yoksay */ } return u; };
+    if (base) {
+      try { Object.defineProperty(self, 'location', { configurable: true, value: new URL(base) }); } catch (e) { /* yoksay */ }
+      const ois = self.importScripts;
+      if (ois) self.importScripts = function () { return ois.apply(self, Array.prototype.map.call(arguments, abs)); };
+    }
+    // Sayfa API'yi çağırıp token'ı iletir; olmazsa ya da istek başarısızsa özgün istek aynen yapılır.
+    const MASTER_RE = /playback\.live-video\.net\/api\/video\/v1\/[^?#]+\.m3u8/i;
+    const sameP = (x, y) => { try { return new URL(x).pathname === new URL(y).pathname; } catch (e) { return false; } };
+    const swapTok = (u, cu) => { try { const x = new URL(u), t = new URL(cu).searchParams.get('token'); if (!t || !x.searchParams.has('token')) return null; x.searchParams.set('token', t); return x.href; } catch (e) { return null; } };
+    const note = (why, ok) => { try { if (bc) bc.postMessage({ t: 'swap', ok: ok, why: why }); } catch (e) { /* yoksay */ } };
+    const getClean = (u) => new Promise((res) => {
+      if (clean && Date.now() - cleanAt < 60000 && sameP(clean, u)) { res({ url: clean }); return; }
+      let tm = 0;
+      const drop = (f) => { const i = waiters.indexOf(f); if (i >= 0) waiters.splice(i, 1); };
+      const cb = (d) => { clearTimeout(tm); res(d && d.url ? d : { url: null, why: (d && d.why) || 'nourl' }); };
+      tm = setTimeout(() => { drop(cb); res({ url: null, why: 'timeout' }); }, 3000);
+      waiters.push(cb);
+      try { bc.postMessage({ t: 'need' }); } catch (e) { clearTimeout(tm); drop(cb); res({ url: null, why: 'nobc' }); }
+    });
+    // Salt okunur reklam sayacı: liste kopyasındaki "live" olmayan #EXTINF etiketlerini sayar, listeyi değiştirmez
+    const scan = (txt) => {
+      try {
+        if (typeof txt !== 'string' || txt.indexOf('#EXTM3U') !== 0) return;
+        let n = 0;
+        txt.split('\n').forEach((l) => { const m = /^#EXTINF:[\d.]+,(.*)$/.exec(l.replace(/\r$/, '')); if (m && m[1].trim() && m[1].trim().toLowerCase() !== 'live') n++; });
+        if (bc) bc.postMessage({ t: 'ads', n: n });
+      } catch (e) { /* yoksay */ }
+    };
+    const of = self.fetch;
+    if (of) {
+      self.fetch = function () {
+        const a = arguments;
+        if (base) { try { a[0] = abs(a[0]); } catch (e) { /* yoksay */ } }
+        let u = '';
+        try { u = String((a[0] && a[0].url) || a[0]); } catch (e) { return of.apply(this, a); }
+        if (on && bc && MASTER_RE.test(u)) {
+          const th = this, orig = Array.prototype.slice.call(a);
+          const isStr = typeof orig[0] === 'string' || (typeof URL !== 'undefined' && orig[0] instanceof URL);
+          return getClean(u).then((d) => {
+            if (!d.url) { note(d.why || 'none', false); return of.apply(th, orig); }
+            if (!sameP(d.url, u)) { note('path', false); return of.apply(th, orig); }
+            const nu = swapTok(u, d.url);
+            if (!nu) { note('notoken', false); return of.apply(th, orig); }
+            const a2 = orig.slice();
+            try { a2[0] = isStr ? nu : new Request(nu, orig[0]); } catch (e) { note('req', false); return of.apply(th, orig); }
+            return of.apply(th, a2).then((res) => {
+              if (res && res.ok) { note('ok', true); return res; }
+              note('http' + (res && res.status), false);
+              return of.apply(th, orig);
+            }, () => { note('net', false); return of.apply(th, orig); });
+          });
+        }
+        if (!/m3u8/i.test(u)) return of.apply(this, a);
+        return of.apply(this, a).then((res) => { try { res.clone().text().then(scan, () => {}); } catch (e) { /* yoksay */ } return res; });
+      };
+    }
+    if (self.XMLHttpRequest) {
+      const oOpen = XMLHttpRequest.prototype.open;
+      XMLHttpRequest.prototype.open = function () {
+        const ar = Array.prototype.slice.call(arguments);
+        if (base) ar[1] = abs(ar[1]);
+        try { if (/m3u8/i.test(String(ar[1]))) this.addEventListener('load', () => { try { scan(this.responseText); } catch (e) { /* yoksay */ } }); } catch (e) { /* yoksay */ }
+        return oOpen.apply(this, ar);
+      };
+    }
+  }
+  // İşçi reklamsız token ister: Kick'in genel API'sinden (aws:ads-opt-out=true) playback_url alınıp işçiye iletilir
+  function adCleanReply() {
+    const send = (url, why) => { try { if (adBc) adBc.postMessage({ t: 'tok', url: url, why: why }); } catch (e) { /* yoksay */ } };
+    const slug = location.pathname.split('/')[1] || '';
+    if (!slug) { send(null, 'noslug'); return; }
+    try {
+      unsafeWindow.fetch('/api/v2/channels/' + encodeURIComponent(slug), { credentials: 'include' }).then((r) => r.json()).then((j) => {
+        const u = j && j.playback_url;
+        if (typeof u === 'string' && /^https:\/\/[^/]*\.live-video\.net\//i.test(u)) send(u); else send(null, 'api-nourl');
+      }).catch(() => send(null, 'api-fail'));
+    } catch (e) { send(null, 'api-err'); }
+  }
+  function adInstall() {
+    if (adHooked || !AD_CAN) return;
+    adHooked = true;
+    const uw = unsafeWindow;
+    try { // işçilerden gelen bildirimler
+      const bc = new BroadcastChannel('kch-ad-' + AD_PID);
+      adBc = bc;
+      bc.onmessage = (e) => {
+        const d = e.data;
+        if (!d) return;
+        if (d.t === 'need') adCleanReply();
+        else if (d.t === 'swap') { if (d.ok) adStat.swaps++; adStat.swapWhy = d.why || ''; adUpdateStat(); }
+        else if (d.t === 'err') { adStat.err = d.m; adUpdateStat(); }
+        else if (d.t === 'ads') { adStat.ad = d.n > 0; adStat.adAt = Date.now(); if (d.n > 0) adStat.adLists++; adUpdateStat(); }
+      };
+    } catch (e) { /* yoksay */ }
+    try { // Web Worker kancası: işçi açılırken önüne kanca kodunu ekle
+      const W = uw.Worker;
+      const mkPre = (base) => 'try{(' + adWorkerMain.toString() + ')(true,' + JSON.stringify(base || null) + ',' + JSON.stringify('kch-ad-' + AD_PID) + ')}catch(e){}\n';
+      const KW = function (url, opts) {
+        let u = url, wrapped = false;
+        try {
+          if (opts && opts.type === 'module') adLog({ k: 'module', w: false });
+          else {
+            adStat.wtot++;
+            const sUrl = String(url);
+            let code = null, kind = 'http', head = sUrl.slice(0, 90), size = 0;
+            if (sUrl.indexOf('blob:') === 0) { // blob adresi hemen iptal edilebilir: içeriği şimdi okuyup yeni blob'a koy
+              kind = 'blob';
+              const x = new uw.XMLHttpRequest();
+              x.open('GET', sUrl, false);
+              x.send();
+              const src = String(x.responseText);
+              size = src.length; head = src.slice(0, 120);
+              if (AD_WK_RE.test(src)) code = mkPre(null) + src;
+            } else {
+              const abs = new URL(sUrl, uw.location.href).href;
+              head = abs.slice(0, 90);
+              if (AD_WK_RE.test(abs)) code = mkPre(abs) + 'importScripts(' + JSON.stringify(abs) + ');';
+            }
+            adLog({ k: kind, n: size, w: !!code, h: head });
+            if (code) { u = uw.URL.createObjectURL(new uw.Blob([code], { type: 'text/javascript' })); adStat.workers++; wrapped = true; }
+            adUpdateStat();
+          }
+        } catch (e) { u = url; }
+        const w = new W(u, opts);
+        if (wrapped) { setTimeout(() => { try { uw.URL.revokeObjectURL(u); } catch (e) { /* yoksay */ } }, 10000); } // işçi çoktan başladı: geçici blob adresi serbest bırakılır
+        if (wrapped) { try { w.addEventListener('error', (ev) => { adStat.err = 'W: ' + String((ev && (ev.message || ev.filename)) || 'error').slice(0, 60); adLog({ k: 'err', m: adStat.err }); adUpdateStat(); }); } catch (e) { /* yoksay */ } }
+        return w;
+      };
+      KW.prototype = W.prototype;
+      uw.Worker = KW;
+    } catch (e) { /* yoksay */ }
+  }
+  function setAdblock(on) {
+    adOn = on;
+    try { GM_setValue(ADBLOCK_KEY, on); } catch (e) { /* yoksay */ }
+    if (on) adInstall();
+    adHudRender();
+    try { if (adBc) adBc.postMessage({ t: 'cfg', on: on }); } catch (e) { /* yoksay */ }
+  }
+  if (adOn) adInstall();
+  if (adHud) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', adHudRender, { once: true }); else adHudRender(); }
+
+  // Reklam engelleyici penceresi (Ayarlar'dan açılır): anahtar, kısa not, durum ve yayında durum gösterme anahtarı
+  function closeAdWindow() {
+    if (!adEl) return;
+    adEl.remove();
+    adEl = null;
+    document.removeEventListener('pointerdown', onAdOutsidePointer, true);
+  }
+  function onAdOutsidePointer(e) { closeOnOutside(e, adEl, closeAdWindow, introEl); }
+  function openAdWindow(rect, up) {
+    closeAdWindow();
+    const sw = (cls) => '<button type="button" class="kch-switch ' + cls + '" role="switch" aria-checked="false"><i class="kch-knob"></i><b></b></button>';
+    adEl = createWindow('kch-adwin', [
+      '<div class="kch-head"><button class="kch-x kch-back" data-i18n-title="back">', ICON.back, '</button>', ICON.shield,
+      '<span class="kch-title kch-plain" data-i18n="adBlock"></span>',
+      '<button class="kch-x kch-close" data-i18n-title="close">', ICON.close, '</button></div>',
+      '<div class="kch-setbody">',
+      '<div class="kch-trow"><span data-i18n="adBlock"></span>', sw('kch-sw-ad'), '</div>',
+      '<div class="kch-seglabel" data-i18n="adNote"></div>',
+      '<div class="kch-trow kch-cbrow"><button type="button" class="kch-cb kch-cb-adhud" role="checkbox" aria-checked="false"></button><span data-i18n="adHud"></span></div>',
+      '</div>',
+    ], 'kch-anim-' + (up ? 'up' : 'down'));
+    adEl.querySelector('.kch-back').onclick = backToMenu;
+    adEl.querySelector('.kch-close').onclick = closeAdWindow;
+    placeBeside(adEl, rect, up, 200);
+    const paint = (el, on) => { el.classList.toggle('kch-off', !on); el.setAttribute('aria-checked', on ? 'true' : 'false'); el.querySelector('b').textContent = tr(on ? 'switchOn' : 'switchOff'); };
+    const asw = adEl.querySelector('.kch-sw-ad'), hcb = adEl.querySelector('.kch-cb-adhud'), crow = adEl.querySelector('.kch-cbrow');
+    const paintC = () => hcb.setAttribute('aria-checked', adHud ? 'true' : 'false');
+    paint(asw, adOn); paintC();
+    asw.onclick = () => { setAdblock(!adOn); paint(asw, adOn); };
+    hcb.onclick = () => { adHud = !adHud; try { GM_setValue(ADHUD_KEY, adHud); } catch (e) { /* yoksay */ } paintC(); adHudRender(); };
+    crow.style.cursor = 'pointer';
+    crow.onclick = (e) => { if (!e.target.closest('.kch-cb')) hcb.click(); }; // yazıya tıklayınca da kutucuk değişir
+    adUpdateStat();
+    document.addEventListener('pointerdown', onAdOutsidePointer, true);
+  }
+
   // Kur'a basılınca açılan Tampermonkey sekmesinden bu sekmeye dönülünce sayfa yenilenir (yeni sürüm yüklensin)
   let updArmed = false;
   function armUpdateReload() {
@@ -3890,9 +4225,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     langEl = null;
     document.removeEventListener('pointerdown', onLangOutsidePointer, true);
   }
-  function onLangOutsidePointer(e) {
-    if (langEl && e.target instanceof Node && !langEl.contains(e.target)) closeLangWindow();
-  }
+  function onLangOutsidePointer(e) { closeOnOutside(e, langEl, closeLangWindow); }
 
   function renderLangList() {
     if (!langEl) return;
@@ -3934,7 +4267,6 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     document.getElementById(playerMode ? NAV_BTN_ID : PLAYER_BTN_ID);
   const tourRow = (i) => () => ctrlEl && ctrlEl.querySelectorAll('.kch-trow')[i];
   const tourSel = (q) => () => ctrlEl && ctrlEl.querySelector(q);
-  const noColon = (k) => tr(k).replace(/[:：]\s*$/, '');
   // ctrl: kontrol penceresi açık olmalı; tab: o sekme seçili olmalı; get: vurgulanacak öğe (yoksa ekranın ortasında anlatılır)
   const paneSel = (q) => () => ctrlEl && ctrlEl.querySelector('.kch-tabpane[data-pane="fs"] ' + q);
   const TOUR = [
@@ -3956,6 +4288,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       { title: () => tr('transCustom'), body: 'tourTr2', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-cbrow') },
       { title: () => tr('transSkip'), body: 'tourTr3', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-transin:not(.kch-deeplkey)') },
       { title: () => tr('transEngine'), body: 'tourTr4', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-engwrap') },
+    ] : []),
+    ...(AD_CAN ? [
+      { title: () => tr('adBlock'), body: 'tourAd', ctrl: true, get: tourSel('.kch-hshield') },
     ] : []),
     // Ayarlar penceresi tur sırasında kendiliğinden açılır; içindekiler tanıtılır, en sonda yedekleme gösterilir
     { title: () => tr('menuSettings'), body: 'tourBSet', ctrl: true, get: tourSel('.kch-hset') }, // önce düğme gösterilir, sonraki adımda pencere açılır
@@ -4163,6 +4498,21 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.47.8', [
+      '**Reklam engelleyici (deneysel):** yayınları reklamsız oynatmayı dener. Ana pencerenin üst çubuğundaki yeni **kalkan simgesinden** açılır (yeşil = açık, kırmızı = kapalı); açtıktan sonra sayfayı yenile. Kick\'in yayın sunma şekline bağlı olduğundan Kick değişiklik yaparsa çalışmayabilir.',
+      '**Hata ayıklama bilgisi:** reklam engelleyici penceresinde isteğe bağlı bir onay kutusu; yayının sağ üst köşesinde küçük, şeffaf bir durum yazısı gösterir. Reklam çıkarsa «REKLAM» uyarısı verir.',
+      'Rehbere reklam engelleyici adımı eklendi.',
+      'Sohbet geçmişi artık **15 saniyede bir** kaydediliyor; sekme değiştirince ya da sayfa kapanırken hemen kaydedilir. Kayıt başarısız olursa otomatik yeniden denenir, geçici bir depolama hatası artık mesaj kaybettirmez.',
+      'Bir mesaj bazen geçmişe **iki kez kaydediliyordu**; düzeltildi.',
+      'Küçük iç temizlik ve performans iyileştirmeleri.',
+    ], [
+      '**Ad Blocker (experimental):** tries to play streams without ads. Open it from the new **shield icon** in the main window\'s header (green = on, red = off) and reload the page after turning it on. It depends on how Kick serves streams, so it may stop working if Kick changes things.',
+      '**Debug info:** an optional checkbox in the Ad Blocker window that shows a small transparent status label in the stream\'s top-right corner. It shows an “AD” warning if an ad shows up.',
+      'The guided tour now includes an Ad Blocker step.',
+      'Chat history is now saved **every 15 seconds**, and right away when you switch tabs or close the page. If a save fails it is retried automatically, so a temporary storage error no longer loses messages.',
+      'A message could occasionally be **saved twice** in the history; fixed.',
+      'Minor internal cleanup and performance improvements.',
+    ]],
     ['1.45.11', [
       '**Güncelleme:** "kur" artık açılır pencere yerine Tampermonkey\'in kendi **sekme açma** komutunu kullanır; kurulum sayfası normal bir sekmede açılır.',
     ], [
@@ -4565,9 +4915,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     fsSetEl = null;
     document.removeEventListener('pointerdown', onFsSetOutsidePointer, true);
   }
-  function onFsSetOutsidePointer(e) {
-    if (fsSetEl && e.target instanceof Node && !fsSetEl.contains(e.target)) closeFsSettings();
-  }
+  function onFsSetOutsidePointer(e) { closeOnOutside(e, fsSetEl, closeFsSettings); }
 
   // Değer satırı: satırın tamamına tıklayınca değer sıradaki seçeneğe geçer
   // lock: { locked, title, onToggle } verilirse satırın sağında kilit düğmesi olur; kilitliyken satır tıklaması etkisizdir
@@ -5040,6 +5388,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   function openControlWindow(anchor) {
     ctrlEl = createWindow('kch-ctrl', [
       '<div class="kch-head"><img class="kch-logo" alt=""><span class="kch-title">KickChatFeatures</span><span class="kch-ver"></span>',
+      AD_CAN ? '<button class="kch-x kch-hshield" data-i18n-title="adBlock">' + ICON.shield + '</button>' : '',
       '<button class="kch-x kch-hset" data-i18n-title="menuSettings">', ICON.gear, '</button>',
       '<button class="kch-x kch-close" data-i18n-title="close">', ICON.close, '</button></div>',
       '<div class="kch-tabbar"><div class="kch-seg kch-tabseg" data-sel="', ctrlTab, '"><i class="kch-segind"></i>',
@@ -5172,6 +5521,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       open(r, up);
     };
     ctrlEl.querySelector('.kch-hset').onclick = openFromCtrl(openSettingsWindow);
+    const hshield = ctrlEl.querySelector('.kch-hshield');
+    if (hshield) { hshield.classList.toggle('kch-on', adOn); hshield.classList.toggle('kch-bad', !adOn); hshield.onclick = openFromCtrl(openAdWindow); }
     ctrlEl.querySelector('.kch-m-fs').onclick = openFromCtrl(openFsSettings);
     ctrlEl.querySelectorAll('.kch-segbtn[data-fsmode]').forEach((b) => { b.onclick = () => setFsMode(b.dataset.fsmode); });
     ctrlEl.querySelector('.kch-m-fav').onclick = openFromCtrl(openFavs);
@@ -5202,6 +5553,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     closeSettings();
     closeFsSettings();
     closeBackup();
+    closeAdWindow();
     if (toSet) { openSettingsWindow(toSet.r, toSet.u); return; }
     if (anchor) openControlWindow(anchor);
   }
@@ -5362,6 +5714,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (introEl) { closeIntro(); return; }
+      if (adEl) { closeAdWindow(); return; }
       if (bakEl) { closeBackup(); return; }
       if (fsSetEl) { closeFsSettings(); return; }
       if (setEl) { closeSettings(); return; }
@@ -5394,6 +5747,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     });
     return {
       surum: scriptVersion(),
+      imza: KB_TAG,
       yol: location.pathname,
       simdi: new Date().toISOString(),
       sayfaAcilisi: new Date(loadStart).toISOString(),
@@ -5459,11 +5813,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     document.removeEventListener('pointerdown', onBakOutsidePointer, true);
   }
 
-  function onBakOutsidePointer(e) {
-    const t = e.target;
-    if (!bakEl || !(t instanceof Node) || bakEl.contains(t) || (introEl && introEl.contains(t))) return;
-    closeBackup();
-  }
+  function onBakOutsidePointer(e) { closeOnOutside(e, bakEl, closeBackup, introEl); }
 
   // Yedekleme penceresi: neden gerekli + yedekle / yedekten yükle (kontrol penceresinin yerinde açılır)
   function openBackupWindow(rect, up) {
@@ -5545,6 +5895,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       GM_addValueChangeListener(LANG_KEY, (name, oldV, newV, remote) => { if (remote) setLanguage(newV, true); });
     } catch (e) { /* yoksay */ }
     window.addEventListener('beforeunload', () => { flush(); releaseLeader(); });
+    window.addEventListener('pagehide', () => flush());
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
 
     // Tek zamanlayıcı: üst çubuk düğmesi her saniye, lider işareti iki saniyede bir
     let ticks = 0;
@@ -5566,5 +5918,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     reconcile();
   }
 
-  boot();
+  // document-start'ta çalışıyoruz (işçi kancası oynatıcıdan önce kurulsun); arayüz sayfa hazır olunca başlar
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
 })();
