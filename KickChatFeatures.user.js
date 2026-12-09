@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.47.10
+// @version      1.47.11
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -2484,14 +2484,14 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     [data-kch-fs] > [data-kch-unit] #channel-chatroom{opacity:1!important;flex:none!important;width:var(--kch-fs-w,var(--chat-width,331px))!important}
     [data-kch-fs][data-kch-side="left"] > [data-kch-unit]{order:-1}
     [data-kch-fs][data-kch-side="left"] > [data-kch-ovl],[data-kch-fs][data-kch-side="left"] > .absolute{left:var(--kch-chat-w,0px)!important;right:0!important}
-    [data-kch-fs][data-kch-side="left"] > .kch-fsopen{left:12px;right:auto}
+    [data-kch-fs][data-kch-side="left"] > .kch-fsopen{left:12px;right:auto;top:12px}
     [data-kch-fs][data-kch-side="left"] #channel-chatroom > div > .contents > div:first-child{flex-direction:row-reverse}
     [data-kch-fs][data-kch-side="left"] #channel-chatroom > div > .contents > div:first-child > button.ml-auto{margin-left:0!important;margin-right:auto!important}
     [data-kch-fs][data-kch-side="left"] #channel-chatroom svg[data-ds-icon="CollapseRight"]{transform:scaleX(-1)}
     [data-kch-fs="off"] > [data-kch-unit]{width:0!important;overflow:hidden;visibility:hidden;pointer-events:none;transition:width .25s ease,visibility 0s linear .25s}
     [data-kch-fs][data-kch-anim] > [data-kch-unit]{overflow:hidden}
     [data-kch-fs][data-kch-side="left"] > [data-kch-unit] [class*="right-[calc(100%+8px)]"]{left:calc(100% + 8px)!important;right:auto!important}
-    .kch-fsopen{position:fixed;top:12px;right:12px;z-index:2147483000;width:36px;height:36px;box-sizing:border-box;border-radius:8px;
+    .kch-fsopen{position:fixed;top:var(--kch-hudb,12px);right:12px;z-index:2147483000;width:36px;height:36px;box-sizing:border-box;border-radius:8px;
       border:1px solid #3a3a3d;background:rgba(24,24,27,.92);color:#efeff1;display:none;align-items:center;justify-content:center;cursor:pointer;padding:0}
     .kch-fsopen{transition:opacity .3s ease}
     [data-kch-fs] #user-identity,[data-kch-fs] [data-radix-popper-content-wrapper]{z-index:2147483000!important}
@@ -3939,6 +3939,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   const ADHUD_KEY = 'kch_adhud';
   let adHud = false, hudEl = null, hudTimer = 0;
   try { adHud = !!GM_getValue(ADHUD_KEY, false); } catch (e) { /* yoksay */ }
+  function adHudBtnOff() { try { document.documentElement.style.removeProperty('--kch-hudb'); } catch (e) { /* yoksay */ } }
   function adHudPlace() {
     if (!hudEl) return;
     try {
@@ -3946,10 +3947,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       if (hudEl.parentElement !== host) host.appendChild(hudEl);
       const v = document.getElementById('video-player');
       const r = v && v.getBoundingClientRect();
-      if (!r || r.width < 50) { hudEl.style.display = 'none'; return; }
+      if (!r || r.width < 50) { hudEl.style.display = 'none'; adHudBtnOff(); return; }
       hudEl.style.display = '';
       hudEl.style.top = Math.round(Math.max(r.top, 0) + 8) + 'px';
       hudEl.style.right = Math.round(Math.max(innerWidth - r.right, 0) + 8) + 'px';
+      document.documentElement.style.setProperty('--kch-hudb', Math.round(hudEl.getBoundingClientRect().bottom + 8) + 'px'); // sağ üstteki "Chat'i göster" düğmesi bilgi yazısının altına kayar
       hudEl.classList.toggle('kch-hot', adShown() || (adOn && !!adStat.swapWhy && adStat.swapWhy !== 'ok')); // turuncu: reklam görüldü ya da reklamsız kaynak alınamadı
     } catch (e) { /* yoksay */ }
   }
@@ -3958,6 +3960,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       if (!document.body) return; // document-start'ta henüz gövde yok
       if (!adHud || !AD_CAN) {
         if (hudEl) { hudEl.remove(); hudEl = null; }
+        adHudBtnOff();
         if (hudTimer) { clearInterval(hudTimer); hudTimer = 0; window.removeEventListener('resize', adHudPlace); }
         return;
       }
@@ -4510,6 +4513,13 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.47.11', [
+      'Tam ekran ayarlarındaki **«Chat\'i gizle / göster»** düğmesi artık sütun sohbette de var.',
+      'Hata ayıklama bilgisi açıkken sağ üstteki «Chat\'i göster» düğmesi bilgi yazısının altına kayıyor; kapalıyken eski yerinde duruyor.',
+    ], [
+      'The **“Hide / Show chat”** button in the fullscreen settings is now available for the column chat too.',
+      'While Debug info is on, the “Show chat” button in the top-right moves below the info label; with it off, the button stays where it was.',
+    ]],
     ['1.47.10', [
       'Sohbet gizliyken pop-up ve sütun sohbet arasında geçince ekranda beliren kısa siyah yanıp sönme giderildi.',
     ], [
@@ -4971,21 +4981,21 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     const body = fsSetEl.querySelector('.kch-fsbody');
     body.textContent = '';
     const content = h('div', 'kch-menu');
+    if (fsChat) { // sadece tam ekranda: chat'i gizle / göster (en üst satır, iki modda da)
+      const tg = h('button', 'kch-menu-btn');
+      tg.type = 'button';
+      tg.appendChild(h('span', '', tr(fsChatHidden ? 'fsChatShow' : 'popHide')));
+      const ei = h('span', 'kch-mi-ico');
+      ei.style.color = '#53fc18';
+      ei.innerHTML = fsChatHidden
+        ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19c-6.4 0-10-7-10-7a18 18 0 0 1 5.1-5.9M9.9 5.2A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a18 18 0 0 1-2.2 3.2M1 1l22 22"/></svg>';
+      tg.appendChild(ei);
+      tg.onclick = () => { setFsChatHidden(!fsChatHidden); renderFsSettings(); };
+      content.appendChild(tg);
+    }
     if (popup) {
       const POS_LABEL = { bl: 'posBL', br: 'posBR', tl: 'posTL', tr: 'posTR', custom: 'posCustom' };
-      if (fsChat && fsChat.mode === 'popup') { // sadece tam ekranda: chat'i gizle / göster (en üst satır)
-        const tg = h('button', 'kch-menu-btn');
-        tg.type = 'button';
-        tg.appendChild(h('span', '', tr(fsChatHidden ? 'fsChatShow' : 'popHide')));
-        const ei = h('span', 'kch-mi-ico');
-        ei.style.color = '#53fc18';
-        ei.innerHTML = fsChatHidden
-          ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
-          : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19c-6.4 0-10-7-10-7a18 18 0 0 1 5.1-5.9M9.9 5.2A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a18 18 0 0 1-2.2 3.2M1 1l22 22"/></svg>';
-        tg.appendChild(ei);
-        tg.onclick = () => { setFsChatHidden(!fsChatHidden); renderFsSettings(); };
-        content.appendChild(tg);
-      }
       const SIZE_LABEL = { small: 'popSzS', medium: 'popSzM', large: 'popSzL', max: 'fsWMax', custom: 'posCustom' };
       // Boyut: Küçük → Orta → Büyük → Maksimum → Küçük ... Kilit sadece köşeden serbest boyutlandırmayı kapatır.
       content.appendChild(fsValueRow(tr('popSize'), tr(SIZE_LABEL[popSet.size]), () => {
