@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.47.9
+// @version      1.47.10
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -3147,7 +3147,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     if (!fsChat || fsChatHidden || fsChat.sliding) {
       const hid = fsChatHidden;
       saveFsSet({ mode });
+      fsEnterHidden = hid; // gizliyken yeni chat da gizli kurulsun; önce açılıp sonra kapanan bir yanıp sönme olmasın
       syncFsChat();
+      fsEnterHidden = false;
       if (fsChat && fsChatHidden !== hid) setFsChatHidden(hid);
       done();
       return;
@@ -4508,6 +4510,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.47.10', [
+      'Sohbet gizliyken pop-up ve sütun sohbet arasında geçince ekranda beliren kısa siyah yanıp sönme giderildi.',
+    ], [
+      'Fixed the brief black flash when switching between pop-up and column chat while the chat is hidden.',
+    ]],
     ['1.47.9', [
       'Tam ekran pop-up sohbette Kick\'in «Sohbet» başlığı yeniden gizlendi; başlıktaki kapatma okuna basınca sohbet artık kapanıp açılmaz hale gelmiyor.',
       'Sütun sohbet, bu okla kapatılan sohbet yüzünden boş açılmıyor.',
