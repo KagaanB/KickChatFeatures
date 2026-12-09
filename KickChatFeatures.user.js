@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.47.8
+// @version      1.47.9
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -2485,8 +2485,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     [data-kch-fs][data-kch-side="left"] > [data-kch-unit]{order:-1}
     [data-kch-fs][data-kch-side="left"] > [data-kch-ovl],[data-kch-fs][data-kch-side="left"] > .absolute{left:var(--kch-chat-w,0px)!important;right:0!important}
     [data-kch-fs][data-kch-side="left"] > .kch-fsopen{left:12px;right:auto}
-    [data-kch-fs][data-kch-side="left"] #channel-chatroom > .contents > div:first-child{flex-direction:row-reverse}
-    [data-kch-fs][data-kch-side="left"] #channel-chatroom > .contents > div:first-child > button.ml-auto{margin-left:0!important;margin-right:auto!important}
+    [data-kch-fs][data-kch-side="left"] #channel-chatroom > div > .contents > div:first-child{flex-direction:row-reverse}
+    [data-kch-fs][data-kch-side="left"] #channel-chatroom > div > .contents > div:first-child > button.ml-auto{margin-left:0!important;margin-right:auto!important}
     [data-kch-fs][data-kch-side="left"] #channel-chatroom svg[data-ds-icon="CollapseRight"]{transform:scaleX(-1)}
     [data-kch-fs="off"] > [data-kch-unit]{width:0!important;overflow:hidden;visibility:hidden;pointer-events:none;transition:width .25s ease,visibility 0s linear .25s}
     [data-kch-fs][data-kch-anim] > [data-kch-unit]{overflow:hidden}
@@ -2519,7 +2519,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     [data-kch-pop] > [data-kch-popunit] [data-testid="pinned-message-content"]{-webkit-line-clamp:unset!important;line-clamp:unset!important;display:block!important;overflow:visible!important}
     [data-kch-pop].cursor-none > [data-kch-popunit]{top:var(--kch-pyi,var(--kch-py,40%))}
     [data-kch-pop] > [data-kch-popunit] #channel-chatroom{width:100%!important;height:100%!important;opacity:1!important;flex:1 1 auto!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-    [data-kch-pop] > [data-kch-popunit] #channel-chatroom > .contents > div:first-child{display:none!important}
+    [data-kch-pop] > [data-kch-popunit] #channel-chatroom > div > .contents > div:first-child{display:none!important}
     [data-kch-pop] > [data-kch-popunit] #channel-chatroom div:has(> button[aria-label="Expand leaderboard"]),
     [data-kch-pop] > [data-kch-popunit] #channel-chatroom div:has(> div > button[aria-label="Expand leaderboard"]){display:none!important}
     [data-kch-pop] > [data-kch-popunit] #chatroom-footer div:has(> div > [data-testid="channel-points-button"]),
@@ -3047,6 +3047,15 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     openBtn.title = tr('fsChatShow');
     openBtn.onclick = () => setFsChatHidden(false);
     fs.appendChild(openBtn);
+    fsChat.onClick = (e) => { // başlık gizlenemese bile Kick'in kapatma düğmesi Kick'in durumunu değiştirmesin
+      const b = e.target instanceof Element ? e.target.closest('button') : null;
+      if (b && unit.contains(b) && b.querySelector('svg[data-ds-icon="CollapseRight"]')) {
+        e.preventDefault();
+        e.stopPropagation();
+        setFsChatHidden(true);
+      }
+    };
+    unit.addEventListener('click', fsChat.onClick, true);
     Object.assign(fsChat, { handle, resizer, openBtn, setW: applyPop, pinSeen: '' });
     fs.setAttribute('data-kch-noanim', '1'); // ilk yerleşimde kayma animasyonu olmasın
     applyPop();
@@ -4499,6 +4508,15 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.47.9', [
+      'Tam ekran pop-up sohbette Kick\'in «Sohbet» başlığı yeniden gizlendi; başlıktaki kapatma okuna basınca sohbet artık kapanıp açılmaz hale gelmiyor.',
+      'Sütun sohbet, bu okla kapatılan sohbet yüzünden boş açılmıyor.',
+      'Betik başlığına lisans bilgisi (GPL-3.0) eklendi.',
+    ], [
+      'Kick\'s “Chat” header is hidden again in the fullscreen pop-up chat; its close arrow can no longer leave the chat stuck closed.',
+      'The column chat no longer opens empty after the chat was closed with that arrow.',
+      'License info (GPL-3.0) was added to the script header.',
+    ]],
     ['1.47.8', [
       '**Reklam engelleyici (deneysel):** yayınları reklamsız oynatmayı dener. Ana pencerenin üst çubuğundaki yeni **kalkan simgesinden** açılır (yeşil = açık, kırmızı = kapalı); açtıktan sonra sayfayı yenile. Kick\'in yayın sunma şekline bağlı olduğundan Kick değişiklik yaparsa çalışmayabilir.',
       '**Hata ayıklama bilgisi:** reklam engelleyici penceresinde isteğe bağlı bir onay kutusu; yayının sağ üst köşesinde küçük, şeffaf bir durum yazısı gösterir. Reklam çıkarsa «REKLAM» uyarısı verir.',
