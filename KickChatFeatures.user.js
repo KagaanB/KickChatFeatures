@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.47.11
+// @version      1.47.22
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -2509,12 +2509,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       background:rgba(18,18,22,var(--kch-pa,.45));-webkit-backdrop-filter:blur(var(--kch-pb,14px)) saturate(1.5);backdrop-filter:blur(var(--kch-pb,14px)) saturate(1.5);
       border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);
       transform:none;transition:opacity .22s ease,transform .22s ease,left .3s ease,top .3s ease,width .3s ease,height .3s ease,visibility 0s}
-    [data-kch-pop] > [data-kch-popunit] div:not([role="dialog"]):not([role="dialog"] *):not([class*="calc(100%+8px)"]):not([class*="calc(100%+8px)"] *):not([id$="-panel"]):not([id$="-panel"] *):not([data-testid="pinned-message-modal"]):not([data-testid="pinned-message-modal"] *){background-color:transparent!important;background-image:none!important}
+    [data-kch-pop] > [data-kch-popunit] div:not([role="dialog"]):not([role="dialog"] *):not([class*="calc(100%+8px)"]):not([class*="calc(100%+8px)"] *):not([id$="-panel"]):not([id$="-panel"] *):not([data-testid="pinned-message-modal"]):not([data-testid="pinned-message-modal"] *):not(.z-absolute.overflow-hidden):not(.z-absolute.overflow-hidden *){background-color:transparent!important;background-image:none!important}
     [data-kch-pop] > [data-kch-popunit] #chat-expandable-panels-outlet *,[data-kch-pop] > [data-kch-popunit] [data-testid="pinned-message-modal"] *{text-shadow:none}
+    [data-kch-pop] > [data-kch-popunit] #channel-chatroom > div{width:100%!important;max-width:100%!important;min-width:0!important}
     [data-kch-pop] > [data-kch-popunit] #chatroom-messages{scrollbar-width:thin!important;scrollbar-color:rgba(255,255,255,.35) transparent!important}
-    [data-kch-pop] > [data-kch-popunit] #chatroom-messages::-webkit-scrollbar{width:8px}
-    [data-kch-pop] > [data-kch-popunit] #chatroom-messages::-webkit-scrollbar-track{background:transparent!important}
-    [data-kch-pop] > [data-kch-popunit] #chatroom-messages::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35)!important;border-radius:4px}
+    [data-kch-pop] > [data-kch-popunit] #chatroom-messages:hover{scrollbar-color:rgba(255,255,255,.65) transparent!important}
     [data-kch-pop] > [data-kch-popunit] [data-testid="pinned-message-modal"]{max-height:50vh;overflow-y:auto}
     [data-kch-pop] > [data-kch-popunit] [data-testid="pinned-message-content"]{-webkit-line-clamp:unset!important;line-clamp:unset!important;display:block!important;overflow:visible!important}
     [data-kch-pop].cursor-none > [data-kch-popunit]{top:var(--kch-pyi,var(--kch-py,40%))}
@@ -2541,13 +2540,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       border-radius:7px;background:rgba(255,255,255,.14);color:rgba(255,255,255,.85);transition:opacity .2s ease,left .3s ease,top .3s ease}
     .kch-popresize:hover{background:rgba(83,252,24,.3)}
     [data-kch-pop][data-kch-resize] > .kch-popresize{display:flex}
-    [data-kch-pop="off"] > .kch-popresize,[data-kch-pop="off"] > .kch-popsb{display:none!important}
-    .kch-popsb{position:absolute;left:calc(var(--kch-px,12px) + var(--kch-pw,380px) - 16px);top:calc(var(--kch-py,40%) + 16px);width:12px;height:calc(var(--kch-ph,450px) - 32px);
-      z-index:100002;border-radius:6px;background:rgba(255,255,255,.07);cursor:pointer;touch-action:none;transition:left .3s ease,top .3s ease,height .3s ease,opacity .2s ease}
-    .kch-popsb.kch-none{display:none}
-    .kch-popsb > i{position:absolute;left:3px;right:3px;top:0;height:30px;border-radius:3px;background:rgba(255,255,255,.4);cursor:grab}
-    .kch-popsb:hover > i{background:rgba(255,255,255,.65)}
-    [data-kch-pop].cursor-none > .kch-popsb{top:calc(var(--kch-pyi,var(--kch-py,40%)) + 16px);opacity:0;pointer-events:none}
+    [data-kch-pop="off"] > .kch-popresize{display:none!important}
     [data-kch-noanim] > *,[data-kch-dragging] > *{transition:none!important}
     .kch-root .kch-fsrange{flex:1;min-width:80px;margin:0;accent-color:#53fc18;cursor:pointer}
     .kch-root .kch-fsrow.kch-locked{cursor:default}
@@ -2984,30 +2977,18 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     });
   }
 
-  // Kaydırma çubuğunu mesaj listesine göre günceller; sabitlenmiş mesajı (yeni ise) Kick'in kendi "gizle" düğmesiyle kapatır
+  // Sabitlenmiş mesajı (yeni ise) Kick'in kendi "gizle" düğmesiyle kapatır
   function popTick() {
     if (!fsChat || fsChat.mode !== 'popup') return;
-    const msgs = fsChat.unit.querySelector('#chatroom-messages');
-    const sb = fsChat.sb, thumb = fsChat.thumb;
-    fsChat.msgs = msgs || null;
-    if (msgs && sb && thumb) {
-      // Çubuk, yazı yazma alanının (footer) üstünde bitsin
-      const ur = fsChat.unit.getBoundingClientRect(), mr = msgs.getBoundingClientRect();
-      const foot = fsChat.unit.querySelector('#chatroom-footer');
-      let bottom = mr.bottom;
-      if (foot) bottom = Math.min(bottom, foot.getBoundingClientRect().top);
-      const hh = Math.round(bottom - ur.top - 16 - 6);
-      if (hh > 40) sb.style.height = hh + 'px';
-      const over = msgs.scrollHeight - msgs.clientHeight;
-      if (over <= 1) sb.classList.add('kch-none');
-      else {
-        sb.classList.remove('kch-none');
-        const th = sb.clientHeight;
-        const tH = Math.max(28, Math.round(th * msgs.clientHeight / msgs.scrollHeight));
-        thumb.style.height = tH + 'px';
-        thumb.style.top = Math.round((th - tH) * Math.max(0, Math.min(1, msgs.scrollTop / over))) + 'px';
+    // Ödül / etkinlik kartı açık gelirse bir kez daraltılır (ayrıntı isteyen başlığa tıklayıp açar)
+    try {
+      const ab = fsChat.unit.querySelector('.z-absolute.overflow-hidden button[class*="accordion"][aria-expanded="true"]');
+      if (ab) {
+        const key = (ab.textContent || '').trim().slice(0, 60);
+        const seen = fsChat.accSeen || (fsChat.accSeen = new Set());
+        if (!seen.has(key)) { seen.add(key); ab.click(); }
       }
-    }
+    } catch (err) { /* yoksay */ }
     let modal = null;
     try { modal = fsChat.unit.querySelector('[data-testid="pinned-message-modal"]'); } catch (err) { /* yoksay */ }
     if (modal) {
@@ -3023,6 +3004,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     }
   }
 
+  // Kaydırma çubuğu: tutamacı sürükle ya da çubuğa tıkla
   function enterPopChat(fs, unit) {
     fsChat = { mode: 'popup', unit, parent: unit.parentElement, next: unit.nextSibling, container: fs, ro: null, marked: [], onClick: null };
     fsChatHidden = fsEnterHidden || !fsSet.auto;
@@ -3101,7 +3083,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
 
   function exitFsChat() {
     if (!fsChat) return;
-    const { unit, parent, next, container, ro, marked, onClick, openBtn, handle, resizer, sb, timer } = fsChat;
+    const { unit, parent, next, container, ro, marked, onClick, openBtn, handle, resizer, timer } = fsChat;
     clearTimeout(fsChat.animTimer);
     const pinAutoHid = fsChat.pinAutoHid;
     fsChat = null;
@@ -3111,7 +3093,6 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     openBtn.remove();
     if (handle) handle.remove();
     if (resizer) resizer.remove();
-    if (sb) sb.remove();
     if (timer) clearInterval(timer);
     const pinRestore = !!(pinAutoHid);
     marked.forEach((c) => c.removeAttribute('data-kch-ovl'));
@@ -4513,6 +4494,18 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.47.22', [
+      'Pop-up sohbette kaydırma çubuğunun arkası artık beyaz olmuyor; seçtiğin saydamlık ve cam görünümüne uyuyor. Fare sohbetin üzerindeyken çubuk biraz daha belirgin oluyor.',
+    ], [
+      'The pop-up chat\'s scrollbar track is no longer white; it follows your chosen transparency and glass look. The bar gets a bit more visible while the mouse is over the chat.',
+    ]],
+    ['1.47.21', [
+      'Pop-up sohbette yanıtla / sabitle düğmeleri artık sohbetin dışına taşmıyor.',
+      'Pop-up sohbette yayın ödül / etkinlik kartları artık saydam olmayıp okunabiliyor ve daralmış açılıyor; ayrıntı için başlığa tıklamak yeterli.',
+    ], [
+      'The reply / pin buttons no longer stick out of the pop-up chat.',
+      'Stream reward / event cards in the pop-up chat are no longer see-through, and they now open collapsed; click the header to see the details.',
+    ]],
     ['1.47.11', [
       'Tam ekran ayarlarındaki **«Chat\'i gizle / göster»** düğmesi artık sütun sohbette de var.',
       'Hata ayıklama bilgisi açıkken sağ üstteki «Chat\'i göster» düğmesi bilgi yazısının altına kayıyor; kapalıyken eski yerinde duruyor.',
