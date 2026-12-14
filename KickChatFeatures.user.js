@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.47.22
+// @version      1.50.1
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -151,6 +151,7 @@
     '" stroke-width="' + width + '" stroke-linecap="round" stroke-linejoin="round"' +
     (style ? ' style="' + style + '"' : '') + '>' + paths + '</svg>';
   const ICON = {
+    storageInfo: svgIcon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/>',16,'currentColor',2),
     copy: svgIcon('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>', 14, 'currentColor', 2),
     check: svgIcon('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 14, '#53fc18', 2.4),
     down: svgIcon('<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>', 13, 'currentColor', 2),
@@ -418,6 +419,7 @@
       restoreAsk: "Yedekte {n} kayıt var. Bu scriptteki aynı kayıtların üzerine yazılacak. Devam edilsin mi?",
       restoreDone: "{n} kayıt yüklendi. Sayfa yenileniyor.",
       restoreBad: "Bu dosya geçerli bir KickChatFeatures yedeği değil.",
+      restoreFailed: "İşlem tamamlanamadı. Yazılan kayıt sayısı {n}/{total}.",
       backupTitle: "Yedekleme",
       backupWhy: "Kayıtların yalnızca bu tarayıcıda (Tampermonkey içinde) durur. Bilgisayarı değiştirirsen, format atarsan ya da tarayıcıyı sıfırlarsan silinir. Önceden yedek alıp saklarsan istediğin yerde geri yükleyebilirsin.",
       backupSub: "Tüm kayıtlarını, favorilerini ve ayarlarını bir .json dosyası olarak indirir.",
@@ -586,6 +588,7 @@
       restoreAsk: "The backup has {n} records. Matching records in this script will be overwritten. Continue?",
       restoreDone: "{n} records restored. Reloading the page.",
       restoreBad: "This file is not a valid KickChatFeatures backup.",
+      restoreFailed: "Operation incomplete. Records written {n}/{total}.",
       backupTitle: "Backup",
       backupWhy: "Your records are stored only in this browser (inside Tampermonkey). If you switch computers, reformat, or reset the browser, they are lost. If you keep a backup, you can restore it anywhere.",
       backupSub: "Downloads all your records, favorites and settings as a .json file.",
@@ -754,6 +757,7 @@
       restoreAsk: "O backup tem {n} registros. Os registros correspondentes neste script serão sobrescritos. Continuar?",
       restoreDone: "{n} registros restaurados. Recarregando a página.",
       restoreBad: "Este arquivo não é um backup válido do KickChatFeatures.",
+      restoreFailed: "Operação incompleta. Registros gravados {n}/{total}.",
       backupTitle: "Backup",
       backupWhy: "Seus registros ficam apenas neste navegador (dentro do Tampermonkey). Se você trocar de computador, formatar ou redefinir o navegador, eles são perdidos. Se guardar um backup, poderá restaurá-lo em qualquer lugar.",
       backupSub: "Baixa todos os seus registros, favoritos e configurações como um arquivo .json.",
@@ -922,6 +926,7 @@
       restoreAsk: "Die Sicherung enthält {n} Einträge. Passende Einträge in diesem Skript werden überschrieben. Fortfahren?",
       restoreDone: "{n} Einträge wiederhergestellt. Seite wird neu geladen.",
       restoreBad: "Diese Datei ist keine gültige KickChatFeatures-Sicherung.",
+      restoreFailed: "Vorgang unvollständig. Gespeicherte Einträge {n}/{total}.",
       backupTitle: "Sicherung",
       backupWhy: "Deine Einträge liegen nur in diesem Browser (im Tampermonkey). Wechselst du den Computer, formatierst oder setzt den Browser zurück, gehen sie verloren. Mit einer Sicherung kannst du sie überall wiederherstellen.",
       backupSub: "Lädt alle deine Einträge, Favoriten und Einstellungen als .json-Datei herunter.",
@@ -1090,6 +1095,7 @@
       restoreAsk: "La sauvegarde contient {n} entrées. Les entrées correspondantes de ce script seront écrasées. Continuer ?",
       restoreDone: "{n} entrées restaurées. Rechargement de la page.",
       restoreBad: "Ce fichier n’est pas une sauvegarde KickChatFeatures valide.",
+      restoreFailed: "Opération incomplète. Enregistrements écrits {n}/{total}.",
       backupTitle: "Sauvegarde",
       backupWhy: "Tes données sont stockées uniquement dans ce navigateur (dans Tampermonkey). Si tu changes d’ordinateur, formates ou réinitialises le navigateur, elles sont perdues. Avec une sauvegarde, tu peux les restaurer n’importe où.",
       backupSub: "Télécharge tous tes enregistrements, favoris et réglages dans un fichier .json.",
@@ -1258,6 +1264,7 @@
       restoreAsk: "Il backup contiene {n} voci. Le voci corrispondenti in questo script verranno sovrascritte. Continuare?",
       restoreDone: "{n} voci ripristinate. Ricarico la pagina.",
       restoreBad: "Questo file non è un backup valido di KickChatFeatures.",
+      restoreFailed: "Operazione incompleta. Record scritti {n}/{total}.",
       backupTitle: "Backup",
       backupWhy: "I tuoi dati sono salvati solo in questo browser (dentro Tampermonkey). Se cambi computer, formatti o reimposti il browser, vanno persi. Con un backup puoi ripristinarli ovunque.",
       backupSub: "Scarica tutti i tuoi dati, preferiti e impostazioni come file .json.",
@@ -1426,6 +1433,7 @@
       restoreAsk: "バックアップには{n}件あります。このスクリプトの同じデータは上書きされます。続行しますか？",
       restoreDone: "{n}件を復元しました。ページを再読み込みします。",
       restoreBad: "このファイルは有効なKickChatFeaturesのバックアップではありません。",
+      restoreFailed: "処理が完了しませんでした。書き込み済み {n}/{total} 件。",
       backupTitle: "バックアップ",
       backupWhy: "記録はこのブラウザ（Tampermonkey内）にだけ保存されます。パソコンを変えたり、初期化したり、ブラウザをリセットすると失われます。バックアップを取っておけば、どこでも復元できます。",
       backupSub: "すべての記録、お気に入り、設定を.jsonファイルとしてダウンロードします。",
@@ -1446,6 +1454,349 @@
     }
     return 'en';
   }
+  Object.assign(I18N.tr, {
+    "arSearch": "Tüm kanallarda ara",
+    "arStats": "Depolama ve istatistikler",
+    "arContext": "Konuşma bağlamı",
+    "arAll": "Tüm kanallar",
+    "arFindChannel": "Kanal ara…",
+    "arNick": "Kullanıcı",
+    "arFrom": "Başlangıç",
+    "arTo": "Bitiş",
+    "arReplies": "Yalnızca yanıtlar",
+    "arFav": "Yalnızca favoriler",
+    "arGo": "Ara",
+    "arMore": "Daha fazla",
+    "arNotice": "Yalnızca kayıtlı mesajlar • Öncesi ve sonrası en fazla 10 mesaj",
+    "arOld": "En eski mesaj",
+    "arSaved": "Son başarılı yazma",
+    "arBackup": "Son yedek oluşturma",
+    "arSize": "Tahmini boyut (JSON)",
+    "arRead": "Okunamayan kanal",
+    "arActive": "Kayıt açık",
+    "arOther": "Diğer sekme kaydediyor",
+    "arOff": "Kayıt kapalı",
+    "arFail": "Kayıt hatası",
+    "arWait": "Kayıt beklemede",
+    "arDebug": "Hata ayıklama kaydı",
+    "arDates": "Tarih aralığını kontrol et",
+    "arChannel": "Kanal",
+    "arTotal": "Toplam",
+    "arLoading": "Taranıyor…",
+    "arPending": "Yazma bekleniyor",
+    "arSelf": "Yalnızca kendi hesapların",
+    "arMessages": "Mesajlar"
+  });
+  Object.assign(I18N.en, {
+    "arSearch": "Search all channels",
+    "arStats": "Storage and statistics",
+    "arContext": "Conversation context",
+    "arAll": "All channels",
+    "arFindChannel": "Search channels…",
+    "arNick": "Username",
+    "arFrom": "From",
+    "arTo": "To",
+    "arReplies": "Replies only",
+    "arFav": "Favorites only",
+    "arGo": "Search",
+    "arMore": "Show more",
+    "arNotice": "Saved messages only • Up to 10 before and after",
+    "arOld": "Oldest message",
+    "arSaved": "Last successful write",
+    "arBackup": "Last backup created",
+    "arSize": "Estimated size (JSON)",
+    "arRead": "Unreadable channels",
+    "arActive": "Recording enabled",
+    "arOther": "Another tab is recording",
+    "arOff": "Recording off",
+    "arFail": "Recording error",
+    "arWait": "Standby",
+    "arDebug": "Debug log",
+    "arDates": "Check the date range",
+    "arChannel": "Channel",
+    "arTotal": "Total",
+    "arLoading": "Scanning…",
+    "arPending": "Pending write",
+    "arSelf": "Your accounts only",
+    "arMessages": "Messages"
+  });
+  Object.assign(I18N.pt, {
+    "arSearch": "Pesquisar em todos os canais",
+    "arStats": "Armazenamento e estatísticas",
+    "arContext": "Contexto da conversa",
+    "arAll": "Todos os canais",
+    "arFindChannel": "Pesquisar canais…",
+    "arNick": "Usuário",
+    "arFrom": "De",
+    "arTo": "Até",
+    "arReplies": "Só respostas",
+    "arFav": "Só favoritos",
+    "arGo": "Pesquisar",
+    "arMore": "Ver mais",
+    "arNotice": "Mensagens salvas • Até 10 antes e depois",
+    "arOld": "Mensagem mais antiga",
+    "arSaved": "Última gravação",
+    "arBackup": "Último backup",
+    "arSize": "Tamanho estimado (JSON)",
+    "arRead": "Canais ilegíveis",
+    "arActive": "Registro ativo",
+    "arOther": "Outra aba registra",
+    "arOff": "Registro desativado",
+    "arFail": "Erro de registro",
+    "arWait": "Em espera",
+    "arDebug": "Log de depuração",
+    "arDates": "Confira as datas",
+    "arChannel": "Canal",
+    "arTotal": "Total",
+    "arLoading": "Buscando…",
+    "arPending": "Gravação pendente",
+    "arSelf": "Só suas contas",
+    "arMessages": "Mensagens"
+  });
+  Object.assign(I18N.de, {
+    "arSearch": "Alle Kanäle durchsuchen",
+    "arStats": "Speicher und Statistik",
+    "arContext": "Gesprächskontext",
+    "arAll": "Alle Kanäle",
+    "arFindChannel": "Kanäle suchen…",
+    "arNick": "Benutzer",
+    "arFrom": "Von",
+    "arTo": "Bis",
+    "arReplies": "Nur Antworten",
+    "arFav": "Nur Favoriten",
+    "arGo": "Suchen",
+    "arMore": "Mehr anzeigen",
+    "arNotice": "Gespeicherte Nachrichten • Bis zu 10 davor und danach",
+    "arOld": "Älteste Nachricht",
+    "arSaved": "Zuletzt gespeichert",
+    "arBackup": "Letzte Sicherung",
+    "arSize": "Geschätzte Größe (JSON)",
+    "arRead": "Nicht lesbare Kanäle",
+    "arActive": "Aufzeichnung aktiv",
+    "arOther": "Anderer Tab zeichnet auf",
+    "arOff": "Aufzeichnung aus",
+    "arFail": "Speicherfehler",
+    "arWait": "Wartet",
+    "arDebug": "Debug-Protokoll",
+    "arDates": "Zeitraum prüfen",
+    "arChannel": "Kanal",
+    "arTotal": "Gesamt",
+    "arLoading": "Suche…",
+    "arPending": "Speichern ausstehend",
+    "arSelf": "Nur eigene Konten",
+    "arMessages": "Nachrichten"
+  });
+  Object.assign(I18N.fr, {
+    "arSearch": "Rechercher dans tous les canaux",
+    "arStats": "Stockage et statistiques",
+    "arContext": "Contexte du message",
+    "arAll": "Tous les canaux",
+    "arFindChannel": "Rechercher un canal…",
+    "arNick": "Utilisateur",
+    "arFrom": "Du",
+    "arTo": "Au",
+    "arReplies": "Réponses seules",
+    "arFav": "Favoris seuls",
+    "arGo": "Rechercher",
+    "arMore": "Voir plus",
+    "arNotice": "Messages enregistrés • Jusqu’à 10 avant et après",
+    "arOld": "Plus ancien message",
+    "arSaved": "Dernière écriture",
+    "arBackup": "Dernière sauvegarde",
+    "arSize": "Taille estimée (JSON)",
+    "arRead": "Canaux illisibles",
+    "arActive": "Enregistrement actif",
+    "arOther": "Un autre onglet enregistre",
+    "arOff": "Enregistrement désactivé",
+    "arFail": "Erreur d’écriture",
+    "arWait": "En attente",
+    "arDebug": "Journal de débogage",
+    "arDates": "Vérifier les dates",
+    "arChannel": "Canal",
+    "arTotal": "Total",
+    "arLoading": "Recherche…",
+    "arPending": "Écriture en attente",
+    "arSelf": "Vos comptes uniquement",
+    "arMessages": "Messages"
+  });
+  Object.assign(I18N.it, {
+    "arSearch": "Cerca in tutti i canali",
+    "arStats": "Spazio e statistiche",
+    "arContext": "Contesto del messaggio",
+    "arAll": "Tutti i canali",
+    "arFindChannel": "Cerca canali…",
+    "arNick": "Utente",
+    "arFrom": "Dal",
+    "arTo": "Al",
+    "arReplies": "Solo risposte",
+    "arFav": "Solo preferiti",
+    "arGo": "Cerca",
+    "arMore": "Mostra altro",
+    "arNotice": "Messaggi salvati • Fino a 10 prima e dopo",
+    "arOld": "Messaggio più vecchio",
+    "arSaved": "Ultima scrittura",
+    "arBackup": "Ultimo backup",
+    "arSize": "Dimensione stimata (JSON)",
+    "arRead": "Canali illeggibili",
+    "arActive": "Registrazione attiva",
+    "arOther": "Registra un’altra scheda",
+    "arOff": "Registrazione disattivata",
+    "arFail": "Errore di registrazione",
+    "arWait": "In attesa",
+    "arDebug": "Registro di debug",
+    "arDates": "Controlla le date",
+    "arChannel": "Canale",
+    "arTotal": "Totale",
+    "arLoading": "Ricerca…",
+    "arPending": "Scrittura in attesa",
+    "arSelf": "Solo i tuoi account",
+    "arMessages": "Messaggi"
+  });
+  Object.assign(I18N.ja, {
+    "arSearch": "全チャンネルを検索",
+    "arStats": "ストレージと統計",
+    "arContext": "会話の前後",
+    "arAll": "全チャンネル",
+    "arFindChannel": "チャンネルを検索…",
+    "arNick": "ユーザー名",
+    "arFrom": "開始日",
+    "arTo": "終了日",
+    "arReplies": "返信のみ",
+    "arFav": "お気に入りのみ",
+    "arGo": "検索",
+    "arMore": "さらに表示",
+    "arNotice": "保存済みのメッセージのみ • 前後各10件まで",
+    "arOld": "最初のメッセージ",
+    "arSaved": "最終書き込み",
+    "arBackup": "最終バックアップ",
+    "arSize": "推定サイズ (JSON)",
+    "arRead": "読み込みエラー",
+    "arActive": "記録有効",
+    "arOther": "別のタブで記録中",
+    "arOff": "記録オフ",
+    "arFail": "記録エラー",
+    "arWait": "待機中",
+    "arDebug": "デバッグログ",
+    "arDates": "日付を確認してください",
+    "arChannel": "チャンネル",
+    "arTotal": "合計",
+    "arLoading": "検索中…",
+    "arPending": "書き込み待ち",
+    "arSelf": "自分のアカウントのみ",
+    "arMessages": "メッセージ"
+  });
+  Object.assign(I18N.tr, {
+    "txGo": "Çevir",
+    "txDraft": "Göndermeden önce çevir",
+    "txApply": "Sohbete aktar",
+    "txWrite": "Mesajını yaz…",
+    "txChange": "Sohbet kutusu değişti. Çeviriyi kopyalayabilirsin.",
+    "txAuto": "Otomatik çeviri",
+    "txExcept": "Hariç tutulan diller",
+    "txNote": "Dil tespiti için metin servise gider. Seçili dillerde otomatik çeviri gösterilmez.",
+    "txReply": "Yanıtlanan mesajı da çevir",
+    "txSame": "Çeviri gerekmiyor",
+    "txPanel": "Panel dili",
+    "txPreview": "Önizleme",
+    "txCopy": "Çeviriyi kopyala",
+    "txGuide": "Panel dilini kullan veya listeden farklı bir hedef dil seç."
+  });
+  Object.assign(I18N.en, {
+    "txGo": "Translate",
+    "txDraft": "Translate before sending",
+    "txApply": "Insert into chat",
+    "txWrite": "Write a message…",
+    "txChange": "The chat box changed. You can copy the translation.",
+    "txAuto": "Auto-translate",
+    "txExcept": "Excluded languages",
+    "txNote": "Text goes to the service for detection. Automatic translations are hidden for selected languages.",
+    "txReply": "Translate quoted messages",
+    "txSame": "No translation needed",
+    "txPanel": "Interface language",
+    "txPreview": "Preview",
+    "txCopy": "Copy translation",
+    "txGuide": "Use the interface language or choose another target language."
+  });
+  Object.assign(I18N.pt, {
+    "txGo": "Traduzir",
+    "txDraft": "Traduzir antes de enviar",
+    "txApply": "Inserir no chat",
+    "txWrite": "Escreva uma mensagem…",
+    "txChange": "O campo mudou. Copie a tradução.",
+    "txAuto": "Tradução automática",
+    "txExcept": "Idiomas excluídos",
+    "txNote": "O serviço recebe o texto para detectar o idioma. As traduções automáticas ficam ocultas nos idiomas selecionados.",
+    "txReply": "Traduzir a mensagem citada",
+    "txSame": "Tradução desnecessária",
+    "txPanel": "Idioma do painel",
+    "txPreview": "Prévia",
+    "txCopy": "Copiar tradução",
+    "txGuide": "Use o idioma do painel ou escolha outro idioma de destino."
+  });
+  Object.assign(I18N.de, {
+    "txGo": "Übersetzen",
+    "txDraft": "Vor dem Senden übersetzen",
+    "txApply": "In den Chat einfügen",
+    "txWrite": "Nachricht schreiben…",
+    "txChange": "Das Eingabefeld hat sich geändert. Kopiere die Übersetzung.",
+    "txAuto": "Automatisch übersetzen",
+    "txExcept": "Ausgeschlossene Sprachen",
+    "txNote": "Der Dienst erhält den Text zur Spracherkennung. Automatische Übersetzungen für gewählte Sprachen werden ausgeblendet.",
+    "txReply": "Zitierte Nachricht übersetzen",
+    "txSame": "Keine Übersetzung nötig",
+    "txPanel": "Sprache der Oberfläche",
+    "txPreview": "Vorschau",
+    "txCopy": "Übersetzung kopieren",
+    "txGuide": "Verwende die Sprache der Oberfläche oder wähle eine andere Zielsprache."
+  });
+  Object.assign(I18N.fr, {
+    "txGo": "Traduire",
+    "txDraft": "Traduire avant envoi",
+    "txApply": "Insérer dans le chat",
+    "txWrite": "Écrire un message…",
+    "txChange": "La saisie a changé. Copiez la traduction.",
+    "txAuto": "Traduction automatique",
+    "txExcept": "Langues exclues",
+    "txNote": "Le service reçoit le texte pour détecter la langue. Les traductions automatiques sont masquées pour les langues choisies.",
+    "txReply": "Traduire le message cité",
+    "txSame": "Traduction inutile",
+    "txPanel": "Langue du panneau",
+    "txPreview": "Aperçu",
+    "txCopy": "Copier la traduction",
+    "txGuide": "Utilisez la langue du panneau ou choisissez une autre langue cible."
+  });
+  Object.assign(I18N.it, {
+    "txGo": "Traduci",
+    "txDraft": "Traduci prima di inviare",
+    "txApply": "Inserisci in chat",
+    "txWrite": "Scrivi un messaggio…",
+    "txChange": "Il campo è cambiato. Copia la traduzione.",
+    "txAuto": "Traduzione automatica",
+    "txExcept": "Lingue escluse",
+    "txNote": "Il servizio riceve il testo per rilevare la lingua. Le traduzioni automatiche sono nascoste per le lingue selezionate.",
+    "txReply": "Traduci il messaggio citato",
+    "txSame": "Traduzione non necessaria",
+    "txPanel": "Lingua del pannello",
+    "txPreview": "Anteprima",
+    "txCopy": "Copia traduzione",
+    "txGuide": "Usa la lingua del pannello o scegli una lingua diversa."
+  });
+  Object.assign(I18N.ja, {
+    "txGo": "翻訳",
+    "txDraft": "送信前に翻訳",
+    "txApply": "チャットに挿入",
+    "txWrite": "メッセージを入力…",
+    "txChange": "入力欄が変わりました。翻訳をコピーしてください。",
+    "txAuto": "自動翻訳",
+    "txExcept": "除外する言語",
+    "txNote": "言語判定のためテキストはサービスに送信されます。選択した言語の自動翻訳は非表示になります。",
+    "txReply": "引用元も翻訳する",
+    "txSame": "翻訳は不要です",
+    "txPanel": "パネルの言語",
+    "txPreview": "プレビュー",
+    "txCopy": "翻訳をコピー",
+    "txGuide": "パネルの言語または別の翻訳先言語を選択します。"
+  });
   let lang = detectLanguage();
   try {
     const saved = GM_getValue(LANG_KEY, '');
@@ -1475,16 +1826,34 @@
   const watchedSlugs = new Set();
   let saveTimer = null;
 
-  // Başka bir sekme depolamayı değiştirirse (lider sekmenin kaydı, panelden silme) bu sekmenin belleği yenilenir
+  // Sekmeler kanalın tamamını yazıyor. Yalnızca yerel değişiklikleri son kayda tekrar uygula.
+  const pending = new Map();
+  const pendingFavs = new Set();
+  function latestChannel(slug, report) {
+    const data = GM_getValue(storageKey(slug), null) || { users: {} };
+    if (!data.users || typeof data.users !== 'object') throw new Error('Invalid channel data');
+    if (!data.emotes) data.emotes = {};
+    if (!Array.isArray(data.favs)) data.favs = [];
+    cleanupOld(slug, data, false);
+    const changes = pending.get(slug);
+    if (changes) changes.forEach(apply => apply(data, report));
+    return data;
+  }
+
+  // Bildirim gecikmiş olabilir. Yeni değer yerine depodaki en güncel sürümü esas al.
   function watchStorage(slug) {
     if (watchedSlugs.has(slug)) return;
     watchedSlugs.add(slug);
     try {
       GM_addValueChangeListener(storageKey(slug), (name, oldV, newV, remote) => {
-        if (!remote || !newV || !newV.users) return;
-        if (!newV.emotes) newV.emotes = {};
-        cache[slug] = newV;
-        refreshUI(slug);
+        if (!remote || restoring || !newV || !newV.users) return;
+        try {
+          const report = { tekrar: 0 };
+          cache[slug] = latestChannel(slug, report);
+          dbg('uzak-kayit', { kanal: slug, bekleyen: pending.get(slug)?.length || 0, ...report });
+          refreshUI(slug);
+          if (favEl) renderFavs();
+        } catch (e) { archiveErrors.add(slug); console.warn('[KickChatFeatures] sekme eşitlenemedi', e); }
       });
     } catch (e) { /* dinleyici yoksa sekmeler yine lider seçimiyle korunur */ }
   }
@@ -1493,7 +1862,7 @@
     if (!cache[slug]) {
       watchStorage(slug);
       let data = null;
-      try { data = GM_getValue(storageKey(slug), null); } catch (e) { /* yoksay */ }
+      try { data = GM_getValue(storageKey(slug), null); } catch (e) { archiveErrors.add(slug); }
       cache[slug] = data && data.users ? data : { users: {} };
       if (!cache[slug].emotes) cache[slug].emotes = {}; // emote adı -> resim adresi
       if (!Array.isArray(cache[slug].favs)) cache[slug].favs = []; // favori mesajlar
@@ -1506,7 +1875,7 @@
   //  - Kick'in "Yan Sohbet" penceresinden alınanlar (saat etiketi ':' olanlar; saatleri yanlış)
   //  - Aynı kişinin aynı mesajının (aynı Kick saati) 10 saniye içinde art arda tekrar kaydedilmesi
   //    (satırlar yeniden numaralandığında oluşan çift kayıtlar)
-  function cleanupOld(slug, data) {
+  function cleanupOld(slug, data, save = true) {
     let changed = false;
     if (!data.cleanedSideChat) {
       data.cleanedSideChat = true;
@@ -1551,7 +1920,7 @@
         (data.users[k].msgs || []).forEach((m) => { m[1] = undoubleWithEmote(String(m[1]), data.emotes); });
       });
     }
-    if (changed) scheduleSave(slug);
+    if (changed && save) scheduleSave(slug);
   }
 
   // 7TV çift okuma hatasından kalan, emote içeren çift kayıtları düzeltir (en az 3 kelimelik tekrarlar):
@@ -1568,7 +1937,11 @@
     return text;
   }
 
-  function scheduleSave(slug) {
+  function scheduleSave(slug, apply) {
+    if (apply) {
+      if (!pending.has(slug)) pending.set(slug, []);
+      pending.get(slug).push(apply);
+    }
     dirtySlugs.add(slug);
     if (!saveTimer) saveTimer = setTimeout(flush, SAVE_DEBOUNCE_MS);
   }
@@ -1581,8 +1954,22 @@
     if (restoring) return;
     let failed = false;
     Array.from(dirtySlugs).forEach((slug) => {
-      if (!cache[slug]) { dirtySlugs.delete(slug); return; }
-      try { GM_setValue(storageKey(slug), cache[slug]); dirtySlugs.delete(slug); } catch (e) { failed = true; console.warn('[KickChatFeatures] kaydedilemedi', e); }
+      try {
+        const report = { tekrar: 0 };
+        const data = latestChannel(slug, report);
+        data.kchSavedAt = Date.now();
+        GM_setValue(storageKey(slug), data);
+        archiveErrors.delete(slug);
+        // Yerel dizi kimliklerini koru. Diğer sekmelerin yazıları watchStorage ile gelir.
+        dbg('depoya-yazildi', { kanal: slug, islem: pending.get(slug)?.length || 0, ...report });
+        pending.delete(slug);
+        dirtySlugs.delete(slug);
+        if (pendingFavs.delete(slug)) setFavCount(slug, data.favs.length);
+        if (report.tekrar) {
+          cache[slug] = data;
+          queueMicrotask(() => refreshUI(slug));
+        }
+      } catch (e) { failed = true; archiveErrors.add(slug); dbg('yazma-hatasi', { kanal: slug, hata: e.name }); console.warn('[KickChatFeatures] kaydedilemedi', e); }
     });
     // Kaydedilemeyen kanallar listede kalır ve bir sonraki kayıtta yeniden denenir (art arda 5 başarısızlıktan sonra yeni mesaj gelene kadar beklenir)
     if (!failed) { saveFails = 0; return; }
@@ -1597,7 +1984,7 @@
       return m.length ? m[m.length - 1][0] : 0;
     };
     keys.sort((a, b) => last(a) - last(b));
-    keys.slice(0, keys.length - MAX_USERS).forEach((k) => delete data.users[k]);
+    keys.filter(k => !isSelf(k)).slice(0, keys.length - MAX_USERS).forEach(k => delete data.users[k]);
   }
 
   // Yeni (boş) kanal kaydında eski sürüm temizlikleri gerekmediği için bayrakları işaretli gelir
@@ -1609,7 +1996,7 @@
     const fresh = { users: {}, emotes: old.emotes || {}, favs: old.favs || [] };
     CLEANUP_FLAGS.forEach((f) => { fresh[f] = true; });
     cache[slug] = fresh;
-    scheduleSave(slug);
+    scheduleSave(slug, data => { data.users = {}; });
   }
 
   // =====================================================================
@@ -1626,6 +2013,7 @@
     try {
       trackPath();
       const slug = channelSlug();
+      const changedChannel = hbSlug !== slug;
       hbSlug = slug;
       let nowLeader = false;
       if (!isDisabled()) {
@@ -1641,13 +2029,19 @@
           nowLeader = true;
         }
       }
-      if (nowLeader && !leader) {
+      if (nowLeader && (!leader || changedChannel)) {
         leaderSince = Date.now();
-        delete cache[slug]; // devralınca güncel kaydı depolamadan yeniden oku
-        dbg('lider-oldum', { kanal: slug });
+        if (!dirtySlugs.has(slug)) delete cache[slug]; // bekleyen değişiklikleri koru
+        dbg('lider-oldum', { kanal: slug, gorunurluk: document.visibilityState });
+        // Yeni mesaj gelmesini beklemeden, pasifken değişen satırları yeniden oku.
+        queueMicrotask(() => {
+          if (!leader || channelSlug() !== slug || isDisabled()) return;
+          document.querySelectorAll(ROW_SEL).forEach(row => dirtyRows.add(row));
+          reconcile();
+        });
       } else if (!nowLeader && leader) {
         flush();
-        dbg('liderlik-birakildi', { kanal: slug });
+        dbg('liderlik-birakildi', { kanal: slug, gorunurluk: document.visibilityState });
       }
       leader = nowLeader;
     } catch (e) { /* yoksay */ }
@@ -1697,7 +2091,7 @@
       return;
     }
     if (node.nodeType !== 1) return;
-    if (node.hasAttribute('data-kch-tr')) return; // bizim eklediğimiz çeviri satırı mesajın parçası değil
+    if (node.hasAttribute('data-kch-tr') || node.classList.contains('kch-live-tools')) return; // bizim eklediğimiz çeviri satırı mesajın parçası değil
     const tag = node.tagName;
     if (tag === 'SCRIPT' || tag === 'STYLE' || node instanceof SVGElement) return;
     if (node.classList.contains('seventv-emote-text') || isHidden(node)) return;
@@ -1867,7 +2261,7 @@
   let loadStart = Date.now();
   let lastPath = location.pathname;
   function trackPath() {
-    if (location.pathname !== lastPath) { lastPath = location.pathname; loadStart = Date.now(); transRefresh(); transSweep(); refreshTransPane(); }
+    if (location.pathname !== lastPath) { lastPath = location.pathname; closeDraft(); loadStart = Date.now(); transRefresh(); transSweep(); refreshTransPane(); }
   }
 
   // "16:16" ya da "4:16 PM" -> günün dakikası (okunamazsa -1)
@@ -1902,20 +2296,28 @@
   function learnEmotes(slug, list) {
     if (!list.length) return;
     const data = load(slug);
-    let added = false;
+    const added = [];
     list.forEach(([n, s]) => {
       if (!own(data.emotes, n) && Object.keys(data.emotes).length < MAX_EMOTES) {
         data.emotes[n] = s;
-        added = true;
+        added.push([n, s]);
       }
     });
-    if (added) {
-      scheduleSave(slug);
+    if (added.length) {
+      scheduleSave(slug, current => {
+        let count = Object.keys(current.emotes).length;
+        added.forEach(([name, url]) => {
+          if (count < MAX_EMOTES && !own(current.emotes, name)) {
+            current.emotes[name] = url;
+            count++;
+          }
+        });
+      });
       refreshUI(slug);
     }
   }
 
-  // Son 5 kayıttan biri, 2 saniye içinde kaydedilmiş aynı metin/yanıt ise ve saat etiketleri tam 1 dakika farklıysa etiketi günceller (true döner)
+  // Son 5 kayıttan biri, 2 saniye içinde kaydedilmiş aynı metin/yanıt ise ve saat etiketleri tam 1 dakika farklıysa etiketi günceller (eski ve yeni satırı döner)
   function kbEchoMerge(list, msg, now) {
     const lm = labelMinutes(msg.timeLabel);
     if (lm < 0) return false;
@@ -1926,33 +2328,63 @@
       const om = labelMinutes(m[3]);
       if (om < 0) continue;
       const d = (lm - om + 1440) % 1440;
-      if (d === 1 || d === 1439) { m[3] = msg.timeLabel; return true; }
+      if (d === 1 || d === 1439) {
+        const before = m.slice();
+        m[3] = msg.timeLabel;
+        return { before, row: m };
+      }
     }
     return false;
   }
 
+  // Önceden kaydedilmiş satırları zaman ve eski içerikle eşleştir. Silinmiş kayıtları geri getirme.
+  function updateStoredRow(slug, key, before, row) {
+    const after = row.slice();
+    scheduleSave(slug, data => {
+      const user = getUser(data, key);
+      if (!user) return;
+      const i = user.msgs.findLastIndex(m => before.every((v, j) => m[j] === v));
+      if (i >= 0) user.msgs[i] = after.slice();
+    });
+  }
+
   // Yeni bir mesajı kullanıcının kayıtlarına ekler. Yenileme/devralma sonrası mükerrerse null döner.
-  function recordMessage(slug, msg) {
+  // Aynı göndericinin aynı saat, metin ve yanıta sahip satırlarını say.
+  // Kick saati dakikadır. Günler önceki eşleşmeleri veya saatsiz satırları uzun süre eşleştirme.
+  function recentMatches(rows, ref, needed = Infinity) {
+    let count = 0;
+    const span = ref[3] ? (FRESH_MAX_AGE_MIN + 1) * 60000 : LOAD_PHASE_MS;
+    for (let i = rows.length - 1; i >= 0; i--) {
+      const m = rows[i];
+      if (ref[0] - m[0] > span) break;
+      if (Math.abs(ref[0] - m[0]) <= span && m[1] === ref[1] &&
+          (m[2] || '') === (ref[2] || '') && (m[3] || '') === (ref[3] || '')) {
+        if (++count >= needed) break;
+      }
+    }
+    return count;
+  }
+
+  function recordMessage(slug, msg, occurrence = 1) {
     const lk = ukey(msg.name);
     if (!recordsEveryone(slug) && !isSelf(lk)) return null; // varsayılan: sadece kendi hesapların
     const data = load(slug);
     const existing = getUser(data, lk);
     if (existing && msg.color) existing.color = msg.color;
 
-    // Sayfa yenilenince (ya da liderlik devralınınca), daha önce kaydedilmiş bir mesaj yeniden çizilirse tekrar ekleme
-    if (existing && Date.now() - Math.max(loadStart, leaderSince) < LOAD_PHASE_MS) {
-      const dup = existing.msgs.slice(-60).some((m) =>
-        m[1] === msg.text && m[3] === msg.timeLabel && (m[2] || '') === (msg.reply || ''));
-      if (dup) {
-        dbg('yenileme-tekrari-atlandi', { nick: msg.name, label: msg.timeLabel, text: msg.text.slice(0, 60) });
-        return null;
-      }
+    const stamp = Date.now();
+    const candidate = [stamp, msg.text, msg.reply, msg.timeLabel];
+    if (existing && recentMatches(existing.msgs, candidate, occurrence) >= occurrence) {
+      dbg('satir-tekrari-atlandi', { kanal: slug, nick: msg.name, label: msg.timeLabel,
+        sira: occurrence, devirdenSonraMs: stamp - leaderSince });
+      return null;
     }
 
     // Aynı mesajın yerel eko satırı ile sunucu satırı art arda gelebilir ve Kick saatleri 1 dakika farklı olabilir: ikinci kez ekleme, saat etiketini güncelle
-    if (existing && kbEchoMerge(existing.msgs, msg, Date.now())) {
+    const echo = existing && kbEchoMerge(existing.msgs, msg, Date.now());
+    if (echo) {
       dbg('eko-tekrari-birlestirildi', { nick: msg.name, label: msg.timeLabel, text: msg.text.slice(0, 60) });
-      scheduleSave(slug);
+      updateStoredRow(slug, lk, echo.before, echo.row);
       refreshUI(slug, lk);
       return null;
     }
@@ -1961,13 +2393,30 @@
     u.name = msg.name;
     if (msg.color) u.color = msg.color;
     // Kayıt biçimi: [zaman, mesaj, yanıtlanan mesaj ('' ise düz mesaj), Kick'teki saat etiketi]
-    const entry = [Date.now(), msg.text, msg.reply, msg.timeLabel];
+    const entry = candidate;
     u.msgs.push(entry);
     const limit = msgLimitFor(lk);
     if (u.msgs.length > limit) u.msgs.splice(0, u.msgs.length - limit);
-    pruneUsers(data);
+    if (!existing) pruneUsers(data);
     dbg('kaydet', { nick: msg.name, label: msg.timeLabel, text: msg.text.slice(0, 60), yanit: !!msg.reply });
-    scheduleSave(slug);
+    const saved = entry.slice(), name = u.name, color = u.color;
+    scheduleSave(slug, (current, report) => {
+      const prior = getUser(current, lk);
+      // Diğer sekme bekleme aralığında aynı satırı depoya yazmış olabilir.
+      if (prior && recentMatches(prior.msgs, saved, occurrence) >= occurrence) {
+        if (report) report.tekrar++;
+        return;
+      }
+      const target = prior || (current.users[lk] = { name, msgs: [] });
+      target.name = name;
+      if (color) target.color = color;
+      const rows = target.msgs;
+      let pos = rows.length;
+      while (pos && rows[pos - 1][0] > saved[0]) pos--;
+      rows.splice(pos, 0, saved.slice());
+      if (rows.length > limit) rows.splice(0, rows.length - limit);
+      if (!prior) pruneUsers(current);
+    });
     refreshUI(slug, lk);
     return entry;
   }
@@ -1980,7 +2429,7 @@
       if (!p || dirtyRows.has(row)) {
         let msg = null;
         try { msg = parseRow(row); } catch (e) { dbg('okuma-hatasi', { hata: String((e && e.message) || e) }); }
-        p = { msg, seenAt: c.t, K: msg ? [msg.name, msg.timeLabel, msg.text, msg.reply].join('\u0001') : '' };
+        p = { msg, seenAt: c.t, K: msg ? [slug, msg.name, msg.timeLabel, msg.text, msg.reply].join('\u0001') : '' };
         parsedRows.set(row, p);
         if (msg) learnEmotes(slug, msg.emotes);
       }
@@ -1997,18 +2446,23 @@
   // Güncellenen kaydı döndürür, uygun değilse null.
   function mergeChangedRow(slug, row, msg, domCount, c) {
     const prev = lastKey.get(row);
-    if (!prev || prev.K === undefined || prev.name !== msg.name || prev.label !== msg.timeLabel || domCount.get(prev.K)) return null;
+    if (!prev || prev.slug !== slug || prev.K === undefined || prev.name !== msg.name || prev.label !== msg.timeLabel || domCount.get(prev.K)) return null;
     const prec = recorded.get(prev.K);
     const old = prec && prec.entries[prec.entries.length - 1];
     if (!old || c.t - old[0] >= 20000) return null;
-    old[1] = msg.text;
-    old[2] = msg.reply;
+    const before = old.slice();
+    const key = ukey(msg.name);
+    const user = getUser(load(slug), key);
+    const live = user && user.msgs.findLast(m => before.every((v, i) => m[i] === v));
+    if (!live) return null;
+    live[1] = msg.text;
+    live[2] = msg.reply;
     prec.entries.pop();
     prec.n = Math.max(0, prec.n - 1);
     dbg('birlestir', { nick: msg.name, label: msg.timeLabel, text: msg.text.slice(0, 60) });
-    scheduleSave(slug);
-    refreshUI(slug, ukey(msg.name));
-    return old;
+    updateStoredRow(slug, key, before, live);
+    refreshUI(slug, key);
+    return live;
   }
 
   // Ekranda kaydedilenden fazla olan satırlar yeni mesajdır
@@ -2021,12 +2475,15 @@
       if (!rec) recorded.set(K, (rec = { n: 0, entries: [], t: c.t }));
       if (n > rec.n) {
         const prev = lastKey.get(row);
-        const entry = (prev && prev.K !== K && mergeChangedRow(slug, row, msg, domCount, c)) || recordMessage(slug, msg);
-        if (entry) rec.entries.push(entry);
+        const entry = (prev && prev.K !== K && mergeChangedRow(slug, row, msg, domCount, c)) || recordMessage(slug, msg, n);
+        if (entry) {
+          rec.entries.push(entry);
+          liveRows.set(row, { slug, sig: liveSig(msg), entry });
+        }
         rec.n = n;
         rec.t = c.t;
       }
-      lastKey.set(row, { K, name: msg.name, label: msg.timeLabel });
+      lastKey.set(row, { slug, K, name: msg.name, label: msg.timeLabel });
     });
   }
 
@@ -2051,7 +2508,10 @@
       items.forEach((it) => domCount.set(it.K, (domCount.get(it.K) || 0) + 1));
       recordNewRows(slug, items, domCount, c);
       pruneRecorded(domCount, c);
+      captureErrors.delete(slug);
     } catch (e) {
+      captureErrors.add(channelSlug());
+      dbg('kayit-hatasi', { kanal: channelSlug(), hata: e.name });
       console.warn('[KickChatFeatures] kayıt hatası', e);
     }
   }
@@ -2073,8 +2533,13 @@
     he: 'עברית', az: 'Azərbaycanca', bg: 'Български', sr: 'Српски',
   };
   prefs.trans = readMap(TRANSCH_KEY);
-  const normTransCfg = (v) => ({ custom: !!v.custom, lang: own(TRANS_LANGS, v.lang) ? v.lang : 'en', engine: v.engine === 'deepl' ? 'deepl' : 'google' });
-  let transCfg = { custom: false, lang: 'en', engine: 'google' };
+  const normTransCfg = v => ({
+    custom: !!v.custom, lang: own(TRANS_LANGS,v.lang) ? v.lang : 'en',
+    engine: v.engine === 'deepl' ? 'deepl' : 'google',
+    excluded: Array.isArray(v.excluded) ? Array.from(new Set(v.excluded.filter(k=>typeof k==='string' && /^[a-z]{2,3}$/.test(k)))) : [],
+    replies: v.replies === true
+  });
+  let transCfg = normTransCfg({});
   try { const v = JSON.parse(GM_getValue(TRANSTL_KEY, '{}')); if (v && typeof v === 'object') transCfg = normTransCfg(v); } catch (e) { /* yoksay */ }
   const TRANSKEY_KEY = 'kch_transkey'; // DeepL anahtarı (yedeğe girmez)
   let transKey = '';
@@ -2177,7 +2642,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       transTimer = 0;
       const list = Array.from(transRows);
       transRows.clear();
-      list.forEach(translateRow);
+      list.forEach(row=>translateRow(row,false));
     }, 150);
   }
 
@@ -2185,10 +2650,10 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   const transWorth = (t) => (t.match(/\p{L}/gu) || []).length >= 3 && t[0] !== '!';
   const transNorm = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 
-  // ---- Çeviri motorları: Google (varsayılan), Microsoft Edge (anahtarsız), DeepL (kendi anahtarın). Biri başarısız olursa Google'a düşer.
+  // Google veya DeepL. DeepL başarısız olduğunda Google yedeği kullanılır.
   function gReq(opts, ok, fail) {
     try {
-      GM_xmlhttpRequest(Object.assign({
+      return GM_xmlhttpRequest(Object.assign({
         timeout: 8000,
         onerror: () => fail(),
         ontimeout: () => fail(),
@@ -2210,7 +2675,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     if (!transKey) { job.why = 'nokey'; done(null); return; }
     if (DEEPL_OK.indexOf(job.tl) < 0) { job.why = 'nolang'; done(null); return; }
     const host = /:fx$/.test(transKey) ? 'api-free.deepl.com' : 'api.deepl.com';
-    gReq({
+    return gReq({
       method: 'POST',
       url: 'https://' + host + '/v2/translate',
       headers: { Authorization: 'DeepL-Auth-Key ' + transKey, 'Content-Type': 'application/json' },
@@ -2233,42 +2698,127 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     el.style.color = transStat.k === 'ok' ? '#53fc18' : '#f5a623';
   }
   function setTransStat(k, e) { transStat = { k, e }; updateEngStat(); }
+  // Aynı motor, hedef ve metin için tüm satırlar tek isteği paylaşır.
+  const txJobs = new Map();
+  let txEpoch = 0;
   function transRun(job, finish) {
-    const eng = transCfg.engine;
-    const viaGoogle = () => engGoogle(job, (r) => {
-      if (eng === 'google') setTransStat(r && r.t ? 'ok' : 'fail', 'google');
-      else setTransStat(r && r.t ? (job.why || 'fall') : 'fail', eng);
+    const valid = () => !job.done && job.epoch === txEpoch;
+    const fallback = () => {
+      if (!valid()) return;
+      job.handle = engGoogle(job, r => {
+        if (!valid()) return;
+        setTransStat(r?.t ? (job.eng === 'google' ? 'ok' : job.why || 'fall') : 'fail', job.eng);
+        finish(r);
+      });
+    };
+    if (job.eng !== 'deepl') { fallback(); return; }
+    const handle = engDeepl(job, r => {
+      if (!valid()) return;
+      if (!r?.t) { fallback(); return; }
+      setTransStat('ok',job.eng);
       finish(r);
     });
-    const pick = (r) => { if (r && r.t) { setTransStat('ok', eng); finish(r); } else viaGoogle(); };
-    if (eng === 'deepl') engDeepl(job, pick);
-    else viaGoogle();
+    if (handle) job.handle = handle;
   }
-
   function transPump() {
     while (transBusy < 3 && transQueue.length) {
       const job = transQueue.shift();
+      if (job.done) continue;
+      // DOM'dan çıkmış mesajlar için ağ isteği başlatma. Kalan sıra FIFO.
+      if (!job.listeners.some(l => l.valid())) {
+        job.done = true;
+        txJobs.delete(job.key);
+        continue;
+      }
       transBusy++;
-      let done = false;
-      const finish = (res) => { if (done) return; done = true; transBusy--; job.cb(res); transPump(); };
-      try { transRun(job, finish); } catch (e) { finish(null); }
+      const finish = res => {
+        if (job.done || job.epoch !== txEpoch) return;
+        job.done = true;
+        transBusy--;
+        txJobs.delete(job.key);
+        if (res?.t) {
+          if (transCache.size >= 800) transCache.delete(transCache.keys().next().value);
+          transCache.set(job.key,res);
+        }
+        for (const l of job.listeners) {
+          try { if (l.valid()) l.cb(res); } catch (e) { /* satır kaldırıldı */ }
+        }
+        queueMicrotask(transPump);
+      };
+      try { transRun(job,finish); } catch (e) { finish(null); }
     }
   }
-
-  function transFetch(text, cb) {
-    const tl = transTarget();
-    const key = transCfg.engine + '|' + tl + '|' + text;
-    const hit = transCache.get(key);
-    if (hit) { cb(hit); return; }
-    if (transQueue.length > 40) transQueue.shift().cb(null); // kuyruk dolarsa en eskiyi bırak
-    transQueue.push({ text, tl, cb: (res) => {
-      if (res && res.t) {
-        if (transCache.size > 800) transCache.delete(transCache.keys().next().value);
-        transCache.set(key, res);
+  function transFetch(text, tl, valid, cb) {
+    if (!valid()) return;
+    const eng = transCfg.engine;
+    const key = JSON.stringify([eng,tl,text]);
+    if (transCache.has(key)) { cb(transCache.get(key)); return; }
+    const active = txJobs.get(key);
+    if (active) { active.listeners.push({ valid,cb }); return; }
+    const job = { key,eng,text,tl,epoch:txEpoch,done:false,listeners:[{ valid,cb }] };
+    txJobs.set(key,job);
+    transQueue.push(job);
+    if (transQueue.length > 40 && transQueue.length % 16 === 0) {
+      for (let i = transQueue.length-1; i >= 0; i--) {
+        const j = transQueue[i];
+        j.listeners = j.listeners.filter(l => l.valid());
+        if (!j.listeners.length) { txJobs.delete(j.key); transQueue.splice(i,1); }
       }
-      cb(res);
-    } });
+    }
     transPump();
+  }
+  function txReset() {
+    txEpoch++;
+    clearTimeout(transTimer); transTimer = 0; transRows.clear();
+    for (const job of txJobs.values()) {
+      job.done = true;
+      try { job.handle?.abort?.(); } catch (e) {}
+    }
+    txJobs.clear(); transQueue.length = 0; transBusy = 0;
+    transSig = new WeakMap();
+    transStat = null;
+    document.querySelectorAll('[data-kch-tr],.tx-render').forEach(el=>el.remove());
+    if (draftWin) draftWin.invalidate();
+  }
+  const txBase = code => String(code || '').toLowerCase().split('-')[0];
+  function txPhrase(text, target, manual, valid, cb) {
+    const plain = transClean(text);
+    const prot = transProtect(plain);
+    const bare = prot.text.replace(TRANS_TOK,' ');
+    if (!plain || (manual ? !/\p{L}/u.test(bare) : !transWorth(bare))) { cb(''); return; }
+    transFetch(prot.text,target,valid,res=>{
+      if (!res?.t) { cb(null); return; }
+      const source = txBase(res.s);
+      const translated = transRestore(res.t,prot.found);
+      if (source === txBase(target) || (!manual && transCfg.excluded.includes(source)) ||
+          transNorm(translated) === transNorm(plain)) cb('');
+      else cb(translated);
+    });
+  }
+
+  function txLines(box, text, reply, target, manual, valid) {
+    const quote = transCfg.replies && reply ? splitReply(reply) : null;
+    const pieces = quote ? [quote.what,text] : [text];
+    const values = new Array(pieces.length);
+    if (manual) box.textContent = '…';
+    pieces.forEach((piece,i) => txPhrase(piece,target,manual,valid,value=>{
+      if (!valid()) return;
+      values[i] = value;
+      const done = !values.includes(undefined);
+      const sc = box.closest('#chatroom-messages');
+      const bottom = sc && sc.scrollHeight-sc.clientHeight-sc.scrollTop < 80;
+      box.replaceChildren();
+      values.forEach((v,j)=>{
+        if (!v) return;
+        const isQuote = quote && j===0;
+        const line = h('div',isQuote ? 'tx-quote' : '');
+        if (!isQuote) line.appendChild(flagEl(target,15,10,'margin:0 5px 1px 0;vertical-align:middle'));
+        line.appendChild(document.createTextNode(isQuote ? '↳ '+quote.who+': '+v : v));
+        box.appendChild(line);
+      });
+      if (manual && !box.childNodes.length) box.textContent = !done ? '…' : tr(values.includes(null) ? 'engStatFail' : 'txSame');
+      if (bottom) sc.scrollTop = sc.scrollHeight;
+    }));
   }
 
   function rowBlock(row) {
@@ -2278,54 +2828,204 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     return prefix ? prefix.parentElement : null;
   }
 
-  function translateRow(row) {
+  function translateRow(row, manual = false) {
     try {
-      if (!transOn || !row.isConnected) return;
-      const sig0 = row.textContent;
-      if (transSig.get(row) === sig0) return;   // satır değişmedi
-      transSig.set(row, sig0);
-      const msg = parseRow(row, true);
+      if (!row.isConnected || !TRANS_CAN) return;
       const block = rowBlock(row);
-      if (!msg || !block) return;
-      const plain = transClean(msg.plain || '');
-      const old = block.querySelector(':scope > [data-kch-tr]');
-      const tgt = transTarget();
-      const key = transCfg.engine + '|' + tgt + '|' + plain;
-      const prot = transProtect(plain);
-      if (!plain || !transWorth(prot.text.replace(TRANS_TOK, ' '))) { if (old) old.remove(); return; }
-      if (old && old.getAttribute('data-kch-tr') === key) return;
-      if (old) old.remove();
-      transFetch(prot.text, (res0) => {
+      const old = row.querySelector('[data-kch-tr]');
+      if (!manual && !transOn && !old) return;
+      const msg = block && parseRow(row,true);
+      if (!msg) { old?.remove(); transSig.delete(row); return; }
+      const sig = liveSig(msg);
+      const prev = transSig.get(row);
+      const same = prev && prev.sig === sig && prev.block === block;
+      if (manual && old && same && old.childNodes.length) {
+        old.remove();
+        transSig.set(row,{sig,block,hidden:true});
+        return;
+      }
+      if (!manual && same && (prev.hidden || (old && old === prev.box))) return;
+      old?.remove();
+      if (!manual && !transOn) { transSig.delete(row); return; }
+      const target = transTarget(), epoch = txEpoch;
+      const box = h('div','');
+      box.setAttribute('data-kch-tr',manual ? 'manual' : 'auto');
+      const state = { sig,block,box };
+      transSig.set(row,state);
+      block.appendChild(box);
+      const valid = () => {
+        if (epoch !== txEpoch || !box.isConnected || (!manual && !transOn) ||
+            target !== transTarget() || transSig.get(row) !== state) return false;
         try {
-          const res = res0 && res0.t ? { t: transRestore(res0.t, prot.found), s: res0.s } : null;
-          if (!transOn || !res || !res.t || !row.isConnected) return;
-          if (res.s && res.s.toLowerCase().split('-')[0] === tgt.toLowerCase().split('-')[0]) return; // zaten hedef dilde
-          if (transNorm(res.t) === transNorm(plain)) return;           // çeviri aynı
-          // Kick listesi satırları yeniden kullanır: satır hâlâ aynı mesajı gösteriyor mu?
-          const cur = parseRow(row, true);
-          const b2 = rowBlock(row);
-          if (!cur || !b2 || transClean(cur.plain || '') !== plain) return;
-          const prev = b2.querySelector(':scope > [data-kch-tr]');
-          if (prev) prev.remove();
-          const el = document.createElement('div');
-          el.setAttribute('data-kch-tr', key);
-          el.appendChild(flagEl(tgt, 15, 10, 'margin:0 5px 1px 0;vertical-align:middle'));
-          el.appendChild(document.createTextNode(res.t));
-          // Sohbet en alttaysa satır uzayınca oradan kaymasın
-          const sc = row.closest('#chatroom-messages');
-          const atBottom = !!sc && sc.scrollHeight - sc.scrollTop - sc.clientHeight < 80;
-          b2.appendChild(el);
-          transSig.set(row, row.textContent);
-          if (atBottom) sc.scrollTop = sc.scrollHeight;
-        } catch (e) { /* yoksay */ }
-      });
-    } catch (e) { /* yoksay */ }
+          const cur = parseRow(row,true);
+          return !!cur && liveSig(cur) === sig;
+        } catch (e) { return false; }
+      };
+      txLines(box,msg.plain || '',msg.reply,target,manual,valid);
+    } catch (e) { /* Kick satırı yeniden oluşturdu */ }
+  }
+  function transSweep() {
+    txReset();
+    if (transOn) transSchedule(document.querySelectorAll(ROW_SEL));
   }
 
-  function transSweep() {
-    transSig = new WeakMap();
-    if (transOn) document.querySelectorAll(ROW_SEL).forEach(translateRow);
-    else document.querySelectorAll('[data-kch-tr]').forEach((n) => n.remove());
+  const txGlyph = svgIcon('<path d="M2 5h12M8 2v3M12 5c-1 5-4 9-10 12M4 9c1 3 3 5 6 7M12 22l5-13 5 13M14 18h6"/>',16,'currentColor',1.8);
+  function txButton(action, label = 'txGo') {
+    const btn = h('button','tx-icon');
+    btn.type = 'button';
+    btn.innerHTML = txGlyph;
+    btn.title = tr(label);
+    btn.setAttribute('aria-label',btn.title);
+    btn.onclick = e => { e.preventDefault(); e.stopPropagation(); action(); };
+    return btn;
+  }
+  function txHistory(row, text, reply, host = row) {
+    if (!TRANS_CAN) return;
+    const btn = txButton(()=>{
+      const old = row.querySelector(':scope > .tx-render');
+      if (old) { old.remove(); return; }
+      const box = h('div','tx-render');
+      box.onclick = e=>e.stopPropagation();
+      row.appendChild(box);
+      const epoch = txEpoch, target = transTarget();
+      txLines(box,text,reply,target,true,()=>box.isConnected && epoch===txEpoch && target===transTarget());
+    });
+    host.appendChild(btn);
+  }
+  // Taslak yalnızca kullanıcının Çevir komutunda servise gider. Gönderme işlemi yok.
+  let draftWin = null, lastDraftLang = '';
+  const txEditor = () => document.querySelector(
+    '#chatroom-footer [contenteditable="true"],#chatroom-footer textarea,#chatroom-input [contenteditable="true"],#chatroom-input[contenteditable="true"],#channel-chatroom [contenteditable="true"][role="textbox"],#channel-chatroom [data-lexical-editor="true"]');
+  const txRead = el => !el ? '' : el.tagName === 'TEXTAREA' ? el.value : el.innerText || '';
+  function closeDraft() { if (draftWin) draftWin.remove(); draftWin = null; }
+  function anchorDraft(win, trigger) {
+    let last = '';
+    function position() {
+      if (draftWin !== win || !win.isConnected) return;
+      if (!trigger.isConnected) trigger = document.getElementById('kch-draft-trigger');
+      if (!trigger) { closeDraft(); return; }
+      const r = trigger.getBoundingClientRect();
+      const room = trigger.closest('#chatroom-footer') || trigger.closest('#channel-chatroom');
+      const bounds = room && room.getBoundingClientRect();
+      const edge = 8, gap = 6;
+      const width = Math.min(innerWidth - edge*2, 390, bounds && bounds.width >= 260 ? bounds.width - 2*edge : 390);
+      const center = r.left + r.width/2;
+      let x = center - width/2;
+      if (bounds && bounds.width >= width+2*edge) {
+        x = Math.max(bounds.left+edge,Math.min(x,bounds.right-edge-width));
+      }
+      const left = Math.round(Math.max(edge,Math.min(x,innerWidth-edge-width)));
+      const bottom = Math.round(Math.max(edge,innerHeight-r.top+gap));
+      const available = innerHeight-bottom-edge;
+      const above = available >= 155 || available >= innerHeight-r.bottom-gap-edge;
+      const top = Math.round(r.bottom+gap);
+      const height = Math.max(60,above ? available : innerHeight-top-edge);
+      const signature = [left,bottom,top,width,height,above].join('/');
+      if (signature !== last) {
+        last = signature;
+        Object.assign(win.style,{
+          transform:'none',boxSizing:'border-box',width:width+'px',left:left+'px',
+          top:above?'auto':top+'px',bottom:above?bottom+'px':'auto',maxHeight:height+'px'
+        });
+      }
+      requestAnimationFrame(position);
+    }
+    position();
+  }
+  function openDraft(trigger = null) {
+    if (draftWin) { closeDraft(); return; }
+    const editor = txEditor(), original = txRead(editor), path = location.pathname;
+    const win = draftWin = createWindow('kch-draft',[
+      '<div class="kch-head">',txGlyph,'<span class="kch-title" data-i18n="txDraft"></span>',
+      '<button type="button" class="kch-close kch-x" data-i18n-title="close">',ICON.close,'</button></div>',
+      '<div class="tx-body"><textarea rows="3" data-i18n-ph="txWrite"></textarea>',
+      '<div class="tx-actions"><select data-i18n-title="transTarget"></select><button type="button" class="tx-primary" data-i18n="txGo"></button></div>',
+      '<div class="tx-status" role="status"></div><textarea class="tx-output" rows="3" data-i18n-ph="txPreview" readonly></textarea>',
+      '<div class="tx-actions"><button type="button" class="tx-copy" data-i18n="txCopy"></button><button type="button" class="tx-apply tx-primary" data-i18n="txApply"></button></div>',
+      '<div class="tx-small" data-i18n="transEngineTip"></div></div>']);
+    const pick = s => win.querySelector(s);
+    const input = pick('textarea'), out = pick('.tx-output'), langPick = pick('select');
+    const go = pick('.tx-primary'), copy = pick('.tx-copy'), apply = pick('.tx-apply'), status = pick('.tx-status');
+    Object.entries(TRANS_LANGS).forEach(([k,v]) => langPick.add(new Option(v,k)));
+    langPick.value = lastDraftLang || (transTarget()==='en' ? 'tr' : 'en');
+    input.value = original;
+    let revision = 0;
+    win.invalidate = () => {
+      revision++;
+      status.textContent = out.value = '';
+      copy.disabled = apply.disabled = true;
+      go.disabled = !input.value.trim();
+    };
+    win.invalidate();
+    input.oninput = win.invalidate;
+    langPick.onchange = win.invalidate;
+    pick('.kch-close').onclick = closeDraft;
+    win.addEventListener('keydown',e=>e.stopPropagation());
+    win.addEventListener('keyup',e=>e.stopPropagation());
+    go.onclick = ()=>{
+      win.invalidate();
+      const rev = revision, target = lastDraftLang = langPick.value;
+      const epoch = txEpoch;
+      const valid = () => draftWin === win && rev === revision && epoch === txEpoch && location.pathname===path;
+      const raw = input.value.trim();
+      if (!raw) return;
+      status.textContent = '…';
+      go.disabled = true;
+      // Bağlantılar, etiketler ve korunan sözcükler çeviri sonucunda geri eklenir.
+      const urls = [];
+      const protectedText = transProtect(raw.replace(/(?:https?:\/\/|www\.)\S+/gi, v=>{ urls.push(v); return 'KCFURL'+(urls.length-1)+'END'; }));
+      transFetch(protectedText.text,target,valid,res=>{
+        go.disabled = false;
+        if (!res?.t) { status.textContent = tr('engStatFail'); return; }
+        const value = transRestore(res.t,protectedText.found).replace(/KCFURL(\d+)END/gi,(m,i)=>urls[i] || m);
+        if (!value || urls.some(url=>!value.includes(url)) || protectedText.found.some(word=>!value.includes(word))) { status.textContent = tr('engStatFail'); return; }
+        out.value = value;
+        copy.disabled = false;
+        apply.disabled = !editor || !editor.isConnected || txRead(editor)!==original;
+        status.textContent = tr(apply.disabled ? 'txChange' : 'txPreview');
+      });
+    };
+    copy.onclick = ()=>{ if (out.value) { copyText(out.value); status.textContent = tr('copied'); } };
+    apply.onclick = ()=>{
+      if (!out.value || !editor || editor!==txEditor() || !editor.isConnected || txRead(editor)!==original ||
+          location.pathname!==path || editor.querySelector('img,[contenteditable="false"],[data-mention]')) {
+        status.textContent = tr('txChange'); return;
+      }
+      try {
+        editor.focus();
+        if (editor.tagName==='TEXTAREA') {
+          if (editor.maxLength>=0 && out.value.length>editor.maxLength) throw Error();
+          Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(editor,out.value);
+          editor.dispatchEvent(new Event('input',{bubbles:true}));
+        } else {
+          const selection = window.getSelection(), range = document.createRange();
+          range.selectNodeContents(editor);
+          selection.removeAllRanges(); selection.addRange(range);
+          document.execCommand('insertText',false,out.value);
+          selection.collapseToEnd();
+        }
+        requestAnimationFrame(()=>{
+          if (draftWin!==win) return;
+          if (txRead(editor).trim()===out.value.trim()) closeDraft();
+          else status.textContent = tr('txChange');
+        });
+      } catch (e) { status.textContent = tr('txChange'); }
+    };
+    if (trigger) anchorDraft(win,trigger);
+    input.focus({preventScroll:true});
+    input.setSelectionRange(input.value.length,input.value.length);
+  }
+  function mountDraft() {
+    if (!TRANS_CAN) return;
+    const old = document.getElementById('kch-draft-trigger');
+    const send = document.getElementById('send-message-button');
+    if (!send?.parentElement || noChannel()) { old?.remove(); return; }
+    if (old && old.parentNode===send.parentNode) { old.title = tr('txDraft'); return; }
+    old?.remove();
+    const btn = txButton(()=>openDraft(btn),'txDraft');
+    btn.id = 'kch-draft-trigger';
+    btn.onmousedown = e=>e.preventDefault();
+    send.parentNode.insertBefore(btn,send);
   }
 
   function setTrans(on) {
@@ -2354,45 +3054,32 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     sw.setAttribute('aria-checked', transOn ? 'true' : 'false');
     sw.disabled = !TRANS_CAN || noChannel();
     sw.querySelector('b').textContent = tr(transOn ? 'switchOn' : 'switchOff');
-    const sw2 = ctrlEl.querySelector('.kch-sw-tcustom');
-    sw2.setAttribute('aria-checked', transCfg.custom ? 'true' : 'false');
-    sw2.disabled = !TRANS_CAN;
-    const wrap = ctrlEl.querySelector('.kch-tselwrap');
-    wrap.style.display = transCfg.custom ? '' : 'none';
-    const sbtn = wrap.querySelector('.kch-tselbtn');
-    sbtn.textContent = '';
-    sbtn.appendChild(flagEl(transCfg.lang));
-    sbtn.appendChild(document.createTextNode(TRANS_LANGS[transCfg.lang] || transCfg.lang));
-    const chev = document.createElement('span'); chev.className = 'kch-tchev'; chev.textContent = '▾';
-    sbtn.appendChild(chev);
-    wrap.querySelectorAll('.kch-tli').forEach((it) => it.classList.toggle('kch-cur', it.dataset.code === transCfg.lang));
-    if (!transCfg.custom) wrap.querySelector('.kch-tlistbox').style.display = 'none';
-    const q1 = ctrlEl.querySelector('.kch-qt-custom'), q2 = ctrlEl.querySelector('.kch-qt-skip');
-    if (q1) q1.textContent = tr('transCustomNote');
-    if (q2) q2.textContent = tr('transSkipTip');
-    const tin = ctrlEl.querySelector('.kch-transin:not(.kch-deeplkey)');
-    if (tin && document.activeElement !== tin) tin.value = transSkipRaw;
-    const engNames = { google: 'Google', deepl: 'DeepL' };
-    const ebtn = ctrlEl.querySelector('.kch-engbtn');
-    ebtn.textContent = '';
-    ebtn.appendChild(document.createTextNode(engNames[transCfg.engine]));
-    updateEngStat();
-    const echev = document.createElement('span'); echev.className = 'kch-tchev'; echev.textContent = '▾';
-    ebtn.appendChild(echev);
-    ctrlEl.querySelectorAll('.kch-englist .kch-tli').forEach((it) => it.classList.toggle('kch-cur', it.dataset.eng === transCfg.engine));
-    const q3 = ctrlEl.querySelector('.kch-qt-eng');
-    if (q3) q3.textContent = tr('transEngineTip');
-    const dk = ctrlEl.querySelector('.kch-deeplkey');
-    if (dk) { dk.style.display = transCfg.engine === 'deepl' ? '' : 'none'; if (document.activeElement !== dk) dk.value = transKey; }
-    const tg = ctrlEl.querySelector('.kch-transtgt');
-    if (tg) {
-      tg.textContent = '';
-      if (TRANS_CAN) {
-        tg.appendChild(document.createTextNode(tr('transTarget') + ': '));
-        tg.appendChild(flagEl(transTarget(), 16, 11, 'margin:0 6px 2px 0'));
-        tg.appendChild(document.createTextNode(TRANS_LANGS[transTarget()] || LANGS[transTarget()] || transTarget()));
-      } else tg.textContent = tr('transNA');
+    const find = s => ctrlEl.querySelector(s);
+    const target = find('.tx-target');
+    const autoLabel = tr('txPanel')+' · '+(TRANS_LANGS[lang] || lang);
+    if (target.options[0].textContent!==autoLabel) target.options[0].textContent = autoLabel;
+    const flag = find('.tx-flag');
+    if (flag.dataset.code!==transTarget()) {
+      flag.dataset.code = transTarget();
+      flag.replaceChildren(flagEl(transTarget(),16,11));
     }
+    const code = transCfg.custom ? transCfg.lang : '';
+    if (target.value !== code) target.value = code;
+    const engine = find('.tx-engine');
+    if (engine.value!==transCfg.engine) engine.value = transCfg.engine;
+    find('.kch-qt-custom').textContent = tr('txGuide');
+    find('.kch-qt-eng').textContent = tr('transEngineTip');
+    find('.tx-reply input').checked = transCfg.replies;
+    find('.tx-compose').disabled = !TRANS_CAN;
+    const field = find('.tx-words input');
+    if (document.activeElement!==field) field.value = transSkipRaw;
+    const dk = find('.kch-deeplkey');
+    dk.style.display = transCfg.engine==='deepl' ? '' : 'none';
+    if (document.activeElement!==dk) dk.value = transKey;
+    find('.tx-count').textContent = transCfg.excluded.length || '';
+    find('.tx-word-count').textContent = transSkipRaw.split(/[,;\n]/).filter(w=>w.trim()).length || '';
+    ctrlEl.querySelectorAll('.tx-langs input').forEach(el=>{ el.checked = transCfg.excluded.includes(el.value); });
+    updateEngStat();
   }
 
   function markRow(node) {
@@ -2410,6 +3097,12 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   function startObserver() {
     const observer = new MutationObserver((mutations) => {
       for (const m of mutations) {
+        if (m.target instanceof Element && m.target.closest('[data-kch-tr]')) continue;
+        if (liveBar && liveBar.bar.contains(m.target)) continue;
+        if (m.type === 'childList' && m.addedNodes.length + m.removedNodes.length === 1) {
+          const changed = m.addedNodes[0] || m.removedNodes[0];
+          if (changed.nodeType === 1 && changed.classList.contains('kch-live-tools')) continue;
+        }
         if (m.type === 'childList' && (m.addedNodes.length || m.removedNodes.length) &&
           Array.prototype.every.call(m.addedNodes, isTransNode) && Array.prototype.every.call(m.removedNodes, isTransNode)) continue; // sadece çeviri satırı eklendi/silindi
         if (m.type === 'characterData' && m.target.parentElement && m.target.parentElement.closest('[data-kch-tr]')) continue;
@@ -2420,10 +3113,18 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
           markRow(m.target.parentElement);
         }
       }
+      if (liveBar && !liveBar.row.isConnected) hideLiveBar();
+      if (liveBar && dirtyRows.has(liveBar.row)) {
+        const row = liveBar.row;
+        const current = parseRow(row, true);
+        if (!current || liveBar.slug !== channelSlug()) hideLiveBar();
+        else if (!liveBar.bar.isConnected || liveSig(current) !== liveBar.sig) showLiveBar(row);
+        else placeLiveBar(row, liveBar.bar);
+      }
       if (dirtyRows.size) {
-        const rows = transOn ? Array.from(dirtyRows) : null;
+        const rows = Array.from(dirtyRows).filter(r=>transOn || transSig.has(r));
         reconcile();
-        if (rows) transSchedule(rows);
+        if (rows.length) transSchedule(rows);
       }
     });
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
@@ -2469,6 +3170,15 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   const css = `
     .kch-adhud{position:fixed;z-index:2147483646;pointer-events:none;max-width:min(60vw,420px);padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.38);color:rgba(255,255,255,.88);font:600 11px/1.35 system-ui,sans-serif;text-align:right;white-space:pre-line;text-shadow:0 1px 2px rgba(0,0,0,.8)}
     .kch-adhud.kch-hot{background:rgba(255,160,0,.5);color:#fff}
+    .kch-live-tools{display:inline-flex;vertical-align:middle;align-items:center;gap:1px;
+      margin-inline-start:.28em;line-height:1;white-space:nowrap;user-select:none;background:none;box-shadow:none}
+    div[data-index]:not(:hover) .kch-live-tools{display:none}
+    .kch-live-tools>button{display:inline-grid;place-items:center;position:static;cursor:pointer;
+      color:#b9bec5;background:transparent;box-shadow:none;opacity:1;border:0;padding:0;margin:0;
+      width:1.32em;height:1.22em;font:inherit;line-height:1;vertical-align:middle}
+    .kch-live-tools>button:hover{color:#fff;background:transparent}
+    .kch-live-tools>.kch-star:hover,.kch-live-tools>.kch-star.kch-on{color:#f5c518}
+    .kch-live-tools svg{display:block;width:1em;height:1em;pointer-events:none}
     .kch-root{position:fixed;z-index:2147483647;display:flex;flex-direction:column;max-width:calc(100vw - 16px);
       background:#18181b;color:#efeff1;border:1px solid #3a3a3d;border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.6);
       font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
@@ -2689,12 +3399,53 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     .kch-root .kch-engcard.kch-on{border-color:#53fc18;background:rgba(83,252,24,.1);color:#efeff1;font-weight:700}
     .kch-root .kch-engbadge{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#2a2a2e;color:#adadb8;font-size:15px;font-weight:700}
     .kch-root .kch-engcard.kch-on .kch-engbadge{background:#53fc18;color:#0b0e0f}
-    #kch-settings{width:260px}
+    #kch-settings{width:260px;max-height:calc(100vh - 16px)}
+    #kch-settings .kch-setbody{overflow-y:auto;min-height:0}
     .kch-root .kch-setbody{padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px}
     .kch-root .kch-flrow{display:inline-flex;align-items:center;gap:8px}
     .kch-root .kch-transsel option{background:#18181b;color:#efeff1}
     .kch-root .kch-tabseg[data-sel="trans"] .kch-segind{transform:translateX(calc(200% + 4px))}
     [data-kch-tr]{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:#9aa0a6;font-style:italic;word-break:break-word}
+    #kch-ctrl [data-pane="trans"]{gap:9px;color-scheme:dark}
+    #kch-ctrl [data-pane="trans"]>*{flex:none}
+    #kch-ctrl .tx-main{padding:5px 1px 10px;justify-content:space-between;border-bottom:1px solid #343439}
+    .tx-grid,.tx-langs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+    #kch-ctrl .tx-grid>div{width:auto;min-width:0}
+    .tx-label,.tx-reply,.tx-langs label{display:flex;align-items:center;gap:7px}
+    .tx-label{margin-bottom:5px;color:#bcbcc5;font-size:12px}
+    .tx-grid .kch-q{width:14px;height:14px;color:#bcbcc5;border-color:#777781}
+    #kch-ctrl .tx-grid select,#kch-draft :is(select,textarea){box-sizing:border-box;min-width:0;width:100%;padding:7px;background:#101013;color:#f3f3f4;border:1px solid #3b3b42;border-radius:6px;outline:none;font:inherit;color-scheme:dark}
+    #kch-ctrl .tx-grid select:focus,#kch-draft :is(select,textarea):focus{border-color:#53fc18}
+    .tx-fold{border-radius:6px;background:#242428;padding:0 9px}
+    .tx-fold summary{cursor:pointer;padding:8px 0;list-style:none;display:flex;align-items:center;gap:6px}
+    .tx-fold summary:after{content:'⌄';color:#bcbcc5;margin-left:auto}
+    .tx-fold[open] summary:after{transform:rotate(180deg)}
+    .tx-fold[open]{padding-bottom:9px}
+    .tx-fold b{color:#53fc18;font-size:11px}
+    .tx-small{font-size:11px;line-height:1.45;color:#a9abb5}
+    .tx-langs{gap:6px;max-height:148px;overflow:auto;margin-top:7px;scrollbar-width:thin}
+    .tx-langs label{font-size:12px;cursor:pointer}
+    .tx-reply input,.tx-langs input{accent-color:#53fc18;width:14px;height:14px;cursor:pointer}
+    .kch-engstat:empty,[data-kch-tr]:empty{display:none}
+    .tx-render{font-size:12px;line-height:1.45;margin-top:5px;color:#c9d8cc;overflow-wrap:anywhere}
+    .tx-quote{border-inline-start:2px solid #7f8e83;padding-inline-start:5px;color:#a3a5b0;font-size:11px}
+    .kch-root .ka-has:has(>.tx-icon){padding-right:87px}
+    .kch-root .ka-has>button.tx-icon{position:absolute;top:3px;right:66px;padding:2px;opacity:0}
+    .kch-root .ka-has:is(:hover,:focus-within)>button.tx-icon{opacity:1}
+    @media(hover:none){.kch-root .ka-has>button.tx-icon{opacity:.8}}
+    .kch-root .tx-icon:hover,.kch-live-tools .tx-icon:hover{color:#53fc18}
+    #kch-draft-trigger{flex:none;background:transparent;color:inherit;border:0;width:28px;height:28px;padding:4px;display:inline-grid;place-items:center;cursor:pointer;border-radius:5px}
+    #kch-draft-trigger:hover{color:#53fc18;background:#ffffff12}
+    #kch-draft{top:50%;left:50%;transform:translate(-50%,-50%);width:390px;max-height:90vh}
+    .tx-body{display:grid;gap:10px;padding:12px;overflow:auto}
+    #kch-draft textarea{resize:vertical;min-height:64px}
+    .tx-actions{display:flex;align-items:center;gap:8px}
+    #kch-draft .tx-actions button{padding:8px;font-size:13px;flex:1;background:#303036;min-width:30%}
+    #kch-draft .tx-actions select{flex:1}
+    #kch-draft .tx-actions .tx-primary{background:#53fc18;color:#131414;font-weight:600}
+    #kch-draft button:disabled{opacity:.5;cursor:default}
+    .tx-status{font-size:12px;color:#bbbcc3}
+    .tx-status:empty{display:none}
     .kch-root .kch-tabseg .kch-segbtn{position:relative;z-index:1;transition:color .22s ease;justify-content:center;line-height:1.2}
     .kch-root .kch-tabseg .kch-segbtn.kch-on{background:transparent}
     .kch-root .kch-seglabel{font-size:12px;color:#adadb8;padding:0 2px}
@@ -2752,6 +3503,53 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     .kch-root.kch-anim-down{animation:kch-in-down .18s ease-out}
     .kch-root.kch-anim-up{animation:kch-in-up .18s ease-out}
     div[data-index] button[data-prevent-expand][disabled]{pointer-events:none!important}
+    #kch-archive,#kch-around{top:50%;left:50%;transform:translate(-50%,-50%);width:526px;max-height:min(82vh,720px);z-index:2147483647;color-scheme:dark}
+    #kch-around{width:460px;box-shadow:0 0 0 100vmax #0008}
+    .kch-root .ka-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 13px 12px;scrollbar-width:thin}
+    .kch-root .ka-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 13px 4px;max-height:42vh;overflow:auto;flex:none}
+    .ka-form .ka-wide{grid-column:1/-1}
+    .kch-root .ka-form input:not([type=checkbox]),.kch-root .ka-form select{display:block;box-sizing:border-box;width:100%;min-width:0;padding:7px 8px;font:inherit;color:#efeff1;background:#101013;border:1px solid #414148;border-radius:5px}
+    .ka-form input:focus,.ka-form select:focus{outline:1px solid #53fc18}
+    #kch-archive .ka-picker{display:flex;justify-content:space-between;gap:6px;min-width:0;padding:7px 8px;border:1px solid #414148;background:#101013;color:#efeff1;font:inherit;border-radius:5px}
+    .ka-picker span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .ka-picker::after{content:"";width:6px;height:6px;flex:none;margin-right:3px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+    #kch-archive .ka-picker[aria-expanded=true]{border-color:#53fc18}
+    #kch-archive .ka-options{position:fixed;inset:auto;margin:0;box-sizing:border-box;min-width:0;padding:6px;border-radius:7px;border:1px solid #47474d;color:#efeff1;background:#19191c;box-shadow:0 6px 22px #0009;z-index:10;font:inherit}
+    #kch-archive .ka-options[hidden]{display:none}
+    #kch-archive .ka-options input{display:block;box-sizing:border-box;width:100%;padding:7px;border-radius:4px;background:#0e0e10;color:inherit;font:inherit;border:1px solid #53fc18;outline:0}
+    .ka-choices{margin-top:5px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+    .ka-choices [role=option]{padding:6px 8px;cursor:pointer;border-radius:4px;overflow-wrap:anywhere}
+    .ka-choices [aria-selected=true]{color:#53fc18}
+    .ka-choices .ka-cursor,.ka-choices [role=option]:hover{background:#333338}
+
+    .ka-form label{font-size:12px;color:#c3c3cb;display:flex;gap:5px;align-items:center}
+    .ka-form label:has(input[type=date]){display:block}
+    .ka-form input[type=checkbox]{accent-color:#53fc18}
+    .kch-root button.ka-submit{padding:7px;background:#53fc18;color:#0a1607;font-weight:700;font-size:13px}
+    .kch-root .ka-muted,.kch-root .ka-caption{font-size:12px;color:#afb0b9}
+    .kch-root .ka-caption{padding:9px 13px;flex:none}
+    .kch-root .ka-hit{border-top:1px solid #303037;padding:8px 5px;overflow-wrap:anywhere}
+    .kch-root .ka-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+    .ka-line strong{color:#b0b0ba;overflow-wrap:anywhere}
+    .kch-root .ka-hit.ka-chain-open{box-shadow:inset 3px 0 #53fc18;background:#29372b}
+    .kch-root .ka-hit.ka-selected:hover{background:#29452b}
+    .ka-line .ka-end{margin-inline-start:auto;display:flex;gap:3px}
+    .kch-root .ka-selected{background:#233824;border-inline-start:3px solid #53fc18}
+    .kch-root .ka-kpis{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 0}
+    .ka-kpis>div{background:#242429;padding:9px;border-radius:6px}
+    .ka-kpis strong{display:block;color:#f4f4f6;font-size:16px}
+    .ka-stats{width:100%;font-size:12px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    .ka-stats :is(td,th){text-align:right;padding:8px 4px;border-bottom:1px solid #303036;overflow-wrap:anywhere}
+    .ka-stats :is(td,th):first-child{text-align:left;color:#c5c6cd}
+    .kch-root .kch-msg.ka-has,.kch-root .kch-fav.ka-has{padding-right:66px}
+    .kch-root button.ka-context{position:absolute;right:44px;top:3px;padding:2px;opacity:0;color:#adadb8}
+    .kch-root .ka-has:hover .ka-context,.kch-root .ka-has:focus-within .ka-context{opacity:1}
+    @media(hover:none){.kch-root button.ka-context{opacity:.8}}
+    .kch-root .ka-health{display:flex;align-items:center;gap:6px;color:#bdbdc7;font-size:12px;flex-wrap:wrap}
+    .ka-light{width:8px;height:8px;border-radius:50%;background:var(--ka-color,#8b8b95);flex:none}
+    .ka-nav{position:relative;display:inline-flex}
+    .ka-nav .ka-light{position:absolute;right:-3px;bottom:-2px;box-shadow:0 0 0 1.5px #111;pointer-events:none}
+    .kch-root .kch-s-debug span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   `;
 
   function injectStyles() {
@@ -3161,6 +3959,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
 
   // Tam ekrana girilip çıkılınca açık pencereler yeni kutuya taşınır
   function moveToHost() {
+    closeDraft();
+    closeArchive();
     syncFsChat();
     closeControlWindow(); // düğme değişeceği için kontrol penceresi kapanır
     closeFavs();
@@ -3302,6 +4102,115 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
 
   // ---- Mesaj satırı düğmeleri ----
   // Metni panoya kopyalar (Clipboard API olmazsa eski yöntem)
+  // Canlı sohbet: yalnızca işaretçinin altındaki satıra iki düğme ekle.
+  const liveRows = new WeakMap();
+  let liveBar = null;
+  const liveSig = m => JSON.stringify([m.name, m.timeLabel, m.text, m.reply]);
+
+  function liveEntry(row, slug, msg) {
+    const key = ukey(msg.name), data = load(slug);
+    const sig = liveSig(msg), prev = liveRows.get(row);
+    if (prev && prev.slug === slug && prev.sig === sig) return prev.entry;
+
+    // Geçmişte varsa panelle aynı zaman damgasını kullan. Kayıt kapalıysa
+    // yalnızca yıldız tıklandığında favori yazılır, kullanıcı geçmişi oluşturulmaz.
+    const now = Date.now(), minute = labelMinutes(msg.timeLabel);
+    const date = new Date(now);
+    if (minute >= 0) {
+      date.setHours(Math.floor(minute / 60), minute % 60, 0, 0);
+      if (+date > now + 120000) date.setDate(date.getDate() - 1);
+    }
+    const user = getUser(data, key);
+    const same = (ts, text, reply) => text === msg.text && (reply || '') === msg.reply &&
+      Math.abs(ts - date.getTime()) < (minute < 0 ? 60000 : 180000);
+    let entry;
+    if (user) {
+      for (let i = user.msgs.length - 1; i >= 0; i--) {
+        const m = user.msgs[i];
+        if (m[0] < date.getTime() - 180000) break;
+        if ((!m[3] || m[3] === msg.timeLabel) && same(m[0], m[1], m[2])) { entry = m; break; }
+      }
+    }
+    if (!entry) {
+      const fav = data.favs.find(f => f.k === key && same(f.ts, f.t, f.r) &&
+        (f.liveIndex == null || f.liveIndex === row.dataset.index));
+      let ts = fav ? fav.ts : date.getTime();
+      if (!fav) {
+        while (favIndex(data, key, ts) >= 0 || (user && user.msgs.some(m => m[0] === ts))) ts++;
+      }
+      entry = [ts, msg.text, msg.reply, msg.timeLabel];
+    }
+    liveRows.set(row, { slug, sig, entry });
+    return entry;
+  }
+
+  function hideLiveBar() {
+    if (!liveBar) return;
+    liveBar.bar.remove();
+    liveBar = null;
+  }
+
+  // Mesajın son parçasından sonra, varsa çeviriden önce. Kick'in yanıt alanına dokunma.
+  function placeLiveBar(row, bar) {
+    const block = rowBlock(row);
+    if (!block) { hideLiveBar(); return; }
+    const translation = block.querySelector(':scope > [data-kch-tr]');
+    if (bar.parentNode !== block || bar.nextSibling !== translation)
+      block.insertBefore(bar, translation);
+  }
+
+  function showLiveBar(row) {
+    hideLiveBar();
+    if (!row || !row.isConnected || isDisabled()) return;
+    const msg = parseRow(row, true);
+    if (!msg) return;
+    const slug = channelSlug(), key = ukey(msg.name);
+    const entry = liveEntry(row, slug, msg);
+    const bar = h('span', 'kch-live-tools');
+    const copy = copyBtn(msg.text);
+    const star = starBtn(slug, key, entry, favIndex(load(slug), key, entry[0]) >= 0);
+    const sig = liveSig(msg);
+    liveBar = { row, bar, sig, slug };
+    if (TRANS_CAN) bar.appendChild(txButton(()=>translateRow(row,true)));
+    bar.append(copy, star);
+    for (const btn of [copy, star]) btn.setAttribute('aria-label', btn.title);
+    for (const type of ['pointerdown','mousedown','mouseup','pointerup']) {
+      bar.addEventListener(type, e => { e.stopPropagation(); if (type === 'mousedown') e.preventDefault(); });
+    }
+    bar.addEventListener('click', e => {
+      const current = row.isConnected && parseRow(row, true);
+      if (!current || isDisabled() || slug !== channelSlug() || liveSig(current) !== sig) {
+        e.stopImmediatePropagation();
+        hideLiveBar();
+      }
+    }, true);
+    star.onclick = e => {
+      e.stopPropagation();
+      learnEmotes(slug, msg.emotes);
+      const on = toggleFav(slug, key, entry, msg.name, row.dataset.index);
+      star.classList.toggle('kch-on', on);
+      star.title = tr(on ? 'favRemove' : 'favAdd');
+      star.setAttribute('aria-label', star.title);
+      star.innerHTML = on ? ICON.starOn : ICON.star;
+      renderPanelIfOpen();
+    };
+    placeLiveBar(row, bar);
+  }
+
+  function bindLiveTools() {
+    document.addEventListener('pointerover', e => {
+      if (e.pointerType === 'touch' || !(e.target instanceof Element)) return;
+      const row = e.target.closest(ROW_SEL);
+      if (row && liveBar && liveBar.row === row && liveBar.bar.isConnected) return;
+      if (row || liveBar) showLiveBar(row);
+    }, true);
+    document.addEventListener('pointerout', e => {
+      if (liveBar && (!(e.relatedTarget instanceof Node) || !liveBar.row.contains(e.relatedTarget))) hideLiveBar();
+    }, true);
+    window.addEventListener('blur', hideLiveBar);
+    window.addEventListener('pagehide', hideLiveBar);
+  }
+
   function copyText(text) {
     const legacy = () => {
       const ta = document.createElement('textarea');
@@ -3413,8 +4322,10 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       }
       row.appendChild(timeEl(ts));
       appendWithHighlight(row, text, q, emotes);
+      withContext(row, slug, key, m, u.name);
       row.appendChild(starBtn(slug, key, m, favIndex(data, key, ts) >= 0));
       row.appendChild(copyBtn(text));
+      txHistory(row,text,reply);
       list.appendChild(row);
     });
 
@@ -3495,7 +4406,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     panel.querySelector('.kch-yes').onclick = () => {
       const k = panel.dataset.user, s = panel.dataset.slug;
       delete load(s).users[k];
-      scheduleSave(s);
+      scheduleSave(s, current => { delete current.users[k]; });
       confirmBar.style.display = 'none';
       closeChain(true);
       renderPanel(k);
@@ -3530,7 +4441,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   function closePanel() {
-    if (!chainFav) closeChain(true);
+    if (!chainFav && !chainCtx?.source) closeChain(true);
     stopDocking();
     if (panel) { panel.remove(); panel = null; }
   }
@@ -3620,9 +4531,15 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
 
   function renderChain() {
     if (!chainEl || !chainSel || !chainCtx) return;
-    const data = load(chainCtx.slug);
-    const me = getUser(data, chainCtx.lk);
-    if (!me || me.msgs.indexOf(chainSel) < 0) { closeChain(); return; } // kayıt silinmiş
+    const data = chainCtx.snapshot || load(chainCtx.slug);
+    const me = chainCtx.sender || getUser(data, chainCtx.lk);
+    if (!chainCtx.source && me && !me.msgs.includes(chainSel)) {
+      const old = chainSel;
+      const match = me.msgs.find(m => old.every((v, i) => m[i] === v));
+      if (!match) { closeChain(); return; }
+      chainSel = match;
+    }
+    if (!me || !chainSel) { closeChain(); return; }
     const items = buildChain(data, me, chainSel);
     const emotes = data.emotes || {};
     const list = chainEl.querySelector('.kch-clist');
@@ -3661,13 +4578,13 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   function scheduleChainRefresh() {
-    if (!chainEl || chainTimer) return;
+    if (!chainEl || chainTimer || chainCtx?.source) return;
     chainTimer = setTimeout(() => { chainTimer = null; renderChain(); }, 600);
   }
 
   // Zincir penceresi panelin soluna, yer yoksa sağına, o da yoksa altına/üstüne konur
   function placeChain() {
-    const anchor = chainFav ? favEl : panel;
+    const anchor = chainCtx?.source || (chainFav ? favEl : panel);
     if (!chainEl || !anchor) return;
     const pr = anchor.getBoundingClientRect();
     const w = Math.min(300, innerWidth - 16);
@@ -3693,6 +4610,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     if (chainEl) { chainEl.remove(); chainEl = null; }
     const had = chainSel;
     chainSel = null;
+    chainCtx?.row?.classList.remove('ka-chain-open');
     chainCtx = null;
     chainFav = false;
     if (had && !skipRender) renderOpenLists(); // seçim vurgusu kalksın
@@ -3714,12 +4632,17 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     loop();
   }
 
-  function toggleChain(slug, lk, entry, fromFav) {
-    if (chainSel === entry) { closeChain(); return; }
+  function toggleChain(slug, lk, entry, fromFav, extra) {
+    if (chainSel === entry && chainCtx?.source === extra?.source) { closeChain(); return; }
+    chainCtx?.row?.classList.remove('ka-chain-open');
     chainFav = !!fromFav;
     chainSel = entry;
-    chainCtx = { slug, lk };
+    chainCtx = { slug, lk, ...extra };
     if (!chainEl) createChainWindow();
+    if (extra) {
+      extra.row.classList.add('ka-chain-open');
+      if (chainEl.parentNode === extra.source.parentNode) extra.source.parentNode.appendChild(chainEl);
+    }
     chainEl.querySelector('.kch-clist').dataset.init = '';
     renderChain();
     renderOpenLists(); // seçili satırı vurgula
@@ -3750,21 +4673,29 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     return m;
   }
   function setFavCount(slug, n) {
+    favIdx = null;
     const m = getFavIdx();
     if (n > 0) m[slug] = n; else delete m[slug];
     writeMap(FAVIDX_KEY, m);
   }
 
-  function toggleFav(slug, key, m) {
+  function toggleFav(slug, key, m, displayName, liveIndex) {
     const data = load(slug);
     const i = favIndex(data, key, m[0]);
     if (i >= 0) data.favs.splice(i, 1);
     else {
       const u = getUser(data, key);
-      data.favs.push({ k: key, n: u ? u.name : key, ts: m[0], t: m[1], r: m[2] || '', at: Date.now() });
+      data.favs.push({ k: key, n: displayName || (u ? u.name : key), ...(liveIndex == null || u ? {} : { liveIndex }), ts: m[0], t: m[1], r: m[2] || '', at: Date.now() });
     }
+    pendingFavs.add(slug);
     setFavCount(slug, data.favs.length);
-    scheduleSave(slug);
+    const fav = i < 0 ? data.favs[data.favs.length - 1] : null;
+    const ts = m[0];
+    scheduleSave(slug, current => {
+      const index = favIndex(current, key, ts);
+      if (fav && index < 0) current.favs.push(fav);
+      if (!fav && index >= 0) current.favs.splice(index, 1);
+    });
     if (favEl) renderFavs();
     return i < 0; // eklendiyse true
   }
@@ -3828,10 +4759,12 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       row.appendChild(h('span', 'kch-time', fmtDate(f.ts) + ' ' + fmtTime(f.ts)));
       row.appendChild(document.createElement('br'));
       appendRich(row, f.t, emotes, false);
+      withContext(row, slug, f.k, [f.ts,f.t,f.r], (u && u.name) || f.n || f.k);
       const st = starBtn(slug, f.k, [f.ts, f.t, f.r], true);
       st.onclick = (e) => { e.stopPropagation(); toggleFav(slug, f.k, [f.ts, f.t, f.r]); renderPanelIfOpen(); };
       row.appendChild(st);
       row.appendChild(copyBtn(f.t));
+      txHistory(row,f.t,f.r);
       list.appendChild(row);
     });
   }
@@ -4176,8 +5109,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       '<div class="kch-setbody">',
       canUpd ? '<button type="button" class="kch-menu-btn kch-s-upd"><span class="kch-updtxt" data-i18n="updCheck"></span><span class="kch-mi-ico">' + ICON.refresh + '</span></button>' : '',
       '<button type="button" class="kch-menu-btn kch-s-bak"><span data-i18n="backupTitle"></span><span class="kch-mi-ico">', ICON.backup, '</span></button>',
+      '<button type="button" class="kch-menu-btn ka-open-stats"><span data-i18n="arStats"></span><span class="kch-mi-ico">', ICON.storageInfo, '</span></button>',
+
       '<button type="button" class="kch-menu-btn kch-s-lang"><span data-i18n="menuLang"></span><span class="kch-mi-ico">', ICON.globe, '</span></button>',
       '<button type="button" class="kch-menu-btn kch-s-tour"><span data-i18n="introHelp"></span><span class="kch-mi-ico">', ICON.help, '</span></button>',
+      '<button type="button" class="kch-menu-btn kch-s-debug"><span data-i18n="arDebug" data-i18n-title="menuDebug"></span><span class="kch-mi-ico">', ICON.download, '</span></button>',
       '</div>',
     ], 'kch-anim-' + (up ? 'up' : 'down'));
     setEl.querySelector('.kch-back').onclick = backToMenu;
@@ -4191,6 +5127,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       fromSettingsRet = { r, u };
     };
     setEl.querySelector('.kch-s-bak').onclick = from(openBackupWindow);
+    setEl.querySelector('.ka-open-stats').onclick = () => { closeSettings(); openArchive(true); };
+    setEl.querySelector('.kch-s-debug').onclick = downloadDebug;
     setEl.querySelector('.kch-s-lang').onclick = from(openLangWindow);
     setEl.querySelector('.kch-s-tour').onclick = () => { closeSettings(); openIntro(); };
     const ub = setEl.querySelector('.kch-s-upd');
@@ -4281,7 +5219,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     { title: () => tr('fsPopSettings'), body: 'tourB17', ctrl: true, tab: 'fs', mode: 'popup', get: tourSel('.kch-m-fs') },
     ...(TRANS_CAN ? [
       { title: () => tr('transOn'), body: 'tourTr1', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-trow') },
-      { title: () => tr('transCustom'), body: 'tourTr2', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-cbrow') },
+      { title: () => tr('transTarget'), body: 'txGuide', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-tselwrap') },
       { title: () => tr('transSkip'), body: 'tourTr3', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-transin:not(.kch-deeplkey)') },
       { title: () => tr('transEngine'), body: 'tourTr4', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-engwrap') },
     ] : []),
@@ -4418,6 +5356,10 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
         const tabBtn = ctrlEl.querySelector('.kch-tab[data-tab="' + step.tab + '"]');
         if (tabBtn) { tabBtn.click(); delay = 280; }
       }
+      if (ctrlEl && step.tab==='trans') {
+        const words = ctrlEl.querySelector('.tx-words');
+        if (words) words.open = step.body==='tourTr3';
+      }
       if (ctrlEl && step.mode && fsSet.mode !== step.mode) { setFsMode(step.mode); delay = Math.max(delay, 80); } // adımın gösterdiği şekle geç
     }
     introEl.querySelector('h4 span').textContent = step.title();
@@ -4494,6 +5436,68 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.50.1', [
+      'Sohbetteki çeviri düğmesinden açılan taslak penceresi artık düğmenin hemen üstünde gösteriliyor.',
+    ], [
+      'The translation preview now opens directly above the translation button in chat.',
+    ]],
+    ['1.50.0', [
+      'Anlık Çeviri ekranı düzenlendi. Otomatik çeviriden dilleri hariç tutabilir, yanıtlanan mesajı da çevirebilirsin.',
+      'Canlı sohbet, geçmiş, favoriler ve arama sonuçlarından tek mesajı çevirebilirsin.',
+      'Taslağını çevirip önizle. Sohbete aktardıktan sonra gönderme kararı sende.',
+      'Aynı anda gelen eş çeviri istekleri birleştiriliyor. Ayarlar değişince eski isteklerin sonuçları temizleniyor.',
+    ], [
+      'Streamlined translation settings. Exclude languages from automatic translation and optionally translate quoted messages.',
+      'Translate individual messages in live chat, history, favorites and search results.',
+      'Preview a translated draft and insert it into chat without sending it.',
+      'Shared identical requests and improved queue handling and cancellation when preferences change.',
+    ]],
+    ['1.49.2', [
+      'Kanal listesinin üstündeki arama kutusuna yazarak kanalları filtreleyebilirsin. Depolama ve istatistikler artık Ayarlar’da Yedekleme’nin altında.',
+    ], [
+      'Type in the channel picker to filter the list. Storage and statistics is now under Backup in Settings.',
+    ]],
+    ['1.49.1', [
+      'Arama sonuçlarında ve konuşma bağlamında yanıt satırına tıklayarak zinciri açabilirsin. Kullanıcı adları kayıtlı renkleriyle, renk yoksa gri gösterilir.',
+    ], [
+      'Click replies in search results and conversation context to open the reply chain. Usernames now use their saved colors, with gray as the fallback.',
+    ]],
+    ['1.49.0', [
+      'Tüm kanallarda metne, kullanıcıya ve tarihe göre ara. Sonuçları yanıtlarla veya favorilerle sınırla.',
+      'Geçmişte ve favorilerde mesajın yanındaki simgeden ya da sağ tıklayarak önceki ve sonraki kayıtları gör.',
+      'Geçmiş menüsüne depolama istatistikleri ve kayıt durumu eklendi. Hata ayıklama kaydı Ayarlar’ın en altına taşındı.',
+    ], [
+      'Search saved messages across channels by text, username and date. Filter by replies or favorites.',
+      'Open the surrounding conversation from a message in history, favorites or search results.',
+      'Added storage statistics and recording status. The compact debug log button is now at the bottom of Settings.',
+    ]],
+    ['1.48.3', [
+      'Aynı kanalı birden çok sekmede izlerken kayıt devrinde oluşan çift mesajlara karşı ek kontrol getirildi.',
+      'Ayarlar üzerinden sekme geçişlerini ve kayıt durumunu içeren hata ayıklama kaydını indirebilirsin.',
+    ], [
+      'Added duplicate checks during tab handoffs and when saving pending chat messages.',
+      'Download a debug log with tab handoffs and save diagnostics from Settings.',
+    ]],
+    ['1.48.2', [
+      'Kopyalama ve favori simgeleri artık mesajın sonunda, metinle aynı satırda görünüyor.',
+    ], [
+      'Copy and favorite icons now appear inline at the end of the message.',
+    ]],
+    ['1.48.1', [
+      'Sohbette kopyalama ve favori düğmeleri, çok satırlı mesajlarda da yanıt düğmesinin yanında hizalanıyor.',
+    ], [
+      'Aligned the copy and favorite buttons with the reply button on multi-line chat messages.',
+    ]],
+    ['1.48.0', [
+      'Kick sohbetinde mesajın üzerine gelerek sağdaki düğmelerden mesajı kopyalayabilir veya favorilerine ekleyebilirsin.',
+    ], [
+      'Hover over a Kick chat message to copy it or toggle it in your favorites using the buttons on the right.',
+    ]],
+    ['1.47.23', [
+      'Kullanıcı sınırında kendi hesapların korunuyor. Tekrar kontrolü, sekmeler arası kayıt ve yedekten yükleme düzeltildi.',
+    ], [
+      'Your accounts are protected at the user limit. Fixed duplicate checks, cross-tab saves and backup restoration.',
+    ]],
     ['1.47.22', [
       'Pop-up sohbette kaydırma çubuğunun arkası artık beyaz olmuyor; seçtiğin saydamlık ve cam görünümüne uyuyor. Fare sohbetin üzerindeyken çubuk biraz daha belirgin oluyor.',
     ], [
@@ -5311,6 +6315,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Kontrol penceresi ----
   function refreshControlWindow() {
     if (!ctrlEl) return;
+    paintHealth();
     const off = isDisabled();
     const sw = ctrlEl.querySelector('.kch-switch');
     sw.classList.toggle('kch-off', off);
@@ -5426,10 +6431,13 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       '<button type="button" class="kch-segbtn kch-tab" data-tab="trans" data-i18n="tabTranslate"></button></div></div>',
       // Sekme 1: chat geçmişi
       '<div class="kch-menu kch-tabpane" data-pane="history">',
+      '<div class="ka-health" role="status"><i class="ka-light"></i><span></span></div>',
       '<div class="kch-trow"><span data-i18n="onThisChannel"></span>',
       '<button type="button" class="kch-switch" role="switch" aria-checked="true"><i class="kch-knob"></i><b></b></button></div>',
       '<div class="kch-trow"><span data-i18n="recordAll"></span>',
       '<button type="button" class="kch-switch kch-sw-all" role="switch" aria-checked="false"><i class="kch-knob"></i><b></b></button></div>',
+      '<button type="button" class="kch-menu-btn ka-open-search"><span data-i18n="arSearch"></span><span class="kch-mi-ico">', ICON.search, '</span></button>',
+
       '<button type="button" class="kch-menu-btn kch-m-dl"><span data-i18n="downloadChannel"></span><span class="kch-mi-ico">', ICON.download, '</span></button>',
       '<button type="button" class="kch-menu-btn kch-m-fav"><span data-i18n="favTitle"></span><span class="kch-mi-ico">', ICON.star, '</span></button>',
       '<button type="button" class="kch-menu-btn kch-m-find"><span data-i18n="menuFind"></span><span class="kch-mi-ico">', ICON.search, '</span></button>',
@@ -5445,19 +6453,22 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       '</div>',
       // Sekme 3: anlık çeviri
       '<div class="kch-menu kch-tabpane" data-pane="trans">',
-      '<div class="kch-trow"><span data-i18n="transOn"></span>',
+      '<div class="kch-trow tx-main"><span data-i18n="transOn"></span>',
       '<button type="button" class="kch-switch kch-sw-trans" role="switch" aria-checked="false"><i class="kch-knob"></i><b></b></button></div>',
-      '<div class="kch-trow kch-cbrow"><button type="button" class="kch-cb kch-sw-tcustom" role="checkbox" aria-checked="false"></button>',
-      '<span data-i18n="transCustom"></span><span class="kch-q" tabindex="0">?<span class="kch-qtip kch-qt-custom"></span></span></div>',
-      '<div class="kch-tselwrap" style="display:none"><button type="button" class="kch-transsel kch-tselbtn"></button><div class="kch-tlistbox" style="display:none"></div></div>',
-      '<div class="kch-seglabel kch-transtgt"></div>',
-      '<div class="kch-trow"><span data-i18n="transEngine"></span><span class="kch-q" tabindex="0">?<span class="kch-qtip kch-qt-eng"></span></span></div>',
-      '<div class="kch-engwrap"><button type="button" class="kch-transsel kch-tselbtn kch-engbtn"></button><div class="kch-tlistbox kch-englist" style="display:none"></div></div>',
-      '<div class="kch-seglabel kch-engstat"></div>',
+      '<div class="tx-grid"><div class="kch-tselwrap"><div class="tx-label"><span class="tx-flag"></span><span data-i18n="transTarget"></span><span class="kch-q" tabindex="0">?<span class="kch-qtip kch-qt-custom"></span></span></div>',
+      '<select class="tx-target" data-i18n-title="transTarget"></select></div>',
+      '<div class="kch-engwrap"><div class="tx-label"><span data-i18n="transEngine"></span><span class="kch-q" tabindex="0">?<span class="kch-qtip kch-qt-eng"></span></span></div>',
+      '<select class="tx-engine" data-i18n-title="transEngine"><option value="google">Google</option><option value="deepl">DeepL</option></select></div></div>',
       '<input class="kch-transin kch-deeplkey" type="password" data-i18n-ph="transKeyPh" autocomplete="off" spellcheck="false" style="display:none">',
-      '<div class="kch-trow"><span data-i18n="transSkip"></span><span class="kch-q" tabindex="0">?<span class="kch-qtip kch-qt-skip"></span></span></div>',
-      '<input class="kch-transin" data-i18n-ph="transSkipPh" autocomplete="off" spellcheck="false">',
-      '<div class="kch-seglabel" data-i18n="transNote"></div>',
+      '<div class="kch-seglabel kch-engstat"></div>',
+      '<label class="tx-reply"><input type="checkbox"><span data-i18n="txReply"></span></label>',
+      '<details class="tx-fold"><summary><span data-i18n="txExcept"></span><b class="tx-count"></b></summary>',
+      '<div class="tx-small" data-i18n="txNote"></div><div class="tx-langs"></div></details>',
+      '<details class="tx-fold tx-words"><summary><span data-i18n="transSkip"></span><b class="tx-word-count"></b></summary>',
+      '<input class="kch-transin" data-i18n-ph="transSkipPh" autocomplete="off" spellcheck="false" maxlength="500">',
+      '<div class="tx-small" data-i18n="transSkipTip"></div></details>',
+      '<button type="button" class="kch-menu-btn tx-compose"><span data-i18n="txDraft"></span>',txGlyph,'</button>',
+      '<div class="tx-small" data-i18n="transNote"></div>',
       '</div>',
     ]);
     ctrlEl.dataset.slug = channelSlug();
@@ -5486,26 +6497,28 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     };
     ctrlEl.querySelector('.kch-m-dl').onclick = exportChannel;
     ctrlEl.querySelector('.kch-sw-trans').onclick = () => setTrans(!transOn);
-    ctrlEl.querySelector('.kch-sw-tcustom').onclick = () => saveTransCfg({ custom: !transCfg.custom });
-    ctrlEl.querySelectorAll('.kch-cbrow').forEach((row) => { // yazıya tıklayınca da kutucuk değişir
-      row.onclick = (e) => { if (!e.target.closest('.kch-cb') && !e.target.closest('.kch-q')) row.querySelector('.kch-cb').click(); };
-      row.style.cursor = 'pointer';
+    const targetSelect = ctrlEl.querySelector('.tx-target');
+    targetSelect.add(new Option(tr('txPanel'),''));
+    const exclude = ctrlEl.querySelector('.tx-langs');
+    const bases = new Set();
+    for (const [code,name] of Object.entries(TRANS_LANGS)) {
+      targetSelect.add(new Option(name,code));
+      const base = txBase(code);
+      if (bases.has(base)) continue;
+      bases.add(base);
+      const label = h('label',''), check = h('input','');
+      check.type = 'checkbox'; check.value = base;
+      label.append(check,flagEl(code,15,10),base==='zh' ? '中文' : name);
+      exclude.appendChild(label);
+    }
+    exclude.onchange = ()=>saveTransCfg({excluded:Array.from(exclude.querySelectorAll('input:checked'),el=>el.value)});
+    targetSelect.onchange = ()=>saveTransCfg({custom:!!targetSelect.value,lang:targetSelect.value || transCfg.lang});
+    ctrlEl.querySelector('.tx-engine').onchange = e=>saveTransCfg({engine:e.target.value});
+    ctrlEl.querySelector('.tx-reply input').onchange = e=>saveTransCfg({replies:e.target.checked});
+    ctrlEl.querySelector('.tx-compose').onclick = ()=>{ closeControlWindow(); openDraft(); };
+    ctrlEl.querySelectorAll('.tx-fold').forEach(el=>el.ontoggle=()=>{
+      if (el.open) el.closest('.kch-tabpane')?.querySelectorAll('.tx-fold').forEach(other=>{ if (other!==el) other.open=false; });
     });
-    const tbox = ctrlEl.querySelector('.kch-tlistbox');
-    Object.keys(TRANS_LANGS).forEach((code) => {
-      const it = document.createElement('div');
-      it.className = 'kch-tli';
-      it.dataset.code = code;
-      it.appendChild(flagEl(code));
-      it.appendChild(document.createTextNode(TRANS_LANGS[code]));
-      it.onclick = () => { tbox.style.display = 'none'; saveTransCfg({ lang: code }); };
-      tbox.appendChild(it);
-    });
-    ctrlEl.querySelector('.kch-tselbtn').onclick = () => {
-      const open = tbox.style.display === 'none';
-      tbox.style.display = open ? '' : 'none';
-      if (open) { const c = tbox.querySelector('.kch-cur'); if (c) tbox.scrollTop = Math.max(0, c.offsetTop - 60); }
-    };
     // "?" balonları pencere içinde kalsın: yatayda sığdır, altta yer yoksa yukarı aç
     ctrlEl.querySelectorAll('.kch-q').forEach((q) => {
       const fit = () => {
@@ -5525,16 +6538,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       q.addEventListener('mouseenter', fit);
       q.addEventListener('focus', fit);
     });
-    const engBox = ctrlEl.querySelector('.kch-englist');
-    [['google', 'Google'], ['deepl', 'DeepL']].forEach(([id, name]) => {
-      const it = document.createElement('div');
-      it.className = 'kch-tli';
-      it.dataset.eng = id;
-      it.textContent = name;
-      it.onclick = () => { engBox.style.display = 'none'; saveTransCfg({ engine: id }); };
-      engBox.appendChild(it);
-    });
-    ctrlEl.querySelector('.kch-engbtn').onclick = () => { engBox.style.display = engBox.style.display === 'none' ? '' : 'none'; };
+
     const tkey = ctrlEl.querySelector('.kch-deeplkey');
     tkey.onchange = () => saveTransKey(tkey.value);
     tkey.onkeydown = (e) => { if (e.key === 'Enter') tkey.blur(); e.stopPropagation(); };
@@ -5555,6 +6559,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     ctrlEl.querySelector('.kch-m-fs').onclick = openFromCtrl(openFsSettings);
     ctrlEl.querySelectorAll('.kch-segbtn[data-fsmode]').forEach((b) => { b.onclick = () => setFsMode(b.dataset.fsmode); });
     ctrlEl.querySelector('.kch-m-fav').onclick = openFromCtrl(openFavs);
+    ctrlEl.querySelector('.ka-open-search').onclick = openFromCtrl(() => openArchive(false));
+
     bindUserSearch();
 
     // Sekmeler: son seçilen sekme hatırlanır
@@ -5629,7 +6635,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     img.height = size;
     img.style.cssText = 'width:' + size + 'px;height:' + size + 'px;border-radius:4px;display:block';
     img.onerror = () => { img.remove(); btn.textContent = 'KCH'; };
-    btn.appendChild(img);
+    const holder = h('span','ka-nav');
+    holder.append(img,h('i','ka-light'));
+    btn.appendChild(holder);
     btn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toggleControlWindow(btn); });
     return btn;
   }
@@ -5703,6 +6711,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
 
   // Nick tıklayınca panel açılır
   function onDocumentClick(e) {
+    if (liveBar && liveBar.bar.contains(e.target)) return;
     const t = e.target;
     if (!(t instanceof Element)) return;
     if (isDisabled()) return;
@@ -5731,7 +6740,462 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     }
   }
 
+  // Arşiv taramaları yalnızca kullanıcı istediğinde çalışır. Kapalı kanalları
+  // load() ile önbelleğe almaz, dinleyici kurmaz ve eski kayıtları değiştirmez.
+  const archiveErrors = new Set(), captureErrors = new Set();
+  const BACKUP_DATE_KEY = 'kch_backup_date';
+  let archiveWin = null, aroundWin = null, archiveJob = 0;
+  const archiveStamp = ts => ts ? fmtDate(ts) + ' ' + fmtTime(ts) : '—';
+  const archiveNum = n => n.toLocaleString(LOCALES[lang]);
+  const archivePause = () => new Promise(resolve => setTimeout(resolve, 0));
+  const archiveFold = s => String(s || '').toLowerCase().replace(/i\u0307/g, 'i');
+  const archiveIcon = svgIcon('<path d="M4 5h16M4 12h16M4 19h16"/><circle cx="12" cy="12" r="3" fill="currentColor"/>', 15, 'currentColor', 2);
+  function paintHealth() {
+    const slug = channelSlug();
+    const key = archiveErrors.has(slug) || captureErrors.has(slug) ? 'arFail' : isDisabled() ? 'arOff' :
+      !leader || hbSlug !== slug ? 'arOther' : !recordsEveryone(slug) && !selfNames.length ? 'arWait' : 'arActive';
+    const color = ({ arFail:'#ff605f', arActive:'#53fc18', arOther:'#f4bc42', arWait:'#f4bc42', arOff:'#96969f' })[key];
+    const parts = [tr(key)];
+    if (key === 'arActive' || key === 'arOther') parts.push(tr(recordsEveryone(slug) ? 'recordAll' : 'arSelf'));
+    if (dirtySlugs.has(slug) && key !== 'arFail') parts.push(tr('arPending'));
+    const label = parts.join(' · ');
+    for (const id of [NAV_BTN_ID, PLAYER_BTN_ID]) {
+      const b = document.getElementById(id);
+      const dot = b && b.querySelector('.ka-light');
+      if (!dot) continue;
+      dot.style.setProperty('--ka-color', color);
+      b.title = CREDIT + ' · ' + label;
+    }
+    const box = ctrlEl && ctrlEl.querySelector('.ka-health');
+    if (box) {
+      box.style.setProperty('--ka-color', color);
+      if (box.lastElementChild.textContent !== label) box.lastElementChild.textContent = label;
+    }
+  }
+
+  function archiveChannels() {
+    const set = new Set(dirtySlugs);
+    for (const key of GM_listValues()) if (key.startsWith(STORAGE_PREFIX)) set.add(key.slice(STORAGE_PREFIX.length));
+    return [...set].filter(Boolean).sort((a,b) => a.localeCompare(b));
+  }
+  function archiveRead(slug) {
+    const d = dirtySlugs.has(slug) && cache[slug] ? cache[slug] : GM_getValue(storageKey(slug), null);
+    if (!d && cache[slug]?.users) return cache[slug];
+    if (!d || !d.users) throw new Error('Channel unavailable');
+    return d;
+  }
+  function closeAround() {
+    if (aroundWin && chainCtx?.source === aroundWin) closeChain(true);
+    if (aroundWin) aroundWin.remove();
+    aroundWin = null;
+  }
+  function closeArchive() {
+    archiveJob++;
+    closeAround();
+    if (archiveWin && chainCtx?.source === archiveWin) closeChain(true);
+    if (archiveWin) archiveWin.remove();
+    archiveWin = null;
+  }
+  function archiveShell(id, title, close) {
+    const win = createWindow(id, [
+      '<div class="kch-head"><span class="kch-title"></span><button type="button" class="kch-x kch-close" data-i18n-title="close">',
+      ICON.close, '</button></div>']);
+    win.setAttribute('role', 'dialog');
+    win.setAttribute('aria-label', title);
+    win.querySelector('.kch-title').textContent = title;
+    win.querySelector('.kch-close').onclick = close;
+    win.addEventListener('keydown', e => e.stopPropagation());
+    win.addEventListener('keyup', e => e.stopPropagation());
+    return win;
+  }
+  function contextButton(slug, key, m, name) {
+    const b = h('button','ka-context');
+    b.type = 'button';
+    b.title = tr('arContext');
+    b.setAttribute('aria-label', b.title);
+    b.innerHTML = archiveIcon;
+    b.onclick = e => { e.stopPropagation(); openAround(slug, key, m, name); };
+    return b;
+  }
+  function withContext(row, slug, key, m, name) {
+    row.classList.add('ka-has');
+    row.appendChild(contextButton(slug,key,m,name));
+    row.addEventListener('contextmenu', e => {
+      if (hasTextSelection() || e.target.closest('a,button,img')) return;
+      e.preventDefault(); e.stopPropagation();
+      openAround(slug,key,m,name);
+    });
+  }
+  // Arama sonuçları ve favoriler kopya diziler içerebilir. Zincir için
+  // o kanaldaki asıl kaydı bul. Geçmişte yoksa yalnızca önizlemeyi kullan.
+  function archiveReply(row, item, actions) {
+    const { slug, key, name, m, color } = item;
+    row.classList.add('kch-clickable');
+    row.title = tr('showChain');
+    row.onclick = e => {
+      if (hasTextSelection() || e.target.closest('a,button')) return;
+      const source = actions ? archiveWin : aroundWin;
+      if (!source || !source.contains(row)) return;
+      if (chainCtx?.row === row) { closeChain(); return; }
+      let snapshot;
+      try { snapshot = archiveRead(slug); }
+      catch (err) { snapshot = { users:{}, emotes:{} }; }
+      const u = getUser(snapshot,key);
+      const entry = u?.msgs.find(x => x[0] === m[0] && x[1] === m[1] && (x[2] || '') === (m[2] || '')) || m;
+      const sender = u || { name, color, msgs:[] };
+      toggleChain(slug,key,entry,false,{ source,row,snapshot,sender });
+    };
+  }
+
+  function archiveRow(item, q, emotes, actions) {
+    const { slug, key, m, name } = item;
+    const row = h('div','ka-hit');
+    const line = h('div','ka-line');
+    const nick = h('strong','',name);
+    nick.style.color = item.color || '#b0b0ba';
+    line.append(nick, h('span','ka-muted',(actions ? '#' + slug + ' · ' : '') + archiveStamp(m[0])));
+    const end = h('span','ka-end');
+    if (actions) {
+      const b = contextButton(slug,key,m,name);
+      b.className = 'ka-inline';
+      end.appendChild(b);
+    }
+    txHistory(row,m[1],m[2],end);
+    const copy = copyBtn(m[1]);
+    copy.className = 'ka-inline';
+    end.appendChild(copy);
+    line.appendChild(end);
+    row.appendChild(line);
+    if (m[2]) archiveReply(row,item,actions);
+    if (m[2]) row.appendChild(replyPreview(m[2], emotes));
+    const text = h('div','');
+    appendWithHighlight(text,m[1],q,emotes);
+    row.appendChild(text);
+    return row;
+  }
+
+  function openAround(slug, key, m, name) {
+    if (chainCtx?.source) closeChain(true);
+    closeAround();
+    const win = aroundWin = archiveShell('kch-around', tr('arContext') + ' · #' + slug, closeAround);
+    const list = h('div','ka-scroll');
+    win.append(h('div','ka-caption',tr('arNotice')),list);
+    let data;
+    try { data = archiveRead(slug); } catch (e) { list.textContent = tr('arRead'); return; }
+    const before = [], after = [];
+    const center = { slug, key, name, m, color:getUser(data,key)?.color };
+    // Her kullanıcı için zaman sıralı listede ikili arama yap, sadece yakın kayıtları tut.
+    const order = (a,b) => a.m[0] - b.m[0] || a.key.localeCompare(b.key) || a.m[1].localeCompare(b.m[1]);
+    for (const k of Object.keys(data.users)) {
+      const u = data.users[k], rows = u.msgs;
+      let lo = 0, hi = rows.length;
+      while (lo < hi) {
+        const mid = (lo+hi) >>> 1;
+        if (rows[mid][0] < m[0]) lo = mid+1; else hi = mid;
+      }
+      for (let i = Math.max(0,lo-10); i < Math.min(rows.length,lo+11); i++) {
+        const other = { slug, key:k, name:u.name, color:u.color, m:rows[i] };
+        const diff = order(other,center);
+        if (diff) (diff < 0 ? before : after).push(other);
+      }
+      if (before.length > 100) { before.sort(order); before.splice(0,before.length-10); }
+      if (after.length > 100) { after.sort(order); after.length = 10; }
+    }
+    const entries = [...before.sort(order).slice(-10),center,...after.sort(order).slice(0,10)];
+    for (const item of entries) {
+      const row = archiveRow(item,'',data.emotes || {},false);
+      if (item === center) row.classList.add('ka-selected');
+      list.appendChild(row);
+    }
+    const focus = list.querySelector('.ka-selected');
+    list.scrollTop = focus.getBoundingClientRect().top - list.getBoundingClientRect().top - (list.clientHeight-focus.offsetHeight)/2;
+  }
+
+  // Her sayfada yalnızca en yeni 50 eşleşmeyi tut. Eşit zamanlarda kararlı sıralama.
+  const archiveCompare = (a,b) => b.m[0]-a.m[0] || a.slug.localeCompare(b.slug) || a.key.localeCompare(b.key) || b.i-a.i;
+  function channelPicker(win, form, slugs) {
+    const trigger = h('button','ka-picker');
+    trigger.type = 'button';
+    trigger.value = '';
+    trigger.title = tr('arFindChannel');
+    const title = h('span','',tr('arAll'));
+    trigger.appendChild(title);
+    trigger.setAttribute('aria-haspopup','listbox');
+    trigger.setAttribute('aria-expanded','false');
+    const box = h('div','ka-options');
+    const native = typeof box.showPopover === 'function';
+    if (native) box.setAttribute('popover','manual');
+    box.hidden = true;
+    const field = h('input','');
+    field.type = 'search';
+    field.placeholder = tr('arFindChannel');
+    field.setAttribute('aria-label',field.placeholder);
+    field.autocomplete = 'off';
+    field.spellcheck = false;
+    field.setAttribute('role','combobox');
+    field.setAttribute('aria-autocomplete','list');
+    field.setAttribute('aria-expanded','true');
+    const list = h('div','ka-choices');
+    list.id = 'kch-channel-options';
+    list.setAttribute('role','listbox');
+    field.setAttribute('aria-controls',list.id);
+    trigger.setAttribute('aria-controls',list.id);
+    box.append(field,list);
+    win.appendChild(box);
+    let choices = [], cursor = -1, frame = 0;
+    function mark(i) {
+      const prev = list.children[cursor];
+      if (prev) prev.classList.remove('ka-cursor');
+      cursor = i;
+      const node = list.children[i];
+      if (!node || !choices.length) { field.removeAttribute('aria-activedescendant'); return; }
+      node.classList.add('ka-cursor');
+      field.setAttribute('aria-activedescendant',node.id);
+      const b = node.getBoundingClientRect(), r = list.getBoundingClientRect();
+      if (b.top < r.top) list.scrollTop += b.top-r.top;
+      else if (b.bottom > r.bottom) list.scrollTop += b.bottom-r.bottom;
+    }
+    function hide(focus) {
+      if (box.hidden) return;
+      cancelAnimationFrame(frame);
+      if (native && box.matches(':popover-open')) box.hidePopover();
+      box.hidden = true;
+      trigger.setAttribute('aria-expanded','false');
+      if (focus) trigger.focus({preventScroll:true});
+    }
+    function pick(slug) {
+      trigger.value = slug;
+      title.textContent = slug ? '#'+slug : tr('arAll');
+      hide(true);
+    }
+    function fill() {
+      const q = archiveFold(field.value.trim().replace(/^#/,''));
+      choices = q ? slugs.filter(s=>archiveFold(s).includes(q)) : ['',...slugs];
+      if (q) choices.sort((a,b)=>Number(archiveFold(b).startsWith(q))-Number(archiveFold(a).startsWith(q)));
+      const frag = document.createDocumentFragment();
+      choices.forEach((slug,i)=>{
+        const node = h('div','',slug ? '#'+slug : tr('arAll'));
+        node.id = 'ka-option-'+i;
+        node.setAttribute('role','option');
+        node.setAttribute('aria-selected',String(slug===trigger.value));
+        node.onclick = () => pick(slug);
+        frag.appendChild(node);
+      });
+      if (!choices.length) frag.appendChild(h('div','ka-caption',tr('noMatch')));
+      list.replaceChildren(frag);
+      list.scrollTop = 0;
+      cursor = -1;
+      mark(!choices.length ? -1 : q ? 0 : Math.max(0,choices.indexOf(trigger.value)));
+    }
+    function place() {
+      if (!box.isConnected || box.hidden) return;
+      const r = trigger.getBoundingClientRect();
+      const w = win.getBoundingClientRect();
+      const room = innerHeight-r.bottom-12;
+      const up = room < 185 && r.top > room;
+      const space = up ? r.top-12 : room;
+      const width = Math.min(innerWidth-16,Math.max(190,r.width));
+      box.style.width = width+'px';
+      box.style.left = (Math.max(8,Math.min(r.left,innerWidth-width-8))-(native?0:w.left))+'px';
+      list.style.maxHeight = Math.max(42,Math.min(260,space-57))+'px';
+      box.style.top = ((up ? r.top-4-box.offsetHeight : r.bottom+4)-(native?0:w.top))+'px';
+      frame = requestAnimationFrame(place);
+    }
+    function show(seed='') {
+      if (!box.hidden) return;
+      box.hidden = false;
+      if (native) box.showPopover();
+      trigger.setAttribute('aria-expanded','true');
+      field.value = seed;
+      place();
+      fill();
+      field.focus({preventScroll:true});
+    }
+    trigger.onclick = () => box.hidden ? show() : hide(true);
+    trigger.onkeydown = e => {
+      if (['ArrowDown','ArrowUp'].includes(e.key)) { e.preventDefault(); show(); }
+      else if (e.key.length===1 && e.key!==' ' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); show(e.key); }
+    };
+    field.oninput = fill;
+    field.onkeydown = e => {
+      if (e.key==='Tab') { hide(true); return; }
+      if (e.key==='Enter') { e.preventDefault(); if (cursor>=0) pick(choices[cursor]); return; }
+      if (e.key==='ArrowDown' || e.key==='ArrowUp') {
+        e.preventDefault();
+        if (choices.length) mark(Math.max(0,Math.min(choices.length-1,cursor+(e.key==='ArrowDown'?1:-1))));
+      }
+    };
+    win.addEventListener('pointerdown',e=>{ if (!trigger.contains(e.target) && !box.contains(e.target)) hide(false); },true);
+    win.addEventListener('focusin',e=>{ if (!trigger.contains(e.target) && !box.contains(e.target)) hide(false); });
+    form.addEventListener('submit',()=>hide(false));
+    win.hideChannelPicker = () => { if (box.hidden) return false; hide(true); return true; };
+    return trigger;
+  }
+
+  function openArchive(stats) {
+    closeArchive();
+    const win = archiveWin = archiveShell('kch-archive', tr(stats ? 'arStats' : 'arSearch'), closeArchive);
+    const status = h('div','ka-caption');
+    status.setAttribute('role','status');
+    const list = h('div','ka-scroll');
+    win.append(status,list);
+    let slugs;
+    try { slugs = archiveChannels(); } catch (e) { status.textContent = tr('arRead'); return; }
+    if (stats) { archiveStats(slugs,status,list,archiveJob); return; }
+    const form = h('form','ka-form');
+    form.autocomplete = 'off';
+    const input = (type,label) => {
+      const el = h('input','');
+      el.type = type; el.setAttribute('aria-label',tr(label)); el.placeholder = tr(label);
+      return el;
+    };
+    const text = input('search','searchMsgs'), nick = input('text','arNick');
+    text.className = 'ka-wide';
+    const channels = channelPicker(win,form,slugs);
+
+
+
+    form.append(text,channels,nick);
+    function field(type,label) {
+      const el = input(type,label), wrap = h('label','');
+      if (type === 'date') wrap.append(tr(label),el); else wrap.append(el,tr(label));
+      form.appendChild(wrap);
+      return el;
+    }
+    const start = field('date','arFrom'), end = field('date','arTo');
+    const replies = field('checkbox','arReplies'), fav = field('checkbox','arFav');
+    const go = h('button','ka-wide ka-submit',tr('arGo'));
+    go.type = 'submit'; form.appendChild(go);
+    win.insertBefore(form,status);
+    text.focus();
+    form.onsubmit = e => {
+      e.preventDefault();
+      if (chainCtx?.source === win) closeChain(true);
+      const job = ++archiveJob;
+      list.replaceChildren(); list.scrollTop = 0;
+      if (start.value && end.value && start.value > end.value) { status.textContent = tr('arDates'); return; }
+      const from = start.value ? +new Date(start.value+'T00:00:00') : 0;
+      const until = end.value ? new Date(end.value+'T00:00:00') : null;
+      if (until) until.setDate(until.getDate()+1);
+      const cfg = { q:archiveFold(text.value.trim()), nick:archiveFold(nick.value.trim().replace(/^@/,'')),
+        from, to:until ? +until : Infinity, replies:replies.checked, fav:fav.checked,
+        slugs:channels.value ? [channels.value] : slugs, job, status, list };
+      searchArchive(cfg,null,0);
+    };
+  }
+
+  async function searchArchive(cfg, cursor, shown) {
+    const { job, list, status, slugs, q } = cfg;
+    let hits = [], total = 0, errors = 0, scanned = 0;
+    const keep = () => { hits.sort(archiveCompare); hits.length = Math.min(hits.length,50); };
+    function visit(slug,key,name,m,i,color) {
+      if (m[0] < cfg.from || m[0] >= cfg.to || (cfg.replies && !m[2])) return;
+      if (q && !archiveFold(m[1]).includes(q)) return;
+      const hit = { slug, key, name, m, i, color };
+      if (cursor && archiveCompare(hit,cursor) <= 0) return;
+      total++;
+      hits.push(hit);
+      if (hits.length >= 250) keep();
+    }
+    for (const slug of slugs) {
+      status.textContent = tr('arLoading') + ' ' + (++scanned) + '/' + slugs.length;
+      await archivePause();
+      if (job !== archiveJob) return;
+      try {
+        const data = archiveRead(slug);
+        let steps = 0;
+        if (cfg.fav) {
+          const favs = data.favs || [];
+          for (let i = 0; i < favs.length; i++) {
+            const f = favs[i], name = f.n || f.k;
+            if (archiveFold(name).includes(cfg.nick)) visit(slug,f.k,name,[f.ts,f.t,f.r],i,getUser(data,f.k)?.color);
+            if (++steps % 6000 === 0) { await archivePause(); if (job !== archiveJob) return; }
+          }
+        } else {
+          for (const key of Object.keys(data.users)) {
+            const u = data.users[key];
+            if (cfg.nick && !archiveFold(u.name).includes(cfg.nick)) continue;
+            const rows = u.msgs;
+            for (let i=rows.length-1; i>=0; i--) {
+              if (rows[i][0] < cfg.from) break;
+              visit(slug,key,u.name,rows[i],i,u.color);
+              if (++steps % 6000 === 0) { await archivePause(); if (job !== archiveJob) return; }
+            }
+          }
+        }
+      } catch (e) { errors++; }
+    }
+    if (job !== archiveJob) return;
+    keep();
+    status.textContent = (total + shown ? archiveNum(shown + hits.length) + ' / ' + msgCount(shown+total) : tr('noMatch')) +
+      (errors ? ' · ' + tr('arRead') + ' ' + errors : '');
+    const frag = document.createDocumentFragment();
+    hits.forEach(hit => frag.appendChild(archiveRow(hit,q,cache[hit.slug]?.emotes || {},true)));
+    list.appendChild(frag);
+    if (total > hits.length) {
+      const more = h('button','kch-menu-btn',tr('arMore'));
+      more.onclick = () => { more.remove(); searchArchive(cfg,hits[hits.length-1],shown+hits.length); };
+      list.appendChild(more);
+    }
+  }
+
+  function archiveSize(n) {
+    const unit = n >= 1048576 ? 2 : n >= 1024 ? 1 : 0;
+    return (n/Math.pow(1024,unit)).toLocaleString(LOCALES[lang],{maximumFractionDigits:1}) + [' B',' KiB',' MiB'][unit];
+  }
+
+  async function archiveStats(slugs,status,list,job) {
+    let total = 0, favs = 0, size = 0, oldest = Infinity, saved = 0, backup = 0, errors = 0;
+    const details = [];
+    try { backup = GM_getValue(BACKUP_DATE_KEY,0); } catch (e) {}
+    for (const slug of slugs) {
+      status.textContent = tr('arLoading') + ' ' + (details.length+errors+1) + '/' + slugs.length;
+      await archivePause();
+      if (job !== archiveJob) return;
+      try {
+        const data = archiveRead(slug);
+        let count = 0, first = Infinity;
+        for (const u of Object.values(data.users)) {
+          count += u.msgs.length;
+          if (u.msgs.length) first = Math.min(first,u.msgs[0][0]);
+        }
+        const bytes = new Blob([JSON.stringify(data)]).size;
+        const stars = (data.favs || []).length;
+        total += count; favs += stars; size += bytes;
+        oldest = Math.min(oldest,first); saved = Math.max(saved,data.kchSavedAt || 0);
+        details.push({ slug,count,stars,bytes,first,saved:data.kchSavedAt });
+      } catch (e) { errors++; }
+    }
+    if (job !== archiveJob) return;
+    status.textContent = tr('arChannel') + ' · ' + archiveNum(details.length) + (errors ? ' · ' + tr('arRead') + ' ' + errors : '');
+    const blocks = h('div','ka-kpis');
+    for (const [label,v] of [['arMessages',archiveNum(total)],['favTitle',archiveNum(favs)],['arSize',archiveSize(size)],
+      ['arOld',archiveStamp(Number.isFinite(oldest) ? oldest : 0)],['arSaved',archiveStamp(saved)],['arBackup',archiveStamp(backup)]]) {
+      const block = h('div','');
+      block.append(h('div','ka-muted',tr(label)), h('strong','',v));
+      blocks.appendChild(block);
+    }
+    const table = h('table','ka-stats');
+    function add(cols,tag) {
+      const row = h('tr','');
+      cols.forEach(col=>row.appendChild(h(tag,'',col)));
+      table.appendChild(row);
+      return row;
+    }
+    add(['arChannel','arMessages','favTitle','arSize'].map(k=>tr(k)),'th');
+    details.sort((a,b)=>b.bytes-a.bytes).forEach(item=>{
+      const row = add(['#'+item.slug,archiveNum(item.count),archiveNum(item.stars),archiveSize(item.bytes)],'td');
+      row.title = tr('arOld')+' · '+archiveStamp(Number.isFinite(item.first) ? item.first : 0)+' / '+tr('arSaved')+' · '+archiveStamp(item.saved);
+    });
+    list.append(blocks,table);
+  }
   function bindUiEvents() {
+    document.addEventListener('pointerdown', e => {
+      if (chainEl && chainEl.contains(e.target)) return;
+      if (aroundWin && !aroundWin.contains(e.target)) closeAround();
+      if (archiveWin && !archiveWin.contains(e.target) && !aroundWin) closeArchive();
+    }, true);
+    bindLiveTools();
     document.addEventListener('click', onDocumentClick, true);
     ['pointerdown', 'mousedown', 'mouseup', 'pointerup', 'touchstart', 'focusin'].forEach((type) => {
       window.addEventListener(type, shieldFromKick, true);
@@ -5742,6 +7206,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     // Esc: önce zincir penceresini, sonra paneli kapatır
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
+      if (draftWin) { closeDraft(); return; }
+      if (archiveWin?.hideChannelPicker?.()) { e.preventDefault(); return; }
+      if (chainCtx?.source) { closeChain(); return; }
+      if (aroundWin) { closeAround(); return; }
+      if (archiveWin) { closeArchive(); return; }
       if (introEl) { closeIntro(); return; }
       if (adEl) { closeAdWindow(); return; }
       if (bakEl) { closeBackup(); return; }
@@ -5760,38 +7229,66 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   const UPDATE_URL = 'https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js';
   const scriptVersion = () => (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) || '';
 
+  function downloadDebug() {
+    downloadFile('kick-chat-debug.json', JSON.stringify(debugSnapshot(), null, 2), 'application/json');
+  }
+
   function debugSnapshot() {
-    const c = freshCtx();
-    const rows = Array.prototype.slice.call(document.querySelectorAll(ROW_SEL), -25).map((r) => {
+    const c = freshCtx(), slug = channelSlug();
+    const owner = readMap(LEADER_KEY)[slug];
+    const memory = cache[slug];
+    let stored = null, readError = null;
+    try { stored = GM_getValue(storageKey(slug), { users: {} }); }
+    catch (e) { readError = e.name; }
+    const nodes = Array.from(document.querySelectorAll(ROW_SEL));
+    const counts = new Map();
+    const rows = nodes.map(r => {
       const p = parsedRows.get(r);
-      const m = p && p.msg;
+      let m;
+      try { m = parseRow(r, true); }
+      catch (e) { return { dataIndex: r.dataset.index, hata: e.name }; }
+      if (!m) return { dataIndex: r.dataset.index, okunamadi: true };
+      const key = ukey(m.name);
+      const sig = liveSig(m);
+      counts.set(sig, (counts.get(sig) || 0) + 1);
+      const ref = [c.t, m.text, m.reply, m.timeLabel];
+      const matches = data => {
+        if (!data?.users) return null;
+        const u = getUser(data, key);
+        return u ? recentMatches(u.msgs, ref) : 0;
+      };
       return {
-        dataIndex: r.getAttribute('data-index'),
-        nick: m ? m.name : null,
-        saat: m ? m.timeLabel : null,
-        metin: m ? m.text.slice(0, 60) : null,
-        yanit: m ? m.reply.slice(0, 60) : null,
-        taze: m ? isFresh(m.timeLabel, c, p.seenAt) : null,
+        dataIndex: r.dataset.index, nick: m.name, saat: m.timeLabel,
+        metin: m.text.slice(0, 60), yanit: m.reply.slice(0, 60),
+        taze: p && p.msg && liveSig(p.msg) === sig ? isFresh(m.timeLabel, c, p.seenAt) : null,
+        kayitKapsaminda: !isDisabled() && (recordsEveryone(slug) || isSelf(key)),
+        bellekte: matches(memory), depoda: matches(stored), sig
       };
     });
+    const recent = rows.slice(-50).map(({ sig, ...row }) => {
+      if (sig) {
+        row.ekranda = counts.get(sig);
+        row.olasiTekrar = row.depoda > row.ekranda || row.bellekte > row.ekranda;
+      }
+      return row;
+    });
     return {
-      surum: scriptVersion(),
-      imza: KB_TAG,
-      yol: location.pathname,
-      simdi: new Date().toISOString(),
-      sayfaAcilisi: new Date(loadStart).toISOString(),
-      ekrandakiSatir: document.querySelectorAll(ROW_SEL).length,
-      kayitliAnahtar: recorded.size,
-      lider: leader,
-      sekmeId: tabId,
-      kendiHesaplar: selfNames,
-      sonSatirlar: rows,
-      gunluk: dbgLog,
+      surum: scriptVersion(), imza: KB_TAG, yol: location.pathname,
+      simdi: new Date().toISOString(), sayfaAcilisi: new Date(loadStart).toISOString(),
+      saatDilimiDakika: -new Date().getTimezoneOffset(),
+      ekrandakiSatir: nodes.length, kayitliAnahtar: recorded.size,
+      lider: leader, sekmeId: tabId, gorunurluk: document.visibilityState,
+      liderSekme: owner?.id || null, liderSinyalYasiMs: owner ? c.t - owner.ts : null,
+      sonDevralma: leaderSince ? new Date(leaderSince).toISOString() : null,
+      kanal: slug, kayitKapali: isDisabled(), herkesiKaydet: recordsEveryone(slug),
+      bekleyenIslem: pending.get(slug)?.length || 0, kayitBekliyor: dirtySlugs.has(slug),
+      yazmaHatalari: saveFails, okumaHatasi: readError, kendiHesaplar: selfNames,
+      sonSatirlar: recent, gunluk: dbgLog
     };
   }
 
   // ---- Yedekle / yedekten yükle (ad değişikliği ya da başka bilgisayara taşıma için) ----
-  const BACKUP_SKIP = [LEADER_KEY, INTRO_KEY, VER_KEY, 'kch_transkey']; // geçici / kullanıcıya özel işaretler yedeklenmez
+  const BACKUP_SKIP = [BACKUP_DATE_KEY, LEADER_KEY, INTRO_KEY, VER_KEY, 'kch_transkey']; // geçici / kullanıcıya özel işaretler yedeklenmez
 
   function backupAll() {
     flush();
@@ -5806,7 +7303,38 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     const day = new Date().toISOString().slice(0, 10);
     downloadFile('KickChatFeatures-yedek-' + day + '.json',
       JSON.stringify({ app: 'KickChatFeatures', type: 'backup', version: 1, date: new Date().toISOString(), data }), 'application/json');
+    try { GM_setValue(BACKUP_DATE_KEY, Date.now()); } catch (e) {}
     alert(tr('backupDone', { n }));
+  }
+
+  // Sürüm 1'in eski, isteğe bağlı alanları eksik kayıtlarını da kabul et.
+  function validBackupItem(key, data) {
+    const obj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+    const str = v => typeof v === 'string';
+    const opt = v => v == null || str(v);
+    if (key.startsWith(STORAGE_PREFIX)) {
+      return key.length > STORAGE_PREFIX.length && obj(data) && obj(data.users) &&
+        Object.values(data.users).every(u => obj(u) && str(u.name) && opt(u.color) &&
+          Array.isArray(u.msgs) && u.msgs.every(m => Array.isArray(m) &&
+            Number.isFinite(m[0]) && str(m[1]) && opt(m[2]) && opt(m[3]))) &&
+        (data.emotes == null || (obj(data.emotes) && Object.values(data.emotes).every(str))) &&
+        (data.favs == null || (Array.isArray(data.favs) && data.favs.every(f =>
+          obj(f) && str(f.k) && str(f.t) && opt(f.r) && opt(f.n) && Number.isFinite(f.ts))));
+    }
+    if ([DISABLED_KEY, ALL_KEY, FAVIDX_KEY, TRANSCH_KEY, TRANSTL_KEY].includes(key)) {
+      const value = JSON.parse(data);
+      if (!obj(value)) return false;
+      if (key === TRANSTL_KEY) return opt(value.lang) && opt(value.engine);
+      return Object.values(value).every(v => key === FAVIDX_KEY ? Number.isInteger(v) && v >= 0 : typeof v === 'boolean');
+    }
+    if (key === SELF_KEY) {
+      const names = str(data) && data.startsWith('[') ? JSON.parse(data) : data;
+      return str(names) || (Array.isArray(names) && names.every(str));
+    }
+    if ([FSSET_KEY, POP_KEY].includes(key)) return obj(data);
+    if ([FSCHAT_KEY, ADBLOCK_KEY, ADHUD_KEY].includes(key)) return typeof data === 'boolean';
+    if ([LANG_KEY, TRANSSKIP_KEY].includes(key)) return str(data);
+    return true; // Önceki sürümlerin diğer tercihlerini koru.
   }
 
   function restoreAll() {
@@ -5820,16 +7348,35 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       rd.onload = () => {
         let b = null;
         try { b = JSON.parse(String(rd.result)); } catch (e) { /* yoksay */ }
-        const keys = b && b.app === 'KickChatFeatures' && b.type === 'backup' && b.data && typeof b.data === 'object'
-          ? Object.keys(b.data).filter((k) => k.indexOf('kch_') === 0 && BACKUP_SKIP.indexOf(k) < 0) : [];
-        if (!keys.length) { alert(tr('restoreBad')); return; }
+        const keys = b && b.app === 'KickChatFeatures' && b.type === 'backup' && b.version === 1 &&
+          b.data && typeof b.data === 'object' && !Array.isArray(b.data)
+          ? Object.keys(b.data).filter(k => k.startsWith('kch_') && !BACKUP_SKIP.includes(k)) : [];
+        let valid = false;
+        try { valid = keys.length > 0 && keys.every(k => validBackupItem(k, b.data[k])); } catch (e) { /* bozuk JSON tercihi */ }
+        if (!valid) { alert(tr('restoreBad')); return; }
         if (!confirm(tr('restoreAsk', { n: keys.length }))) return;
+        flush();
+        const failed = n => alert(tr('restoreFailed', { n, total: keys.length }));
+        if (dirtySlugs.size) { failed(0); return; }
         restoring = true;
-        dirtySlugs.clear();
-        keys.forEach((k) => { try { GM_setValue(k, b.data[k]); } catch (e) { /* yoksay */ } });
-        alert(tr('restoreDone', { n: keys.length }));
+        let n = 0;
+        try {
+          for (const key of keys) {
+            GM_setValue(key, b.data[key]);
+            n++;
+          }
+        } catch (e) {
+          console.warn('[KickChatFeatures] yedek yüklenemedi', e);
+          failed(n);
+          if (!n) { restoring = false; return; }
+          // Kısmi yazmadan sonra eski önbellek yeni kayıtları ezmesin.
+          location.reload();
+          return;
+        }
+        alert(tr('restoreDone', { n }));
         location.reload();
       };
+      rd.onerror = () => alert(tr('restoreBad'));
       rd.readAsText(f);
     };
     inp.click();
@@ -5891,9 +7438,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
 
     GM_registerMenuCommand(tr('menuExport'), exportChannel);
 
-    GM_registerMenuCommand(tr('menuDebug'), () => {
-      downloadFile('kick-chat-debug.json', JSON.stringify(debugSnapshot(), null, 2), 'application/json');
-    });
+    GM_registerMenuCommand(tr('menuDebug'), downloadDebug);
 
     GM_registerMenuCommand(tr('menuWipe'), () => {
       const slug = channelSlug();
@@ -5913,7 +7458,16 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     bindUiEvents();
     registerMenu();
     try {
-      GM_addValueChangeListener(TRANSCH_KEY, (name, oldV, newV, remote) => { if (remote) { prefs.trans = readMap(TRANSCH_KEY); transRefresh(); transSweep(); refreshTransPane(); } });
+      GM_addValueChangeListener(LEADER_KEY, (key, oldValue, newValue, remote) => {
+        if (!remote || !leader || restoring || hbSlug !== channelSlug()) return;
+        const owner = readMap(LEADER_KEY)[hbSlug];
+        if (!owner || owner.id === tabId || Date.now() - owner.ts >= LEADER_TTL_MS) return;
+        leader = false;
+        dbg('liderlik-devredildi', { kanal: hbSlug, yeniSekme: owner.id, gorunurluk: document.visibilityState });
+        flush();
+      });
+      GM_addValueChangeListener(FAVIDX_KEY, (name, oldV, newV, remote) => { if (remote) favIdx = null; });
+      GM_addValueChangeListener(TRANSCH_KEY, (name, oldV, newV, remote) => { if (remote) { const was = transOn; prefs.trans = readMap(TRANSCH_KEY); transRefresh(); if (was!==transOn) transSweep(); refreshTransPane(); } });
       GM_addValueChangeListener(TRANSSKIP_KEY, (name, oldV, newV, remote) => { if (remote) { transSkipRaw = String(newV || ''); transSweep(); refreshTransPane(); } });
       GM_addValueChangeListener(TRANSTL_KEY, (name, oldV, newV, remote) => {
         if (!remote) return;
@@ -5932,14 +7486,20 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     setInterval(() => {
       ensureNavBtn();
       ensurePlayerBtn();
+      mountDraft();
+      paintHealth();
       maybeShowIntro();
       maybeShowNews();
       if (++ticks % 2 === 0) heartbeat();
     }, 1000);
-    document.addEventListener('visibilitychange', heartbeat);
+    document.addEventListener('visibilitychange', () => {
+      dbg('gorunurluk', { kanal: channelSlug(), durum: document.visibilityState, lider: leader });
+      heartbeat();
+    });
 
     ensureNavBtn();
     ensurePlayerBtn();
+    mountDraft();
     heartbeat();
 
     // Sayfada zaten olan satırlar (giriş öncesi mesajlar kaydedilmez, bkz. isFresh)
