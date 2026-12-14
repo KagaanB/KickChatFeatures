@@ -68,7 +68,7 @@ Float chat over the stream. Move and resize the window, then adjust transparency
 - **Your messages.** Open the translator next to **Send**. Press **Enter** to preview the translation or **Shift + Enter** for a new line. Nothing is sent automatically.
 - **Preferences.** Choose Google Translate or DeepL, skip selected languages and keep names or gaming terms untranslated.
 
-<p align="center"><img src="assets/kcf/preview-en.jpg" alt="Conversation context and translation before sending"></p>
+<p align="center"><img src="assets/kcf/translation-en.jpg" alt="English translations below Spanish, Turkish, French and Italian chat messages"></p>
 
 ### 🛡️ Ad blocker
 
@@ -139,7 +139,7 @@ Sohbeti yayının üzerinde yüzen bir pencerede aç. Pencereyi istediğin yere 
 - **Senin mesajların.** **Gönder** düğmesinin yanındaki çeviriyi aç. **Enter** ile çeviriyi önizle, **Shift + Enter** ile yeni satıra geç. Mesaj otomatik gönderilmez.
 - **Tercihler.** Google Çeviri veya DeepL’i seç. İstediğin dilleri otomatik çeviriden hariç tut, adların ve oyun terimlerinin olduğu gibi kalmasını sağla.
 
-<p align="center"><img src="assets/kcf/preview-tr.jpg" alt="Konuşma bağlamı ve göndermeden önce çeviri"></p>
+<p align="center"><img src="assets/kcf/translation-tr.jpg" alt="İspanyolca, İngilizce, Fransızca ve İtalyanca sohbet mesajlarının altında Türkçe çeviriler"></p>
 
 ### 🛡️ Reklam engelleyici
 
