@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.50.1
+// @version      1.50.2
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -1797,6 +1797,104 @@
     "txCopy": "翻訳をコピー",
     "txGuide": "パネルの言語または別の翻訳先言語を選択します。"
   });
+  Object.assign(I18N.tr, {
+    "guideKeys": "Enter ile çevir · Shift+Enter ile yeni satır",
+    "guideLive": "Mesajın üzerine gel. Sondaki simgelerle **kopyala** veya **favorilere ekle**. Yıldız, sadece kendi mesajlarını kaydederken de çalışır.",
+    "guideStatus": "**Yeşil** kayıt açık, **sarı** diğer sekme kaydediyor veya kayıt beklemede, **gri** kapalı, **kırmızı** hata demek. Yazma bekleniyorsa son değişiklikler henüz kaydedilmedi.",
+    "guideSearch": "Bir kelime veya kullanıcı adı yaz. Kanal listesinin üstünde adı yazarak kanalı bul. Tarih, **yanıt** ve **favori** filtrelerini birlikte kullanabilirsin.",
+    "guideContext": "Sonuçtaki **bağlam simgesi** önceki ve sonraki en fazla 10’ar kayıtlı mesajı gösterir. Bir yanıtın metnine tıklarsan **yanıt zinciri** açılır. Geçmişte ve favorilerde sağ tıkla da bağlamı açabilirsin.",
+    "guideFav": "Yıldızladığın mesajları tüm kanallardan burada bulursun. Yıldızı tekrar seçerek bir mesajı favorilerden çıkarabilirsin.",
+    "guideTranslate": "Otomatik çeviri kapalıyken bile **çeviri simgesine** tıkla. Canlı sohbette, geçmişte, favorilerde ve arama sonuçlarında çalışır. Tekrar tıklarsan çeviri gizlenir.",
+    "guideQuote": "Yanıtın hangi mesaja verildiğini anlamak için bunu aç. Alıntı ve yanıt ayrı satırlarda çevrilir.",
+    "guideDraft": "Bu düğmeyi veya **Gönder** yanındaki çeviri simgesini kullan. Hedef dili seç, taslağında **Enter** ile çevir. **Shift+Enter** yeni satır açar. Önizlemeyi kontrol edip sohbete aktar. Göndermek sana kalır.",
+    "guideStats": "Kanal başına mesaj ve favori sayılarını, tahmini boyutu ve son kayıt bilgilerini gör. Yedek oluşturma tarihi de burada.",
+    "guideDebug": "Bir sorun olursa JSON kaydını indir. Çift kayıtta iki sekmeden de al. Dosyada **kullanıcı adları ve mesaj parçaları** olabilir. Paylaşmadan önce kontrol et.",
+    "guideTitle": "Sohbetteki kısayollar"
+  });
+  Object.assign(I18N.en, {
+    "guideKeys": "Enter to translate · Shift+Enter for a new line",
+    "guideLive": "Hover over a message to **copy** it or **star** it. You can star someone else’s message even when you only record your own.",
+    "guideStatus": "**Green** means enabled, **yellow** means standby or another tab is recording, **gray** means off and **red** means an error. Pending changes are waiting to be saved.",
+    "guideSearch": "Enter a keyword or username. Type in the channel picker to narrow the list. Combine dates with **replies** and **favorites** filters.",
+    "guideContext": "The **context icon** shows up to 10 saved messages on either side. Click a reply to open its **thread**. In history and favorites, right-click a message for context.",
+    "guideFav": "Find starred messages from every channel here. Click the star again to remove a favorite.",
+    "guideTranslate": "Use the **translate icon** in live chat, history, favorites or search results even when auto-translation is off. Click again to hide the translation.",
+    "guideQuote": "Enable this to see the quoted message and the reply translated on separate lines.",
+    "guideDraft": "Open this tool here or next to **Send**. Choose a language. Press **Enter** to translate your draft or **Shift+Enter** for a new line. Review the preview and insert it into chat. You decide when to send.",
+    "guideStats": "Check message and favorite counts per channel, estimated size, the last save and the last backup date.",
+    "guideDebug": "Download a JSON log to investigate issues. For duplicates, get one from each tab. Check for **usernames and message excerpts** before sharing.",
+    "guideTitle": "Chat shortcuts"
+  });
+  Object.assign(I18N.pt, {
+    "guideKeys": "Enter para traduzir · Shift+Enter para nova linha",
+    "guideLive": "Passe o mouse sobre a mensagem para **copiar** ou **favoritar**, mesmo se só registrar suas mensagens.",
+    "guideStatus": "**Verde** indica registro ativo, **amarelo** indica espera ou outra aba, **cinza** indica desligado e **vermelho** indica erro. Alterações pendentes ainda não foram salvas.",
+    "guideSearch": "Busque texto ou usuário. Digite no seletor de canais para filtrar. Combine datas, **respostas** e **favoritos**.",
+    "guideContext": "O ícone de contexto mostra até 10 mensagens salvas antes e depois. Clique numa resposta para abrir a conversa. No histórico e nos favoritos, use o botão direito para ver o contexto.",
+    "guideFav": "Veja os favoritos de todos os canais. Clique na estrela novamente para remover.",
+    "guideTranslate": "O ícone de tradução funciona no chat, histórico, favoritos e resultados mesmo sem tradução automática. Clique novamente para ocultar.",
+    "guideQuote": "Traduza a mensagem citada e a resposta em linhas separadas.",
+    "guideDraft": "Abra aqui ou ao lado de **Enviar**. Escolha o idioma. **Enter** traduz e **Shift+Enter** cria uma linha. Revise e insira no chat. Você decide quando enviar.",
+    "guideStats": "Confira mensagens e favoritos por canal, tamanho estimado, última gravação e último backup.",
+    "guideDebug": "Baixe o JSON. Para duplicatas, faça isso nas duas abas. Verifique **nomes e trechos das mensagens** antes de compartilhar.",
+    "guideTitle": "Atalhos do chat"
+  });
+  Object.assign(I18N.de, {
+    "guideKeys": "Enter übersetzt · Shift+Enter für eine neue Zeile",
+    "guideLive": "Zeige auf eine Nachricht, um sie zu **kopieren** oder als **Favorit** zu speichern. Das geht auch, wenn du nur eigene Nachrichten aufzeichnest.",
+    "guideStatus": "**Grün** bedeutet aktiv, **Gelb** wartet oder ein anderer Tab zeichnet auf, **Grau** aus und **Rot** Fehler. Ausstehende Änderungen sind noch nicht gespeichert.",
+    "guideSearch": "Suche nach Text oder Benutzer. Tippe im Kanalmenü, um die Liste zu filtern. Kombiniere Zeitraum, **Antworten** und **Favoriten**.",
+    "guideContext": "Das Kontextsymbol zeigt bis zu 10 gespeicherte Nachrichten davor und danach. Klicke auf eine Antwort für den Verlauf. In Verlauf und Favoriten öffnet ein Rechtsklick den Kontext.",
+    "guideFav": "Hier findest du Favoriten aller Kanäle. Ein weiterer Klick auf den Stern entfernt sie.",
+    "guideTranslate": "Das Übersetzungssymbol funktioniert auch ohne Automatik im Chat, Verlauf, in Favoriten und Suchergebnissen. Erneut klicken zum Ausblenden.",
+    "guideQuote": "Übersetze Zitat und Antwort in getrennten Zeilen.",
+    "guideDraft": "Hier oder neben **Senden** öffnen. Sprache wählen. **Enter** übersetzt, **Shift+Enter** beginnt eine neue Zeile. Vorschau prüfen und in den Chat einfügen. Du sendest selbst.",
+    "guideStats": "Prüfe Nachrichten und Favoriten je Kanal, geschätzte Größe, letzte Speicherung und Sicherung.",
+    "guideDebug": "Bei Duplikaten lade das JSON-Protokoll aus beiden Tabs herunter. Prüfe vor dem Teilen **Namen und Nachrichtenauszüge**.",
+    "guideTitle": "Chat-Kurzbefehle"
+  });
+  Object.assign(I18N.fr, {
+    "guideKeys": "Entrée pour traduire · Maj+Entrée pour une nouvelle ligne",
+    "guideLive": "Survolez un message pour le **copier** ou l’ajouter aux **favoris**, même si vous ne gardez que vos messages.",
+    "guideStatus": "**Vert** indique un enregistrement actif, **jaune** une attente ou un autre onglet, **gris** un arrêt et **rouge** une erreur. Les modifications en attente ne sont pas encore enregistrées.",
+    "guideSearch": "Cherchez un texte ou un utilisateur. Tapez dans le sélecteur de canal pour filtrer la liste. Combinez dates, **réponses** et **favoris**.",
+    "guideContext": "L’icône de contexte affiche jusqu’à 10 messages enregistrés avant et après. Cliquez sur une réponse pour voir le fil. Dans l’historique et les favoris, un clic droit ouvre le contexte.",
+    "guideFav": "Retrouvez ici les favoris de tous les canaux. Cliquez à nouveau sur l’étoile pour retirer un message.",
+    "guideTranslate": "L’icône de traduction fonctionne dans le chat, l’historique, les favoris et les résultats, même sans traduction automatique. Cliquez à nouveau pour masquer.",
+    "guideQuote": "Traduisez le message cité et la réponse sur deux lignes distinctes.",
+    "guideDraft": "Ouvrez ici ou près de **Envoyer**. Sélectionnez la langue. **Entrée** traduit, **Maj+Entrée** ajoute une ligne. Vérifiez et insérez le texte dans le chat. Vous décidez de l’envoi.",
+    "guideStats": "Consultez les messages et favoris par canal, la taille estimée et les dates d’écriture et de sauvegarde.",
+    "guideDebug": "Pour les doublons, téléchargez le journal JSON des deux onglets. Vérifiez les **noms et extraits de messages** avant de le partager.",
+    "guideTitle": "Raccourcis du chat"
+  });
+  Object.assign(I18N.it, {
+    "guideKeys": "Invio per tradurre · Maiusc+Invio per una nuova riga",
+    "guideLive": "Passa sul messaggio per **copiarlo** o salvarlo nei **preferiti**, anche quando registri solo i tuoi messaggi.",
+    "guideStatus": "**Verde** indica registrazione attiva, **giallo** attesa o un’altra scheda, **grigio** disattivata e **rosso** errore. Le modifiche in attesa non sono ancora salvate.",
+    "guideSearch": "Cerca testo o utente. Digita nel selettore dei canali per filtrare la lista. Combina date, **risposte** e **preferiti**.",
+    "guideContext": "L’icona del contesto mostra fino a 10 messaggi salvati prima e dopo. Clicca su una risposta per aprire la conversazione. In cronologia e preferiti usa il tasto destro per il contesto.",
+    "guideFav": "Trovi qui i preferiti di tutti i canali. Clicca di nuovo sulla stella per rimuoverli.",
+    "guideTranslate": "Usa l’icona di traduzione in chat, cronologia, preferiti e risultati anche con la traduzione automatica disattivata. Clicca di nuovo per nascondere.",
+    "guideQuote": "Traduci il messaggio citato e la risposta su righe separate.",
+    "guideDraft": "Apri qui o accanto a **Invia**. Scegli la lingua. **Invio** traduce, **Maiusc+Invio** crea una riga. Controlla e inserisci il testo in chat. Decidi tu quando inviarlo.",
+    "guideStats": "Controlla messaggi e preferiti per canale, spazio stimato, ultimo salvataggio e backup.",
+    "guideDebug": "Per i duplicati scarica il log JSON da entrambe le schede. Verifica **nomi ed estratti** prima di condividerlo.",
+    "guideTitle": "Scorciatoie della chat"
+  });
+  Object.assign(I18N.ja, {
+    "guideKeys": "Enter で翻訳 · Shift+Enter で改行",
+    "guideLive": "メッセージにカーソルを合わせて**コピー**や**お気に入り登録**ができます。自分の発言のみ記録している場合も使えます。",
+    "guideStatus": "**緑**は有効、**黄**は待機中または別タブで記録中、**灰色**はオフ、**赤**はエラーです。書き込み待ちの変更は未保存です。",
+    "guideSearch": "本文やユーザー名で検索できます。チャンネル選択欄に入力して一覧を絞り、日付、**返信**、**お気に入り**を組み合わせます。",
+    "guideContext": "前後の会話アイコンで保存済みの前後各10件を表示します。返信をクリックするとスレッドが開きます。履歴やお気に入りでは右クリックでも前後を表示できます。",
+    "guideFav": "全チャンネルのお気に入りを表示します。星をもう一度押すと解除できます。",
+    "guideTranslate": "自動翻訳がオフでもチャット、履歴、お気に入り、検索結果の翻訳アイコンが使えます。再度押すと非表示になります。",
+    "guideQuote": "引用元と返信を別々の行に翻訳します。",
+    "guideDraft": "ここか**送信**の隣から開き、言語を選びます。**Enter** で翻訳、**Shift+Enter** で改行します。確認してチャットに挿入し、自分で送信します。",
+    "guideStats": "チャンネルごとのメッセージ数、お気に入り数、推定サイズ、最終保存とバックアップの日時を確認できます。",
+    "guideDebug": "重複時は両方のタブで JSON ログを取得します。共有前に**ユーザー名とメッセージの抜粋**を確認してください。",
+    "guideTitle": "チャットのショートカット"
+  });
   let lang = detectLanguage();
   try {
     const saved = GM_getValue(LANG_KEY, '');
@@ -2939,6 +3037,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       '<div class="kch-head">',txGlyph,'<span class="kch-title" data-i18n="txDraft"></span>',
       '<button type="button" class="kch-close kch-x" data-i18n-title="close">',ICON.close,'</button></div>',
       '<div class="tx-body"><textarea rows="3" data-i18n-ph="txWrite"></textarea>',
+      '<div class="tx-small" data-i18n="guideKeys"></div>',
       '<div class="tx-actions"><select data-i18n-title="transTarget"></select><button type="button" class="tx-primary" data-i18n="txGo"></button></div>',
       '<div class="tx-status" role="status"></div><textarea class="tx-output" rows="3" data-i18n-ph="txPreview" readonly></textarea>',
       '<div class="tx-actions"><button type="button" class="tx-copy" data-i18n="txCopy"></button><button type="button" class="tx-apply tx-primary" data-i18n="txApply"></button></div>',
@@ -2958,6 +3057,13 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     };
     win.invalidate();
     input.oninput = win.invalidate;
+    input.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey ||
+          e.isComposing || e.keyCode === 229) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (!e.repeat && !go.disabled && input.value.trim()) go.click();
+    });
     langPick.onchange = win.invalidate;
     pick('.kch-close').onclick = closeDraft;
     win.addEventListener('keydown',e=>e.stopPropagation());
@@ -3333,6 +3439,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     #kch-intro .kch-tspot.kch-none{outline:none}
     #kch-intro .kch-tip{position:fixed;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:14px 16px;background:#18181b;color:#efeff1;
       border:1px solid #53fc18;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.7);pointer-events:auto;animation:kch-fade .2s ease-out}
+    #kch-intro .kch-tip p{max-height:45vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+    #kch-intro .kch-example{display:flex;gap:7px;align-items:center;padding:8px 10px;margin:0 0 8px;background:#29292d;border-radius:6px;color:#dedee4;font-size:13px}
+    #kch-intro .kch-example strong{color:#bda6ff}
+    #kch-intro .kch-example svg{flex:none}
+    @media(max-height:480px){#kch-intro .kch-tip{max-height:calc(100vh - 16px);overflow-y:auto}#kch-intro .kch-arrow{display:none!important}}
     #kch-intro .kch-tip h4{display:flex;align-items:center;gap:8px;margin:0 0 7px;font-size:16px;font-weight:700;color:#53fc18}
     #kch-intro .kch-tlogo{width:24px;height:24px;border-radius:5px;flex:none}
     #kch-intro .kch-tip.kch-first .kch-tlogo{width:40px;height:40px;border-radius:8px}
@@ -5205,23 +5316,29 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   const paneSel = (q) => () => ctrlEl && ctrlEl.querySelector('.kch-tabpane[data-pane="fs"] ' + q);
   const TOUR = [
     { title: () => 'KickChatFeatures', body: 'tourB0', closeCtrl: true, first: true },
+    { title: () => tr('guideTitle'), body: 'guideLive', demo: 'live', closeCtrl: true },
     { title: () => 'KickChatFeatures', body: 'tourB1', get: tourBtn, closeCtrl: true },
-    { title: () => tr('tabHistory') + ' / ' + tr('tabFullscreen'), body: 'tourB2', ctrl: true, tab: 'history', get: tourSel('.kch-tabseg') },
+    { title: () => 'KickChatFeatures', body: 'tourB2', ctrl: true, tab: 'history', get: tourSel('.kch-tabseg') },
     { title: () => tr('tourT3'), body: 'tourB3', ctrl: true, tab: 'history', get: tourRow(0) },
     { title: () => tr('recordAll'), body: 'tourB4', hint: 'tourH4', ctrl: true, tab: 'history', get: tourRow(1) },
+    { title: () => tr('tabHistory'), body: 'guideStatus', ctrl: true, tab: 'history', get: tourSel('.ka-health') },
+    { title: () => tr('arSearch'), body: 'guideSearch', ctrl: true, tab: 'history', get: tourSel('.ka-open-search') },
+    { title: () => tr('arContext'), body: 'guideContext', demo: 'context', ctrl: true, tab: 'history', get: tourSel('.ka-open-search') },
     { title: () => tr('downloadChannel'), body: 'tourB5', ctrl: true, tab: 'history', get: tourSel('.kch-m-dl') },
-    { title: () => tr('favTitle'), body: 'tourB6', ctrl: true, tab: 'history', get: tourSel('.kch-m-fav') },
+    { title: () => tr('favTitle'), body: 'guideFav', ctrl: true, tab: 'history', get: tourSel('.kch-m-fav') },
     { title: () => tr('menuFind'), body: 'tourB7', ctrl: true, tab: 'history', get: tourSel('.kch-m-find') },
     { title: () => tr('fsMode'), body: 'tourB11', ctrl: true, tab: 'fs', get: paneSel('.kch-seg') },
-    { title: () => tr('fsColumn'), body: 'tourB12', ctrl: true, tab: 'fs', mode: 'column', get: paneSel('.kch-seg .kch-segbtn[data-fsmode="column"]') },
-    { title: () => tr('fsColSettings'), body: 'tourB8', ctrl: true, tab: 'fs', mode: 'column', get: tourSel('.kch-m-fs') },
-    { title: () => tr('fsPopup'), body: 'tourB13', ctrl: true, tab: 'fs', mode: 'popup', get: paneSel('.kch-seg .kch-segbtn[data-fsmode="popup"]') },
-    { title: () => tr('fsPopSettings'), body: 'tourB17', ctrl: true, tab: 'fs', mode: 'popup', get: tourSel('.kch-m-fs') },
+    { title: () => tr('fsColSettings'), body: 'tourB8', ctrl: true, tab: 'fs', get: paneSel('[data-fsmode=column]') },
+    { title: () => tr('fsPopSettings'), body: 'tourB17', ctrl: true, tab: 'fs', get: paneSel('[data-fsmode=popup]') },
     ...(TRANS_CAN ? [
       { title: () => tr('transOn'), body: 'tourTr1', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-trow') },
+      { title: () => tr('txGo'), body: 'guideTranslate', demo:'translate', ctrl:true, tab:'trans', get:tourSel('.tx-main') },
       { title: () => tr('transTarget'), body: 'txGuide', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-tselwrap') },
-      { title: () => tr('transSkip'), body: 'tourTr3', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-transin:not(.kch-deeplkey)') },
       { title: () => tr('transEngine'), body: 'tourTr4', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-engwrap') },
+      { title: () => tr('txReply'), body:'guideQuote', ctrl:true, tab:'trans', get:tourSel('.tx-reply') },
+      { title: () => tr('txExcept'), body:'txNote', ctrl:true, tab:'trans', get:tourSel('.tx-fold:not(.tx-words) summary') },
+      { title: () => tr('transSkip'), body: 'tourTr3', ctrl: true, tab: 'trans', get: tourSel('.kch-tabpane[data-pane="trans"] .kch-transin:not(.kch-deeplkey)') },
+      { title: () => tr('txDraft'), body:'guideDraft', ctrl:true, tab:'trans', get:tourSel('.tx-compose') },
     ] : []),
     ...(AD_CAN ? [
       { title: () => tr('adBlock'), body: 'tourAd', ctrl: true, get: tourSel('.kch-hshield') },
@@ -5231,18 +5348,20 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     ...(typeof GM_xmlhttpRequest === 'function' ? [
       { title: () => tr('updCheck'), body: 'tourSUpd', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-upd') },
     ] : []),
-    { title: () => tr('menuLang'), body: 'tourB9', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-lang') },
-    { title: () => tr('introHelp'), body: 'tourB10', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-tour') },
     { title: () => tr('backupTitle'), body: 'tourB14', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-bak') },
     { title: () => tr('menuBackup'), body: 'tourB15', win: 'bak', get: () => bakEl && bakEl.querySelector('.kch-b-save') },
     { title: () => tr('menuRestore'), body: 'tourB16', win: 'bak', get: () => bakEl && bakEl.querySelector('.kch-b-load') },
+    { title: () => tr('arStats'), body:'guideStats', win:'set', get:()=>setEl?.querySelector('.ka-open-stats') },
+    { title: () => tr('menuLang'), body: 'tourB9', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-lang') },
+    { title: () => tr('arDebug'), body:'guideDebug', win:'set', get:()=>setEl?.querySelector('.kch-s-debug') },
+    { title: () => tr('introHelp'), body: 'tourB10', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-tour') },
   ];
 
-  let tourOrigMode = null; // tur chat şeklini geçici değiştirir; bitince eskisine döner
+  let tourOrigTab = null;
   function restoreTourMode() {
-    const m = tourOrigMode;
-    tourOrigMode = null;
-    if (m && fsSet.mode !== m) setFsMode(m);
+    if (tourOrigTab) ctrlTab = tourOrigTab;
+    tourOrigTab = null;
+
   }
 
   let introFollow = 0;
@@ -5275,6 +5394,12 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     if (!introEl) return;
     const step = TOUR[introIdx];
     const el = step.get ? step.get() : null;
+    const scrollBox = el?.closest('.kch-tabpane,.kch-setbody,.kch-bakbody');
+    if (scrollBox) {
+      const b = scrollBox.getBoundingClientRect(), t = el.getBoundingClientRect();
+      if (t.top < b.top) scrollBox.scrollTop -= b.top - t.top + 5;
+      else if (t.bottom > b.bottom) scrollBox.scrollTop += t.bottom - b.bottom + 5;
+    }
     const spot = introEl.querySelector('.kch-tspot');
     const tip = introEl.querySelector('.kch-tip');
     const arrow = introEl.querySelector('.kch-arrow');
@@ -5307,6 +5432,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       top = side === 'bottom' ? box.bottom + gap : box.top - gap - th;
       left = clamp(cx - tw / 2, 8, vw - tw - 8);
     }
+    top = clamp(top,8,Math.max(8,vh-th-8));
     tip.style.left = Math.round(left) + 'px';
     tip.style.top = Math.round(top) + 'px';
     arrow.style.cssText = 'display:block';
@@ -5359,12 +5485,23 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       if (ctrlEl && step.tab==='trans') {
         const words = ctrlEl.querySelector('.tx-words');
         if (words) words.open = step.body==='tourTr3';
+        const excluded = ctrlEl.querySelector('.tx-fold:not(.tx-words)');
+        if (excluded) excluded.open = step.body==='txNote';
       }
       if (ctrlEl && step.mode && fsSet.mode !== step.mode) { setFsMode(step.mode); delay = Math.max(delay, 80); } // adımın gösterdiği şekle geç
     }
     introEl.querySelector('h4 span').textContent = step.title();
     const bodyEl = introEl.querySelector('p');
     setRich(bodyEl, tr(step.body));
+    introEl.querySelector('.kch-example')?.remove();
+    if (step.demo) {
+      const demo = h('div','kch-example');
+      demo.setAttribute('aria-hidden','true');
+      demo.innerHTML = '<strong>Alex</strong><span>👋</span>' +
+        (step.demo==='context' ? archiveIcon + ICON.copy :
+          (TRANS_CAN ? txGlyph : '') + ICON.copy + ICON.star);
+      bodyEl.before(demo);
+    }
     if (step.hint) { // sonuna "?" simgesi: üzerine gelince açıklama çıkar
       const q = h('span', 'kch-q', '?');
       q.tabIndex = 0;
@@ -5399,7 +5536,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   function openIntro() {
     closeIntro();
     introIdx = 0;
-    tourOrigMode = fsSet.mode;
+    tourOrigTab = ctrlTab;
     introEl = createWindow('kch-intro', [
       '<div class="kch-tblock"></div><div class="kch-tspot kch-none"></div>',
       '<div class="kch-tip"><i class="kch-arrow"></i><h4><img class="kch-tlogo" alt=""><span></span></h4><p></p>',
@@ -5436,6 +5573,13 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.50.2', [
+      'Taslakta Enter ile çeviri başlatabilir, Shift+Enter ile yeni satıra geçebilirsin. Enter sohbet mesajı göndermez.',
+      'Kısa rehber güncellendi. Yeni sohbet araçları, arama, konuşma bağlamı, çeviri, istatistikler ve hata ayıklama adımları eklendi.',
+    ], [
+      'Press Enter in the draft editor to translate, or Shift+Enter for a new line. Enter never sends the draft to chat.',
+      'Updated the guided tour with chat actions, search, conversation context, translation, storage statistics and diagnostics.',
+    ]],
     ['1.50.1', [
       'Sohbetteki çeviri düğmesinden açılan taslak penceresi artık düğmenin hemen üstünde gösteriliyor.',
     ], [
