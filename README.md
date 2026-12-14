@@ -1,141 +1,93 @@
-<div align="center">
-  <img src="assets/logo.png" alt="KickChatFeatures Logo" width="140">
-  <h1>KickChatFeatures</h1>
-  <p><strong>Your chat toolkit for Kick.com — history, reply chains, fullscreen chat, live translation and an experimental ad blocker.</strong></p>
-  <p><em>Kick.com için sohbet araç seti — geçmiş, yanıt zincirleri, tam ekran sohbet, anlık çeviri ve deneysel reklam engelleyici.</em></p>
+<h1 align="center">KickChatFeatures</h1>
 
-  <p>
-    <img src="https://img.shields.io/badge/Version-1.47.8-53fc18?style=flat-square&logo=tampermonkey&logoColor=black" alt="Version">
-    <img src="https://img.shields.io/badge/Platform-Kick.com-0b0e0f?style=flat-square" alt="Platform">
-    <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License">
-    <img src="https://img.shields.io/badge/UI-TR%20%7C%20EN%20%7C%20PT%20%7C%20DE%20%7C%20FR%20%7C%20IT%20%7C%20JA-8a8a8a?style=flat-square" alt="Languages">
-  </p>
+<p align="center"><a href="#english">🇬🇧 English</a> · <a href="#türkçe">🇹🇷 Türkçe</a></p>
 
-  <p>
-    <a href="https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js">
-      <img src="https://img.shields.io/badge/Install_%7C_Kur-53fc18?style=for-the-badge&logo=tampermonkey&logoColor=black" alt="Install">
-    </a>
-  </p>
+## English
 
-  <p><a href="#english">🇬🇧 English</a> • <a href="#türkçe">🇹🇷 Türkçe</a></p>
-</div>
+<p align="center">Find messages you missed on Kick. Follow replies and read chat in your language, even in fullscreen.</p>
 
----
+<p align="center">
+  <a href="https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js"><img src="assets/kcf/install-en.svg" alt="Install KickChatFeatures" width="278"></a>
+</p>
 
-<a id="english"></a>
-## 🇬🇧 English
+<p align="center">
+  <a href="#installation">Installation</a> · <a href="https://github.com/KagaanB/KickChatFeatures/releases">Releases</a> · <a href="https://github.com/KagaanB/KickChatFeatures/issues">Report a bug</a>
+</p>
 
-### ✨ What it does
+![Conversation context and translation before sending with sample messages](assets/kcf/preview-en.jpg)
 
-| | |
-|---|---|
-| 📜 **Chat history** | Click any username to see their recorded messages right under Kick's profile card. |
-| 🔗 **Reply chains** | Click a reply to follow the whole conversation, up and down. |
-| ⭐ **Favorites** | Star messages and manage them from one window, across all channels. |
-| 🖥️ **Fullscreen chat** | A column chat beside the player, or a translucent glass pop-up over the video. |
-| 🌐 **Live translation** | Translates foreign-language messages under the original, per channel, into 33 languages. |
-| 🛡️ **Ad Blocker** *(experimental)* | Tries to play streams without ads. |
-| 💾 **Export & backup** | `.txt` for logs, `.json` for a full backup and restore. |
-| 🌍 **7 languages** | Turkish, English, Portuguese, German, French, Italian, Japanese. |
+### What you can do
+
+- **Catch up on a conversation.** Click a username to see saved messages, or click a reply to follow the thread.
+- **Search across channels.** Filter by user or date, then open a result to see what came before and after.
+- **Save a great line.** Hover over a message to copy it, star it or translate it.
+- **Watch in fullscreen.** Keep chat beside the stream or float a translucent window over the video.
+- **Chat in another language.** Read translations under messages. To translate your own draft, open the translator next to **Send** and press **Enter** to preview it.
+
+### Installation
+
+1. Install [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/).
+2. [Install KickChatFeatures](https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js) and confirm in your userscript manager.
+3. Open a channel on [Kick](https://kick.com/) and click the KickChatFeatures icon in the top bar.
+
+**Privacy** · History, favorites and settings stay in your browser. Translation is optional and sends text to Google Translate or DeepL. Previewing a draft never posts it to chat.
 
 <details>
-<summary><b>More details</b></summary>
+<summary>More features and settings</summary>
 
-- **History:** works from nicknames in chat and in pinned messages. Learns channel and 7TV emotes and shows them properly.
-- **Recording:** by default only *your own* messages are recorded, with no limit. Turn on *"Record everyone's messages"* per channel if you want others too.
-- **Multi-tab:** if the same channel is open in several tabs, one tab records, so nothing is duplicated or overwritten. Data is written every 15 seconds and immediately when you leave the page; failed saves are retried.
-- **Column chat:** width (Narrow, Default, Wide, Max) and side (Left / Right) are adjustable.
-- **Pop-up chat:** adjustable size, corner, opacity and blur, with drag/resize locks.
-- **Translation:** off by default, switched on per channel. Emote names, links and `@mentions` are never sent. Choose Google or DeepL.
-- **Ad Blocker:** open it from the shield icon in the control window (green = on, red = off) and reload the page after turning it on. An optional *Debug info* label shows its status in the corner of the stream. It relies on how Kick serves streams, so it may stop working if Kick changes things.
-- **Built in:** a step-by-step guided tour and release notes (click the logo).
+- Check recording status and storage by channel. History only includes messages saved by your browser.
+- Export chat logs as TXT or back up and restore your data as JSON.
+- Choose from seven interface languages. Set translation per channel and keep custom words untranslated.
+- Try the experimental ad blocker. Some ads may still appear.
 
 </details>
 
-### 🚀 Installation
+---
 
-1. Install a userscript manager:
-   - **Chrome / Edge / Brave:** [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/)
-   - **Firefox:** [Tampermonkey](https://addons.mozilla.org/firefox/addon/tampermonkey/) or [Violentmonkey](https://addons.mozilla.org/firefox/addon/violentmonkey/)
-2. **[Click here to install KickChatFeatures](https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js)** and confirm in your manager.
-3. Open any channel on [Kick.com](https://kick.com/). The **KickChatFeatures** icon appears in the top bar (and on the player bar in theater / fullscreen mode). A short tour starts on first launch.
-
-> **Auto-update:** the script has `@updateURL` / `@downloadURL`, so your manager updates it from this repository.
-
-### 🔒 Privacy
-
-- **Everything stays in your browser.** Chat logs, favorites and settings are saved in your userscript storage. There is no server of ours and nothing is uploaded.
-- **Live translation** is off by default. When on, only the plain text of incoming messages (no emotes, links or `@mentions`) goes to the service you chose (Google Translate or DeepL). A DeepL key, if you add one, stays in your browser.
-- No analytics, no tracking.
-
-### ❓ Good to know
-
-- Unofficial fan-made tool. Not affiliated with or endorsed by Kick.
-- It works on top of Kick's website, so a Kick update can temporarily break a feature. Please open an [issue](https://github.com/KagaanB/KickChatFeatures/issues) if something stops working.
-
-### 📄 License
-
-Released under the **[GNU GPL v3.0](LICENSE)**. You are free to use, study, modify and share it. If you share a modified version, it must stay open under the same license and keep credit to the original author.
+Unofficial project by [KaganB](https://github.com/KagaanB), co-developed with Claude. Not affiliated with Kick. · [GPL-3.0](LICENSE)
 
 ---
 
-<a id="türkçe"></a>
-## 🇹🇷 Türkçe
+## Türkçe
 
-### ✨ Ne yapar?
+<p align="center">Kick’te kaçırdığın mesajları bul, yanıtları takip et ve tam ekranda bile sohbeti kendi dilinde oku.</p>
 
-| | |
-|---|---|
-| 📜 **Sohbet geçmişi** | Herhangi bir kullanıcı adına tıkla, kayıtlı mesajları Kick'in profil kartının hemen altında aç. |
-| 🔗 **Yanıt zincirleri** | Bir yanıta tıkla, konuşmanın öncesini ve sonrasını takip et. |
-| ⭐ **Favoriler** | Mesajları yıldızla, tüm kanallardakileri tek pencereden yönet. |
-| 🖥️ **Tam ekran sohbet** | Oynatıcının yanında sütun sohbet ya da videonun üstünde yarı saydam cam efektli pop-up sohbet. |
-| 🌐 **Anlık çeviri** | Yabancı dildeki mesajların altına çeviri ekler; kanal bazlı, 33 dil. |
-| 🛡️ **Reklam Engelleyici** *(deneysel)* | Yayınları reklamsız oynatmayı dener. |
-| 💾 **Dışa aktarma ve yedek** | Kayıtlar için `.txt`, tam yedek ve geri yükleme için `.json`. |
-| 🌍 **7 dil** | Türkçe, İngilizce, Portekizce, Almanca, Fransızca, İtalyanca, Japonca. |
+<p align="center">
+  <a href="https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js"><img src="assets/kcf/install-tr.svg" alt="KickChatFeatures’ı kur" width="278"></a>
+</p>
+
+<p align="center">
+  <a href="#kurulum">Kurulum</a> · <a href="https://github.com/KagaanB/KickChatFeatures/releases">Sürümler</a> · <a href="https://github.com/KagaanB/KickChatFeatures/issues">Hata bildir</a>
+</p>
+
+![Örnek mesajlarla konuşma bağlamı ve göndermeden önce çeviri](assets/kcf/preview-tr.jpg)
+
+### Neler yapabilirsin?
+
+- **Konuşmayı yakala.** Bir kullanıcı adına tıklayıp kayıtlı mesajlarını gör. Bir yanıta tıklayarak konuşmanın başına dön.
+- **Tüm kanallarda ara.** Kullanıcıya veya tarihe göre filtrele. Bulduğun mesajın öncesinde ve sonrasında neler yazıldığını gör.
+- **Sevdiğin mesajları sakla.** Mesajın üzerine gelerek kopyala, favorilere ekle veya çevir.
+- **Tam ekranda sohbeti takip et.** Sohbeti yayının yanına yerleştir veya videonun üzerinde yarı saydam bir pencerede aç.
+- **Başka bir dilde sohbete katıl.** Çevirileri mesajların altında oku. Kendi mesajını çevirmek için **Gönder** düğmesinin yanındaki çeviriyi aç, metnini yaz ve **Enter** ile sonucu gör.
+
+### Kurulum
+
+1. [Tampermonkey](https://www.tampermonkey.net/) veya [Violentmonkey](https://violentmonkey.github.io/) kur.
+2. [KickChatFeatures’ı kur](https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js) bağlantısına tıkla ve açılan ekranda kurulumu onayla.
+3. [Kick](https://kick.com/) üzerinde bir kanal aç ve üst çubuktaki KickChatFeatures simgesine tıkla.
+
+**Gizlilik** · Sohbet geçmişin, favorilerin ve ayarların tarayıcında kalır. İsteğe bağlı çeviri özelliği metni Google Çeviri veya DeepL’e gönderir. Önizleme, mesajını sohbette paylaşmaz.
 
 <details>
-<summary><b>Daha fazla ayrıntı</b></summary>
+<summary>Diğer özellikler ve ayarlar</summary>
 
-- **Geçmiş:** sohbetteki ve sabitlenmiş mesajlardaki kullanıcı adlarından çalışır. Kanal ve 7TV emote'larını öğrenip düzgün gösterir.
-- **Kayıt:** varsayılan olarak yalnızca *kendi* mesajların sınırsız kaydedilir. Başkalarını da kaydetmek için kanal bazında *"Herkesin mesajını kaydet"* anahtarını aç.
-- **Çoklu sekme:** aynı kanal birden fazla sekmede açıksa kaydı tek sekme yapar; mesajlar ikiye katlanmaz, kayıtlar ezilmez. Veriler 15 saniyede bir ve sayfadan çıkarken hemen yazılır; başarısız kayıt yeniden denenir.
-- **Sütun sohbet:** genişlik (Dar, Varsayılan, Geniş, Maksimum) ve konum (Sol / Sağ) ayarlanabilir.
-- **Pop-up sohbet:** boyut, köşe, saydamlık ve bulanıklık ayarlanır; sürükleme/boyutlandırma kilitleri vardır.
-- **Çeviri:** varsayılan kapalı, kanal bazında açılır. Emote adları, bağlantılar ve `@etiketler` gönderilmez. Google veya DeepL seçilebilir.
-- **Reklam Engelleyici:** kontrol penceresindeki kalkan simgesinden açılır (yeşil = açık, kırmızı = kapalı); açtıktan sonra sayfayı yenile. İsteğe bağlı *Hata ayıklama bilgisi* yayının köşesinde durumunu gösterir. Kick'in yayın sunma şekline bağlıdır; Kick değişiklik yaparsa çalışmayabilir.
-- **Yerleşik:** adım adım rehber ve sürüm notları (logoya tıkla).
+- Kayıt durumunu ve kanalların ne kadar yer kapladığını gör. Geçmişte yalnızca tarayıcının kaydettiği mesajlar bulunur.
+- Sohbeti TXT olarak dışa aktar. Verilerini JSON olarak yedekle ve geri yükle.
+- Yedi arayüz dilinden birini seç. Çeviriyi her kanal için ayrı ayarla ve çevrilmesini istemediğin kelimeleri belirle.
+- Deneysel reklam engelleyiciyi dene. Bazı reklamlar görünmeye devam edebilir.
 
 </details>
 
-### 🚀 Kurulum
-
-1. Bir userscript yöneticisi kur:
-   - **Chrome / Edge / Brave:** [Tampermonkey](https://www.tampermonkey.net/) veya [Violentmonkey](https://violentmonkey.github.io/)
-   - **Firefox:** [Tampermonkey](https://addons.mozilla.org/firefox/addon/tampermonkey/) veya [Violentmonkey](https://addons.mozilla.org/firefox/addon/violentmonkey/)
-2. **[KickChatFeatures'ı kurmak için buraya tıkla](https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js)** ve yöneticide onayla.
-3. [Kick.com](https://kick.com/)'da bir kanal aç. **KickChatFeatures** simgesi üst çubukta (tiyatro / tam ekranda oynatıcı çubuğunda) görünür. İlk açılışta kısa bir tur başlar.
-
-> **Otomatik güncelleme:** betikte `@updateURL` / `@downloadURL` tanımlı olduğundan yöneticin güncellemeleri bu depodan alır.
-
-### 🔒 Gizlilik
-
-- **Her şey tarayıcında kalır.** Sohbet kayıtları, favoriler ve ayarlar userscript depolamasında tutulur. Bize ait bir sunucu yoktur, hiçbir şey yüklenmez.
-- **Anlık çeviri** varsayılan kapalıdır. Açıkken yalnızca gelen mesajların düz metni (emote, bağlantı ve `@etiket` hariç) seçtiğin servise (Google Çeviri veya DeepL) gider. DeepL anahtarı eklersen tarayıcında kalır.
-- Analitik ve izleme yoktur.
-
-### ❓ Bilmekte fayda var
-
-- Resmî olmayan bir hayran yapımı araçtır; Kick ile bağlantısı yoktur, onaylanmamıştır.
-- Kick'in web sitesinin üstünde çalıştığı için Kick güncellemesi bir özelliği geçici olarak bozabilir. Bir şey çalışmazsa [issue](https://github.com/KagaanB/KickChatFeatures/issues) açabilirsin.
-
-### 📄 Lisans
-
-**[GNU GPL v3.0](LICENSE)** ile yayınlanmıştır. Kullanmak, incelemek, değiştirmek ve paylaşmak serbesttir. Değiştirilmiş bir sürümü paylaşırsan aynı lisansla açık kalmalı ve özgün yazara atıf korunmalıdır.
-
 ---
 
-## 🤝 Credits / Geliştiriciler
-
-**KaganB** — *co-developed with Claude / Claude ile birlikte geliştirildi*
+[KaganB](https://github.com/KagaanB) tarafından Claude ile birlikte geliştirildi. Kick ile resmî bir bağlantısı yoktur. · [GPL-3.0](LICENSE)
