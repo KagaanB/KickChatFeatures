@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.50.2
+// @version      1.50.4
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -204,6 +204,7 @@
   function setDisabled(slug, off) {
     if (off) prefs.disabled[slug] = true; else delete prefs.disabled[slug];
     writeMap(DISABLED_KEY, prefs.disabled);
+    hideLiveBar();
   }
 
   // Varsayılan: sadece kendi hesapların kaydedilir. Kanal için açılırsa herkesin mesajı kaydedilir.
@@ -2359,7 +2360,7 @@
   let loadStart = Date.now();
   let lastPath = location.pathname;
   function trackPath() {
-    if (location.pathname !== lastPath) { lastPath = location.pathname; closeDraft(); loadStart = Date.now(); transRefresh(); transSweep(); refreshTransPane(); }
+    if (location.pathname !== lastPath) { lastPath = location.pathname; hideLiveBar(); closeDraft(); loadStart = Date.now(); transRefresh(); transSweep(); refreshTransPane(); }
   }
 
   // "16:16" ya da "4:16 PM" -> günün dakikası (okunamazsa -1)
@@ -3276,12 +3277,14 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   const css = `
     .kch-adhud{position:fixed;z-index:2147483646;pointer-events:none;max-width:min(60vw,420px);padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.38);color:rgba(255,255,255,.88);font:600 11px/1.35 system-ui,sans-serif;text-align:right;white-space:pre-line;text-shadow:0 1px 2px rgba(0,0,0,.8)}
     .kch-adhud.kch-hot{background:rgba(255,160,0,.5);color:#fff}
-    .kch-live-tools{display:inline-flex;vertical-align:middle;align-items:center;gap:1px;
-      margin-inline-start:.28em;line-height:1;white-space:nowrap;user-select:none;background:none;box-shadow:none}
+    /* Yalnızca işaretçinin altındaki mesajda düğmelere yer aç. */
+    div[data-index]:hover :has(> .kch-live-tools),div[data-index]:hover:has(> .kch-live-tools){position:relative;box-sizing:border-box;padding-left:${TRANS_CAN ? 62 : 42}px}
+    .kch-live-tools{position:absolute;left:0;display:flex;align-items:center;gap:1px;
+      height:1lh;font-size:14px;white-space:nowrap;user-select:none;background:none;box-shadow:none}
     div[data-index]:not(:hover) .kch-live-tools{display:none}
     .kch-live-tools>button{display:inline-grid;place-items:center;position:static;cursor:pointer;
       color:#b9bec5;background:transparent;box-shadow:none;opacity:1;border:0;padding:0;margin:0;
-      width:1.32em;height:1.22em;font:inherit;line-height:1;vertical-align:middle}
+      width:18px;height:18px;font:inherit;line-height:1;vertical-align:middle}
     .kch-live-tools>button:hover{color:#fff;background:transparent}
     .kch-live-tools>.kch-star:hover,.kch-live-tools>.kch-star.kch-on{color:#f5c518}
     .kch-live-tools svg{display:block;width:1em;height:1em;pointer-events:none}
@@ -4212,8 +4215,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // ---- Mesaj satırı düğmeleri ----
-  // Metni panoya kopyalar (Clipboard API olmazsa eski yöntem)
-  // Canlı sohbet: yalnızca işaretçinin altındaki satıra iki düğme ekle.
+  // Canlı sohbette yalnızca işaretçinin altındaki satıra düğme ekle.
   const liveRows = new WeakMap();
   let liveBar = null;
   const liveSig = m => JSON.stringify([m.name, m.timeLabel, m.text, m.reply]);
@@ -4261,13 +4263,10 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     liveBar = null;
   }
 
-  // Mesajın son parçasından sonra, varsa çeviriden önce. Kick'in yanıt alanına dokunma.
   function placeLiveBar(row, bar) {
     const block = rowBlock(row);
     if (!block) { hideLiveBar(); return; }
-    const translation = block.querySelector(':scope > [data-kch-tr]');
-    if (bar.parentNode !== block || bar.nextSibling !== translation)
-      block.insertBefore(bar, translation);
+    if (block.firstChild !== bar) block.prepend(bar);
   }
 
   function showLiveBar(row) {
@@ -5573,6 +5572,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.50.4', [
+      'Sadece üzerine geldiğin mesajda soldaki düğmeler için yer açılır.',
+    ], [
+      'Only the hovered message makes room for the buttons on the left.',
+    ]],
     ['1.50.2', [
       'Taslakta Enter ile çeviri başlatabilir, Shift+Enter ile yeni satıra geçebilirsin. Enter sohbet mesajı göndermez.',
       'Kısa rehber güncellendi. Yeni sohbet araçları, arama, konuşma bağlamı, çeviri, istatistikler ve hata ayıklama adımları eklendi.',
