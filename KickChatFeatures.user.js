@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.50.4
+// @version      1.51.1
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -204,7 +204,7 @@
   function setDisabled(slug, off) {
     if (off) prefs.disabled[slug] = true; else delete prefs.disabled[slug];
     writeMap(DISABLED_KEY, prefs.disabled);
-    hideLiveBar();
+    refreshLiveTools();
   }
 
   // Varsayılan: sadece kendi hesapların kaydedilir. Kanal için açılırsa herkesin mesajı kaydedilir.
@@ -331,6 +331,7 @@
       favEmpty: 'Henüz favori mesaj yok. Bir kullanıcının geçmişinde mesajın yanındaki ★ simgesine tıkla.',
       onThisChannel: 'Bu kanalda:',
       switchOn: 'AÇIK',
+      liveButtons: 'Sohbet mesajı düğmeleri', liveHover: 'Üzerine gelince', liveArrow: 'Küçük ok',
       switchOff: 'KAPALI',
       clickEnable: 'Açmak için tıkla',
       clickDisable: 'Kapatmak için tıkla',
@@ -500,6 +501,7 @@
       favEmpty: "No favorite messages yet. Click the ★ next to a message in a user's history.",
       onThisChannel: 'On this channel:',
       switchOn: 'ON',
+      liveButtons: 'Chat message buttons', liveHover: 'Hover', liveArrow: 'Small arrow',
       switchOff: 'OFF',
       clickEnable: 'Click to turn on',
       clickDisable: 'Click to turn off',
@@ -669,6 +671,7 @@
       favEmpty: "Ainda não há mensagens favoritas. Clique na ★ ao lado de uma mensagem no histórico de um usuário.",
       onThisChannel: "Neste canal:",
       switchOn: "ATIVADO",
+      liveButtons: 'Botões de mensagem', liveHover: 'Ao passar o mouse', liveArrow: 'Seta pequena',
       switchOff: "DESATIVADO",
       clickEnable: "Clique para ativar",
       clickDisable: "Clique para desativar",
@@ -838,6 +841,7 @@
       favEmpty: "Noch keine Favoriten. Klicke im Verlauf eines Nutzers auf das ★ neben einer Nachricht.",
       onThisChannel: "In diesem Kanal:",
       switchOn: "AN",
+      liveButtons: 'Chat-Schaltflächen', liveHover: 'Bei Mauszeigerkontakt', liveArrow: 'Kleiner Pfeil',
       switchOff: "AUS",
       clickEnable: "Zum Einschalten klicken",
       clickDisable: "Zum Ausschalten klicken",
@@ -1007,6 +1011,7 @@
       favEmpty: "Aucun message favori pour l'instant. Clique sur la ★ à côté d'un message dans l'historique d'un utilisateur.",
       onThisChannel: "Sur cette chaîne :",
       switchOn: "ACTIVÉ",
+      liveButtons: 'Boutons des messages', liveHover: 'Au survol', liveArrow: 'Petite flèche',
       switchOff: "DÉSACTIVÉ",
       clickEnable: "Clique pour activer",
       clickDisable: "Clique pour désactiver",
@@ -1176,6 +1181,7 @@
       favEmpty: "Ancora nessun messaggio preferito. Clicca sulla ★ accanto a un messaggio nella cronologia di un utente.",
       onThisChannel: "In questo canale:",
       switchOn: "ATTIVO",
+      liveButtons: 'Pulsanti dei messaggi', liveHover: 'Al passaggio del mouse', liveArrow: 'Freccia piccola',
       switchOff: "DISATTIVO",
       clickEnable: "Clicca per attivare",
       clickDisable: "Clicca per disattivare",
@@ -1345,6 +1351,7 @@
       favEmpty: "お気に入りのメッセージはまだありません。ユーザーの履歴でメッセージの横にある★をクリックしてください。",
       onThisChannel: "このチャンネル：",
       switchOn: "オン",
+      liveButtons: 'チャットメッセージのボタン', liveHover: 'マウスを重ねる', liveArrow: '小さな矢印',
       switchOff: "オフ",
       clickEnable: "クリックでオンにする",
       clickDisable: "クリックでオフにする",
@@ -2190,7 +2197,7 @@
       return;
     }
     if (node.nodeType !== 1) return;
-    if (node.hasAttribute('data-kch-tr') || node.classList.contains('kch-live-tools')) return; // bizim eklediğimiz çeviri satırı mesajın parçası değil
+    if (node.hasAttribute('data-kch-tr') || node.matches('.kch-live-tools, .kch-live-arrow')) return; // bizim eklediğimiz çeviri satırı mesajın parçası değil
     const tag = node.tagName;
     if (tag === 'SCRIPT' || tag === 'STYLE' || node instanceof SVGElement) return;
     if (node.classList.contains('seventv-emote-text') || isHidden(node)) return;
@@ -2360,7 +2367,7 @@
   let loadStart = Date.now();
   let lastPath = location.pathname;
   function trackPath() {
-    if (location.pathname !== lastPath) { lastPath = location.pathname; hideLiveBar(); closeDraft(); loadStart = Date.now(); transRefresh(); transSweep(); refreshTransPane(); }
+    if (location.pathname !== lastPath) { lastPath = location.pathname; refreshLiveTools(); closeDraft(); loadStart = Date.now(); transRefresh(); transSweep(); refreshTransPane(); }
   }
 
   // "16:16" ya da "4:16 PM" -> günün dakikası (okunamazsa -1)
@@ -2599,6 +2606,7 @@
       if (isDisabled()) { dirtyRows.clear(); return; }
       const slug = channelSlug();
       if (hbSlug !== slug) heartbeat();             // kanal değiştiyse liderliği hemen yeniden belirle
+      if (liveMode === 'arrow') dirtyRows.forEach(ensureLiveArrow);
       if (!leader) { dirtyRows.clear(); return; }   // lider sekme değilsek kayıt yapma
 
       const c = freshCtx();
@@ -3208,7 +3216,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
         if (liveBar && liveBar.bar.contains(m.target)) continue;
         if (m.type === 'childList' && m.addedNodes.length + m.removedNodes.length === 1) {
           const changed = m.addedNodes[0] || m.removedNodes[0];
-          if (changed.nodeType === 1 && changed.classList.contains('kch-live-tools')) continue;
+          if (changed.nodeType === 1 && changed.matches('.kch-live-tools, .kch-live-arrow')) continue;
         }
         if (m.type === 'childList' && (m.addedNodes.length || m.removedNodes.length) &&
           Array.prototype.every.call(m.addedNodes, isTransNode) && Array.prototype.every.call(m.removedNodes, isTransNode)) continue; // sadece çeviri satırı eklendi/silindi
@@ -3220,14 +3228,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
           markRow(m.target.parentElement);
         }
       }
-      if (liveBar && !liveBar.row.isConnected) hideLiveBar();
-      if (liveBar && dirtyRows.has(liveBar.row)) {
-        const row = liveBar.row;
-        const current = parseRow(row, true);
-        if (!current || liveBar.slug !== channelSlug()) hideLiveBar();
-        else if (!liveBar.bar.isConnected || liveSig(current) !== liveBar.sig) showLiveBar(row);
-        else placeLiveBar(row, liveBar.bar);
-      }
+      syncActiveTools();
       if (dirtyRows.size) {
         const rows = Array.from(dirtyRows).filter(r=>transOn || transSig.has(r));
         reconcile();
@@ -3277,11 +3278,18 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   const css = `
     .kch-adhud{position:fixed;z-index:2147483646;pointer-events:none;max-width:min(60vw,420px);padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.38);color:rgba(255,255,255,.88);font:600 11px/1.35 system-ui,sans-serif;text-align:right;white-space:pre-line;text-shadow:0 1px 2px rgba(0,0,0,.8)}
     .kch-adhud.kch-hot{background:rgba(255,160,0,.5);color:#fff}
-    /* Yalnızca işaretçinin altındaki mesajda düğmelere yer aç. */
-    div[data-index]:hover :has(> .kch-live-tools),div[data-index]:hover:has(> .kch-live-tools){position:relative;box-sizing:border-box;padding-left:${TRANS_CAN ? 62 : 42}px}
-    .kch-live-tools{position:absolute;left:0;display:flex;align-items:center;gap:1px;
-      height:1lh;font-size:14px;white-space:nowrap;user-select:none;background:none;box-shadow:none}
-    div[data-index]:not(:hover) .kch-live-tools{display:none}
+    /* Kapalı ok tek başına 14px yer kaplar. Gecikmeli modda boşluk sadece açılınca eklenir. */
+    div[data-index] :has(> .kch-live-arrow),div[data-index]:has(> .kch-live-arrow){
+      --kch-arrow-space:14px;position:relative;box-sizing:border-box;padding-left:14px}
+    div[data-index] :has(> .kch-live-tools),div[data-index]:has(> .kch-live-tools){
+      position:relative;box-sizing:border-box;padding-left:calc(${TRANS_CAN ? 62 : 42}px + var(--kch-arrow-space,0px))}
+    .kch-live-tools,.kch-live-arrow{position:absolute;height:1lh;display:flex;align-items:center;
+      font-size:14px;user-select:none;background:none;box-shadow:none}
+    .kch-live-tools{left:var(--kch-arrow-space,0px);gap:1px;white-space:nowrap}
+    button.kch-live-arrow{left:0;width:14px;padding:0;border:0;justify-content:center;cursor:pointer;color:#999da6}
+    button.kch-live-arrow:hover,button.kch-live-arrow[aria-expanded="true"]{color:#53fc18}
+    .kch-live-arrow svg{width:11px;height:11px;pointer-events:none}
+    .kch-live-arrow[aria-expanded="true"] svg{transform:rotate(180deg)}
     .kch-live-tools>button{display:inline-grid;place-items:center;position:static;cursor:pointer;
       color:#b9bec5;background:transparent;box-shadow:none;opacity:1;border:0;padding:0;margin:0;
       width:18px;height:18px;font:inherit;line-height:1;vertical-align:middle}
@@ -4215,7 +4223,13 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // ---- Mesaj satırı düğmeleri ----
-  // Canlı sohbette yalnızca işaretçinin altındaki satıra düğme ekle.
+  const LIVE_MODE_KEY = 'kch_live_mode';
+  const LIVE_DELAY_MS = 320;
+  const LIVE_MODES = ['hover', 'arrow', 'off'];
+  const LIVE_LABELS = { hover: 'liveHover', arrow: 'liveArrow', off: 'switchOff' };
+  const normalizeLiveMode = value => LIVE_MODES.includes(value) ? value : 'hover';
+  let liveMode = normalizeLiveMode(GM_getValue(LIVE_MODE_KEY, 'hover'));
+  let pendingLive = null;
   const liveRows = new WeakMap();
   let liveBar = null;
   const liveSig = m => JSON.stringify([m.name, m.timeLabel, m.text, m.reply]);
@@ -4258,7 +4272,12 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   function hideLiveBar() {
+    if (pendingLive) {
+      clearTimeout(pendingLive.timer);
+      pendingLive = null;
+    }
     if (!liveBar) return;
+    liveBar.row.querySelector('.kch-live-arrow')?.setAttribute('aria-expanded', 'false');
     liveBar.bar.remove();
     liveBar = null;
   }
@@ -4281,8 +4300,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     const star = starBtn(slug, key, entry, favIndex(load(slug), key, entry[0]) >= 0);
     const sig = liveSig(msg);
     liveBar = { row, bar, sig, slug };
-    if (TRANS_CAN) bar.appendChild(txButton(()=>translateRow(row,true)));
+    row.querySelector('.kch-live-arrow')?.setAttribute('aria-expanded', 'true');
     bar.append(copy, star);
+    if (TRANS_CAN) bar.appendChild(txButton(()=>translateRow(row,true)));
     for (const btn of [copy, star]) btn.setAttribute('aria-label', btn.title);
     for (const type of ['pointerdown','mousedown','mouseup','pointerup']) {
       bar.addEventListener(type, e => { e.stopPropagation(); if (type === 'mousedown') e.preventDefault(); });
@@ -4307,15 +4327,92 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     placeLiveBar(row, bar);
   }
 
+  function ensureLiveArrow(row) {
+    if (!row.isConnected) return;
+    const block = rowBlock(row);
+    let arrow = row.querySelector('.kch-live-arrow');
+    if (!block) { arrow?.remove(); return; }
+    if (!arrow) {
+      arrow = h('button', 'kch-live-arrow');
+      arrow.type = 'button';
+      arrow.innerHTML = svgIcon('<path d="m9 5 7 7-7 7"/>', 12, 'currentColor', 2.5);
+      arrow.onclick = e => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (liveMode !== 'arrow' || liveBar?.row === row) hideLiveBar();
+        else showLiveBar(row);
+      };
+      for (const type of ['pointerdown','mousedown','mouseup','pointerup']) {
+        arrow.addEventListener(type, e => e.stopPropagation());
+      }
+    }
+    arrow.setAttribute('aria-label', tr('liveButtons'));
+    arrow.setAttribute('aria-expanded', String(liveBar?.row === row));
+    if (arrow.parentNode !== block) block.prepend(arrow);
+  }
+
+  function refreshLiveTools() {
+    hideLiveBar();
+    if (liveMode === 'arrow' && !isDisabled()) {
+      document.querySelectorAll(ROW_SEL).forEach(ensureLiveArrow);
+    } else {
+      document.querySelectorAll('.kch-live-arrow').forEach(arrow => arrow.remove());
+    }
+  }
+
+  function setLiveMode(value, remote = false) {
+    liveMode = normalizeLiveMode(value);
+    if (!remote) GM_setValue(LIVE_MODE_KEY, liveMode);
+    refreshLiveModeRow();
+    refreshLiveTools();
+  }
+
+  function waitForLiveRow(row) {
+    hideLiveBar();
+    const msg = parseRow(row, true);
+    if (!msg) return;
+    pendingLive = { row, slug: channelSlug(), sig: liveSig(msg) };
+    pendingLive.timer = setTimeout(() => {
+      if (!row.isConnected || !row.matches(':hover') || isDisabled() ||
+          pendingLive.slug !== channelSlug()) return hideLiveBar();
+      const current = parseRow(row, true);
+      if (!current) return hideLiveBar();
+      if (liveSig(current) !== pendingLive.sig) return waitForLiveRow(row);
+      showLiveBar(row);
+    }, LIVE_DELAY_MS);
+  }
+
+  // Kick aynı DOM satırını yeni mesaj için kullanabilir. Yeni mesajda bekleme süresini sıfırla.
+  function syncActiveTools() {
+    const active = pendingLive || liveBar;
+    if (!active) return;
+    const { row, sig, slug } = active;
+    if (!row.isConnected || slug !== channelSlug() || isDisabled()) return hideLiveBar();
+    if (!dirtyRows.has(row)) return;
+    const current = parseRow(row, true);
+    if (!current) return hideLiveBar();
+    if (liveSig(current) !== sig) {
+      if (liveMode === 'hover' && row.matches(':hover')) waitForLiveRow(row);
+      else hideLiveBar();
+    } else if (liveBar) {
+      placeLiveBar(row, liveBar.bar);
+    }
+  }
+
   function bindLiveTools() {
     document.addEventListener('pointerover', e => {
-      if (e.pointerType === 'touch' || !(e.target instanceof Element)) return;
+      if (liveMode !== 'hover' || e.pointerType === 'touch' || !(e.target instanceof Element)) return;
       const row = e.target.closest(ROW_SEL);
-      if (row && liveBar && liveBar.row === row && liveBar.bar.isConnected) return;
-      if (row || liveBar) showLiveBar(row);
+      if (!row || row === pendingLive?.row || row === liveBar?.row || isDisabled()) return;
+      waitForLiveRow(row);
     }, true);
     document.addEventListener('pointerout', e => {
-      if (liveBar && (!(e.relatedTarget instanceof Node) || !liveBar.row.contains(e.relatedTarget))) hideLiveBar();
+      if (liveMode !== 'hover') return;
+      const active = pendingLive || liveBar;
+      if (active && (!(e.relatedTarget instanceof Node) || !active.row.contains(e.relatedTarget))) hideLiveBar();
+    }, true);
+    document.addEventListener('click', e => {
+      if (liveMode === 'arrow' && liveBar && !liveBar.row.contains(e.target)) hideLiveBar();
     }, true);
     window.addEventListener('blur', hideLiveBar);
     window.addEventListener('pagehide', hideLiveBar);
@@ -5572,6 +5669,13 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.51.1', [
+      'Kopyala, favorile ve çevir düğmeleri artık mesajın üzerinde 320 ms bekleyince açılır.',
+      'Chat Geçmişi sekmesinden küçük ok modunu seçebilir veya sohbet mesajı düğmelerini kapatabilirsin.',
+    ], [
+      'Hover over a message for 320 ms to see the copy, favorite and translate buttons.',
+      'In Chat History, you can switch to a small arrow or turn chat message buttons off.',
+    ]],
     ['1.50.4', [
       'Sadece üzerine geldiğin mesajda soldaki düğmeler için yer açılır.',
     ], [
@@ -6461,6 +6565,13 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // ---- Kontrol penceresi ----
+  function refreshLiveModeRow() {
+    if (!ctrlEl) return;
+    const row = ctrlEl.querySelector('.kch-live-mode');
+    row.querySelector('.kch-valbtn').textContent = tr(LIVE_LABELS[liveMode]);
+    row.title = liveMode === 'hover' ? tr('liveHover') + ' (' + LIVE_DELAY_MS + ' ms)' : '';
+  }
+
   function refreshControlWindow() {
     if (!ctrlEl) return;
     paintHealth();
@@ -6475,6 +6586,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     swAll.classList.toggle('kch-off', !all);
     swAll.setAttribute('aria-checked', all ? 'true' : 'false');
     swAll.title = tr(all ? 'clickDisable' : 'clickEnable');
+    refreshLiveModeRow();
     refreshTransPane();
     ctrlEl.querySelectorAll('.kch-segbtn[data-fsmode]').forEach((b) => b.classList.toggle('kch-on', b.dataset.fsmode === fsSet.mode));
     ctrlEl.querySelector('.kch-fslabel').textContent = tr(fsSet.mode === 'popup' ? 'fsPopSettings' : 'fsColSettings');
@@ -6523,6 +6635,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     lang = code;
     if (!fromRemote) { try { GM_setValue(LANG_KEY, code); } catch (e) { /* yoksay */ } }
     document.querySelectorAll('.kch-root').forEach(localize);
+    refreshLiveTools();
     if (!transCfg.custom) transSweep(); // çeviri dili panel dilini izliyor
     if (ctrlEl) { refreshControlWindow(); renderUserResults(); }
     if (introEl) renderIntro();
@@ -6619,6 +6732,20 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       '<div class="tx-small" data-i18n="transNote"></div>',
       '</div>',
     ]);
+    const modeRow = fsValueRow(tr('liveButtons'), tr(LIVE_LABELS[liveMode]), () => {
+      const next = (LIVE_MODES.indexOf(liveMode) + 1) % LIVE_MODES.length;
+      setLiveMode(LIVE_MODES[next]);
+    });
+    modeRow.classList.add('kch-live-mode');
+    modeRow.firstElementChild.dataset.i18n = 'liveButtons';
+    modeRow.tabIndex = 0;
+    modeRow.onkeydown = e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (!e.repeat) modeRow.click();
+    };
+    ctrlEl.querySelector('.kch-sw-all').closest('.kch-trow').after(modeRow);
     ctrlEl.dataset.slug = channelSlug();
     ctrlEl.dataset.anchor = anchor.id;
     ctrlAnchorId = anchor.id;
@@ -6859,7 +6986,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
 
   // Nick tıklayınca panel açılır
   function onDocumentClick(e) {
-    if (liveBar && liveBar.bar.contains(e.target)) return;
+    if (e.target.closest?.('.kch-live-arrow, .kch-live-tools')) return;
     const t = e.target;
     if (!(t instanceof Element)) return;
     if (isDisabled()) return;
@@ -7623,6 +7750,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
         transSweep(); refreshTransPane();
       });
       GM_addValueChangeListener(ALL_KEY, (name, oldV, newV, remote) => { if (remote) { prefs.all = readMap(ALL_KEY); refreshControlWindow(); } });
+      GM_addValueChangeListener(LIVE_MODE_KEY, (name, oldV, newV, remote) => {
+        if (remote) setLiveMode(newV, true);
+      });
       GM_addValueChangeListener(LANG_KEY, (name, oldV, newV, remote) => { if (remote) setLanguage(newV, true); });
     } catch (e) { /* yoksay */ }
     window.addEventListener('beforeunload', () => { flush(); releaseLeader(); });
