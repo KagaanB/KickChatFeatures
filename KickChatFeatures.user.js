@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.51.1
+// @version      1.52.6
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -272,7 +272,7 @@
       tourTr2: "Varsayılan olarak mesajlar **eklentinin diline** çevrilir. Bunu işaretlersen aşağıdan **istediğin bir dili** seçersin.",
       tourTr3: "Yayıncı adı, oyun adı gibi **çevrilmesini istemediğin kelimeleri** virgülle yaz. Kanal adı, @etiketler ve Valorant, CS2, LoL gibi oyunların yaygın terimleri **kendiliğinden korunur**.",
       tourTr4: "Çeviriyi hangi servisin yapacağını seçersin: **Google** (varsayılan) ya da kendi anahtarınla **DeepL**. Altındaki satır son çevirinin **çalışıp çalışmadığını** gösterir.",
-      tourSUpd: "**Güncellemeleri denetle:** GitHub'daki en son sürüme bakar. Yeni sürüm varsa yazıya tıklayıp kurarsın.",
+      tourSUpd: "GitHub’daki son sürümü kontrol eder. Yeni sürüm varsa düğmeye tekrar tıklayıp Tampermonkey’de **Güncelle** seçeneğini onayla.",
       adBlock: "Reklam Engelleyici (Deneysel)",
       adNote: "Açtıktan sonra sayfayı yenile.",
       adWorkers: "Kanca: {w}",
@@ -292,12 +292,14 @@
       engStatNoKey: "DeepL anahtarı yok, Google kullanıldı",
       engStatNoLang: "DeepL bu dili desteklemiyor, Google kullanıldı",
       menuSettings: "Ayarlar",
-      tourBSet: "**Ayarlar:** güncellemeleri kontrol etme, yedekleme, dil ve bu rehberi yeniden başlatma burada.",
+      tourBSet: "Eklentinin görünümünü ve dilini değiştir, kayıtlarını yönet veya güncellemeleri denetle.",
+      guideTheme: "**Koyu**, **Açık** veya **OLED** seç. Seçimin kaydedilir. Tema yalnızca eklenti panellerini etkiler. Pop-up sohbet kendi görünümünü korur.",
+      guideButtons: "Bu satıra tıklayarak üç mod arasında geçiş yapabilirsin.\n\n**Üzerine gelince** mesajın üzerinde kısa süre bekle. **Küçük ok** modunda mesajın solundaki oka tıkla. **Kapalı** modunda düğmeler görünmez.",
       tourAd: "**Reklam Engelleyici:** buradan açıp kapatabilirsin. Açıkken simge yeşil, kapalıyken kırmızı olur.",
       transEngine: "Çeviri motoru",
       transEngineTip: "Google: varsayılan. DeepL: kendi API anahtarını gir (ücretsiz plan yeter); anahtar yoksa ya da dil desteklenmiyorsa Google kullanılır. Mesajlar seçtiğin servise gönderilir.",
       transKeyPh: "DeepL API anahtarı (…:fx)",
-      updCheck: "Güncellemeleri denetle",
+      updCheck: "Güncellemeleri Denetle",
       updChecking: "Kontrol ediliyor…",
       updLatest: "Güncel ✓",
       updNew: "Yeni sürüm v{v} — kur",
@@ -331,6 +333,7 @@
       favEmpty: 'Henüz favori mesaj yok. Bir kullanıcının geçmişinde mesajın yanındaki ★ simgesine tıkla.',
       onThisChannel: 'Bu kanalda:',
       switchOn: 'AÇIK',
+      theme: 'Tema', themeDark: 'Koyu', themeLight: 'Açık', themeOled: 'OLED',
       liveButtons: 'Sohbet mesajı düğmeleri', liveHover: 'Üzerine gelince', liveArrow: 'Küçük ok',
       switchOff: 'KAPALI',
       clickEnable: 'Açmak için tıkla',
@@ -362,27 +365,27 @@
       popLockSize: "Boyutu kilitle",
       popHide: "Chat'i gizle",
       fsPopSettings: "Pop-up chat ayarları",
-      introHelp: "Kısa rehber",
+      introHelp: "Kısa Rehber",
       introNext: "İleri",
       introStart: "Başla",
       introSkip: "Geç",
       introBack: "Geri",
       tourT3: "Chat Geçmişi'ni Aç/Kapat",
-      tourB0: "Kick chat'inde bir **nick'e tıkla**: o kişinin kayıtlı mesajları Kick'in kartının altında açılır. Şimdi paneli kısaca gezelim.",
-      tourB1: "Her şey **bu düğmeden** açılır.\n\nYayını tam ekran veya tiyatro modunda izlerken **oynatıcı çubuğunda** bulunur.",
-      tourB2: "Sekmeler: **Chat Geçmişi**, **Tam Ekran Chat** ve **Anlık Çeviri** ayarları.",
+      tourB0: "Sohbette bir **kullanıcı adına** tıkladığında o kişinin kayıtlı mesajlarını Kick kartının altında görebilirsin.\n\nBu rehberde sohbet araçlarını ve ayarlarını tanıyacaksın.",
+      tourB1: "Eklenti panelini **bu düğmeyle** açabilirsin. Tam ekran ve tiyatro modunda düğmeyi **oynatıcı çubuğunda** bulursun.",
+      tourB2: "Kayıtlarını **Chat Geçmişi** sekmesinden yönet. Sohbetin yerini **Tam Ekran Chat**, çeviri tercihlerini **Anlık Çeviri** sekmesinden ayarla.",
       tourB3: "Bulunduğun kanalda chat geçmişini kaydetmeyi açıp kapatır. Kapalıyken **hiçbir şey kaydedilmez**.",
       tourB4: "Varsayılan olarak **sadece senin mesajların** kaydedilir.\n\nDiğer kullanıcıların mesajlarını da kaydetmek için açman gerekir.",
       tourB5: "Bu kanalda kaydedilen mesajları **.txt dosyası** olarak indirir.",
       tourB6: "**Geçmiş panelinde** mesajların yanındaki **★** ile favorilediğin mesajlar, **tüm kanallardan** burada toplanır.",
-      tourB7: "Kayıtlı bir kullanıcıyı **nick yazarak** bulur ve mesajlarını gösterir.",
-      tourB8: "Sütun chat'in **genişliğini**, **sağ/sol konumunu** ve tam ekranda **otomatik açılmasını** buradan ayarlarsın.",
-      tourB9: "**Ayarlar → Dil:** eklentinin dilini buradan değiştirirsin.",
-      tourB10: "**Ayarlar → Kısa rehber:** bu turu istediğin zaman **tekrar başlatabilirsin**.",
-      tourB11: "Tam ekranda chat'in **nasıl görüneceğini** buradan seçersin.",
+      tourB7: "Bir kullanıcı adı yazıp listeden kişiyi seç. Bu kanalda kaydedilen mesajları açılır.",
+      tourB8: "Sohbeti videonun **sağına** veya **soluna** yerleştir. Sütunun genişliğini ve tam ekrana geçince otomatik açılıp açılmayacağını buradan seçebilirsin.",
+      tourB9: "Listeden eklentinin dilini seç. Kick’in dili değişmez.",
+      tourB10: "Bu rehberi tekrar açmak için **Ayarlar** başlığında kapatma düğmesinin yanındaki **?** simgesine tıkla.",
+      tourB11: "Sohbeti videonun yanında görmek için **Sütun**, videonun üstünde yüzen bir pencere için **Pop-up** seç.",
       tourB12: "**Sütun chat:** chat, videonun yanında bir sütun olarak açılır.",
       tourB13: "**Pop-up chat:** chat, videonun üstünde yüzen cam gibi bir pencerede açılır.",
-      tourB17: "Pop-up chat'in **boyutunu**, **köşesini**, **saydamlığını** ve **bulanıklığını** buradan ayarlarsın. **Kilit** simgeleri boyutu ve konumu sabitler.",
+      tourB17: "Pencerenin **boyutunu**, **konumunu**, **saydamlığını** ve **bulanıklığını** ayarla. Taşımak veya yeniden boyutlandırmak için ilgili kilidi aç.",
       tourH4: "Diğer kullanıcıların mesajlarını kaydetmek depolamada daha fazla yer kaplar. Ancak yalnızca metin kaydedildiği için çok büyük bir alan tutmaz; çok kalabalık kanallarda zamanla artabilir.",
       fsWidth: "Chat genişliği",
       fsAuto: "Tam ekranda chati otomatik aç",
@@ -426,9 +429,9 @@
       backupWhy: "Kayıtların yalnızca bu tarayıcıda (Tampermonkey içinde) durur. Bilgisayarı değiştirirsen, format atarsan ya da tarayıcıyı sıfırlarsan silinir. Önceden yedek alıp saklarsan istediğin yerde geri yükleyebilirsin.",
       backupSub: "Tüm kayıtlarını, favorilerini ve ayarlarını bir .json dosyası olarak indirir.",
       restoreSub: "Aldığın yedek dosyasını seçersin, her şey geri gelir. Aynı kanallardaki kayıtların üzerine yazılır.",
-      tourB14: "Kayıtların **sadece bu tarayıcıda** durur. Bilgisayarı değiştirirsen ya da format atarsan **kaybolur**.\n\n**Ayarlar → Yedekleme** penceresini açar.",
-      tourB15: "Tüm kayıtlarını, favorilerini ve ayarlarını bir **.json dosyası** olarak indirir. Dosyayı **güvenli bir yerde** sakla (bulut, USB gibi).",
-      tourB16: "Yeni bilgisayarda eklentiyi kurup bu düğmeyle **yedek dosyanı seç**: her şey geri gelir. Aynı kanallardaki kayıtların **üzerine yazılır**.",
+      tourB14: "Kayıtların bu tarayıcıda saklanır. Bilgisayarını veya tarayıcını değiştirmeden önce **Yedekleme** bölümünden bir kopya indir.",
+      tourB15: "Mesajların, favorilerin ve ayarların tek bir **JSON dosyasına** kaydedilir. Dosyayı güvenli bir yerde sakla.",
+      tourB16: "Kaydettiğin **JSON dosyasını** seç. Yedekten yüklediğinde aynı kanallardaki mevcut kayıtların üzerine yazılır.",
       confirmWipe: '{slug} kanalının tüm kayıtlı mesajları silinsin mi?',
     },
     en: {
@@ -462,7 +465,9 @@
       engStatNoKey: "No DeepL key, Google was used",
       engStatNoLang: "DeepL doesn't support this language, Google was used",
       menuSettings: "Settings",
-      tourBSet: "**Settings:** update check, backup, language and restarting this tour live here.",
+      tourBSet: "Choose a theme and language, manage saved data or check for updates.",
+      guideTheme: "Choose **Dark**, **Light** or **OLED**. Your choice is saved for extension panels. Pop-up chat keeps its own appearance.",
+      guideButtons: "Hover briefly to show the buttons. Click here to switch to **Small arrow** or turn them off. In arrow mode, click the arrow beside a message to reveal the buttons.",
       tourAd: "**Ad Blocker:** switch it on or off here. The icon is green while it is on and red while it is off.",
       transEngine: "Translation engine",
       transEngineTip: "Google: default. DeepL: enter your own API key (free plan is enough); without a key or for unsupported languages Google is used. Messages are sent to the service you pick.",
@@ -501,6 +506,7 @@
       favEmpty: "No favorite messages yet. Click the ★ next to a message in a user's history.",
       onThisChannel: 'On this channel:',
       switchOn: 'ON',
+      theme: 'Theme', themeDark: 'Dark', themeLight: 'Light', themeOled: 'OLED',
       liveButtons: 'Chat message buttons', liveHover: 'Hover', liveArrow: 'Small arrow',
       switchOff: 'OFF',
       clickEnable: 'Click to turn on',
@@ -548,7 +554,7 @@
       tourB7: "Finds a saved user by **typing a nick** and shows their messages.",
       tourB8: "Set the column chat's **width**, **side (right/left)** and **auto-open** in fullscreen here.",
       tourB9: "**Settings → Language:** change the extension's language here.",
-      tourB10: "**Settings → Quick guide:** you can **restart this tour** any time.",
+      tourB10: "Click **?** next to the close button in **Settings** to restart this guide.",
       tourB11: "Choose **how chat looks** in fullscreen here.",
       tourB12: "**Column chat:** chat opens as a column beside the video.",
       tourB13: "**Pop-up chat:** chat opens in a floating glass-like window over the video.",
@@ -632,7 +638,9 @@
       engStatNoKey: "Sem chave do DeepL, o Google foi usado",
       engStatNoLang: "O DeepL não suporta este idioma, o Google foi usado",
       menuSettings: "Configurações",
-      tourBSet: "**Configurações:** verificar atualizações, backup, idioma e reiniciar este guia ficam aqui.",
+      tourBSet: "Escolha o tema e o idioma, gerencie os dados ou verifique atualizações.",
+      guideTheme: "Escolha **Escuro**, **Claro** ou **OLED**. A escolha fica salva para os painéis da extensão. O chat pop-up mantém sua aparência.",
+      guideButtons: "Passe o mouse brevemente para ver os botões. Clique aqui para desativá-los ou exibi-los ao clicar na seta ao lado da mensagem.",
       tourAd: "**Bloqueador de Anúncios:** ative ou desative aqui. O ícone fica verde quando ativo e vermelho quando desativado.",
       transEngine: "Mecanismo de tradução",
       transEngineTip: "Google: padrão. DeepL: use sua própria chave de API (o plano gratuito basta); sem chave ou idioma não suportado, usa-se o Google. As mensagens são enviadas ao serviço escolhido.",
@@ -671,6 +679,7 @@
       favEmpty: "Ainda não há mensagens favoritas. Clique na ★ ao lado de uma mensagem no histórico de um usuário.",
       onThisChannel: "Neste canal:",
       switchOn: "ATIVADO",
+      theme: 'Tema', themeDark: 'Escuro', themeLight: 'Claro', themeOled: 'OLED',
       liveButtons: 'Botões de mensagem', liveHover: 'Ao passar o mouse', liveArrow: 'Seta pequena',
       switchOff: "DESATIVADO",
       clickEnable: "Clique para ativar",
@@ -718,7 +727,7 @@
       tourB7: "Encontra um usuário salvo **digitando o nick** e mostra as mensagens dele.",
       tourB8: "Ajuste aqui a **largura**, o **lado (direita/esquerda)** e a **abertura automática** do chat em coluna em tela cheia.",
       tourB9: "**Configurações → Idioma:** mude o idioma da extensão aqui.",
-      tourB10: "**Configurações → Guia rápido:** você pode **reiniciar este tour** a qualquer momento.",
+      tourB10: "Clique em **?** ao lado do botão de fechar nas **Configurações** para reiniciar o guia.",
       tourB11: "Escolha aqui **como o chat aparece** em tela cheia.",
       tourB12: "**Chat em coluna:** o chat abre como uma coluna ao lado do vídeo.",
       tourB13: "**Chat pop-up:** o chat abre em uma janela flutuante, tipo vidro, sobre o vídeo.",
@@ -802,7 +811,9 @@
       engStatNoKey: "Kein DeepL-Schlüssel, Google wurde genutzt",
       engStatNoLang: "DeepL unterstützt diese Sprache nicht, Google wurde genutzt",
       menuSettings: "Einstellungen",
-      tourBSet: "**Einstellungen:** Update-Prüfung, Sicherung, Sprache und Neustart dieser Tour findest du hier.",
+      tourBSet: "Wähle Design und Sprache, verwalte Daten oder prüfe auf Updates.",
+      guideTheme: "Wähle **Dunkel**, **Hell** oder **OLED**. Die Auswahl wird für die Erweiterung gespeichert. Der Pop-up-Chat behält sein Aussehen.",
+      guideButtons: "Zeige kurz auf die Nachricht. Hier kannst du die Schaltflächen ausschalten oder per Klick auf den kleinen Pfeil neben der Nachricht einblenden.",
       tourAd: "**Werbeblocker:** hier ein- und ausschalten. Das Symbol ist grün, solange er an ist, und rot, solange er aus ist.",
       transEngine: "Übersetzungsdienst",
       transEngineTip: "Google: Standard. DeepL: eigenen API-Schlüssel eingeben (kostenloser Tarif reicht); ohne Schlüssel oder bei nicht unterstützter Sprache wird Google genutzt. Nachrichten gehen an den gewählten Dienst.",
@@ -841,6 +852,7 @@
       favEmpty: "Noch keine Favoriten. Klicke im Verlauf eines Nutzers auf das ★ neben einer Nachricht.",
       onThisChannel: "In diesem Kanal:",
       switchOn: "AN",
+      theme: 'Design', themeDark: 'Dunkel', themeLight: 'Hell', themeOled: 'OLED',
       liveButtons: 'Chat-Schaltflächen', liveHover: 'Bei Mauszeigerkontakt', liveArrow: 'Kleiner Pfeil',
       switchOff: "AUS",
       clickEnable: "Zum Einschalten klicken",
@@ -888,7 +900,7 @@
       tourB7: "Findet einen gespeicherten Nutzer, wenn du **den Nick eingibst**, und zeigt seine Nachrichten.",
       tourB8: "Stelle hier **Breite**, **Seite (rechts/links)** und **automatisches Öffnen** des Spalten-Chats im Vollbild ein.",
       tourB9: "**Einstellungen → Sprache:** Hier änderst du die Sprache der Erweiterung.",
-      tourB10: "**Einstellungen → Kurzanleitung:** Du kannst diese Tour jederzeit **neu starten**.",
+      tourB10: "Mit **?** neben der Schließen-Schaltfläche in den **Einstellungen** startest du die Tour erneut.",
       tourB11: "Wähle hier, **wie der Chat** im Vollbild **aussieht**.",
       tourB12: "**Spalten-Chat:** Der Chat öffnet sich als Spalte neben dem Video.",
       tourB13: "**Pop-up-Chat:** Der Chat öffnet sich in einem schwebenden, glasartigen Fenster über dem Video.",
@@ -972,7 +984,9 @@
       engStatNoKey: "Pas de clé DeepL, Google a été utilisé",
       engStatNoLang: "DeepL ne gère pas cette langue, Google a été utilisé",
       menuSettings: "Réglages",
-      tourBSet: "**Réglages :** vérification des mises à jour, sauvegarde, langue et relance de cette visite sont ici.",
+      tourBSet: "Choisissez le thème et la langue, gérez vos données ou recherchez des mises à jour.",
+      guideTheme: "Choisissez **Sombre**, **Clair** ou **OLED**. Ce choix est enregistré pour les panneaux de l’extension. Le chat flottant garde son apparence.",
+      guideButtons: "Survolez brièvement le message. Cliquez ici pour désactiver les boutons ou les afficher en cliquant sur la flèche à côté du message.",
       tourAd: "**Bloqueur de pubs :** activez-le ou désactivez-le ici. L'icône est verte quand il est actif et rouge quand il est désactivé.",
       transEngine: "Moteur de traduction",
       transEngineTip: "Google : par défaut. DeepL : saisissez votre propre clé API (l'offre gratuite suffit) ; sans clé ou langue non prise en charge, Google est utilisé. Les messages sont envoyés au service choisi.",
@@ -1011,6 +1025,7 @@
       favEmpty: "Aucun message favori pour l'instant. Clique sur la ★ à côté d'un message dans l'historique d'un utilisateur.",
       onThisChannel: "Sur cette chaîne :",
       switchOn: "ACTIVÉ",
+      theme: 'Thème', themeDark: 'Sombre', themeLight: 'Clair', themeOled: 'OLED',
       liveButtons: 'Boutons des messages', liveHover: 'Au survol', liveArrow: 'Petite flèche',
       switchOff: "DÉSACTIVÉ",
       clickEnable: "Clique pour activer",
@@ -1058,7 +1073,7 @@
       tourB7: "Retrouve un utilisateur enregistré en **tapant son pseudo** et affiche ses messages.",
       tourB8: "Règle ici la **largeur**, le **côté (droite/gauche)** et l’**ouverture automatique** du chat en colonne en plein écran.",
       tourB9: "**Réglages → Langue** : changez ici la langue de l'extension.",
-      tourB10: "**Réglages → Guide rapide** : vous pouvez **relancer cette visite** à tout moment.",
+      tourB10: "Cliquez sur **?** près du bouton de fermeture des **Réglages** pour relancer le guide.",
       tourB11: "Choisis ici **l’apparence du chat** en plein écran.",
       tourB12: "**Chat en colonne :** le chat s’ouvre en colonne à côté de la vidéo.",
       tourB13: "**Chat pop-up :** le chat s’ouvre dans une fenêtre flottante façon verre au-dessus de la vidéo.",
@@ -1142,7 +1157,9 @@
       engStatNoKey: "Nessuna chiave DeepL, è stato usato Google",
       engStatNoLang: "DeepL non supporta questa lingua, è stato usato Google",
       menuSettings: "Impostazioni",
-      tourBSet: "**Impostazioni:** controllo aggiornamenti, backup, lingua e riavvio di questo tour sono qui.",
+      tourBSet: "Scegli tema e lingua, gestisci i dati o cerca aggiornamenti.",
+      guideTheme: "Scegli **Scuro**, **Chiaro** o **OLED**. La scelta viene salvata per i pannelli dell’estensione. La chat pop-up mantiene il suo aspetto.",
+      guideButtons: "Passa brevemente sul messaggio. Qui puoi disattivare i pulsanti o mostrarli facendo clic sulla freccia accanto al messaggio.",
       tourAd: "**Blocco pubblicità:** attivalo o disattivalo qui. L'icona è verde quando è attivo e rossa quando è disattivo.",
       transEngine: "Motore di traduzione",
       transEngineTip: "Google: predefinito. DeepL: inserisci la tua chiave API (il piano gratuito basta); senza chiave o con lingua non supportata si usa Google. I messaggi vengono inviati al servizio scelto.",
@@ -1181,6 +1198,7 @@
       favEmpty: "Ancora nessun messaggio preferito. Clicca sulla ★ accanto a un messaggio nella cronologia di un utente.",
       onThisChannel: "In questo canale:",
       switchOn: "ATTIVO",
+      theme: 'Tema', themeDark: 'Scuro', themeLight: 'Chiaro', themeOled: 'OLED',
       liveButtons: 'Pulsanti dei messaggi', liveHover: 'Al passaggio del mouse', liveArrow: 'Freccia piccola',
       switchOff: "DISATTIVO",
       clickEnable: "Clicca per attivare",
@@ -1228,7 +1246,7 @@
       tourB7: "Trova un utente salvato **scrivendo il nick** e mostra i suoi messaggi.",
       tourB8: "Imposta qui **larghezza**, **lato (destra/sinistra)** e **apertura automatica** della chat a colonna a schermo intero.",
       tourB9: "**Impostazioni → Lingua:** cambia qui la lingua dell'estensione.",
-      tourB10: "**Impostazioni → Guida rapida:** puoi **riavviare questo tour** quando vuoi.",
+      tourB10: "Premi **?** accanto al pulsante di chiusura nelle **Impostazioni** per riavviare la guida.",
       tourB11: "Scegli qui **come appare la chat** a schermo intero.",
       tourB12: "**Chat a colonna:** la chat si apre come colonna accanto al video.",
       tourB13: "**Chat pop-up:** la chat si apre in una finestra mobile effetto vetro sopra il video.",
@@ -1312,7 +1330,9 @@
       engStatNoKey: "DeepL キーがないため Google を使用しました",
       engStatNoLang: "DeepL は この言語に未対応のため Google を使用しました",
       menuSettings: "設定",
-      tourBSet: "**設定:** アップデート確認、バックアップ、言語、このツアーの再開はここにあります。",
+      tourBSet: "テーマと言語の変更、データの管理、更新の確認ができます。",
+      guideTheme: "**ダーク**、**ライト**、**OLED**から選べます。選択は保存され、拡張機能のパネルに適用されます。ポップアップチャットの外観は変わりません。",
+      guideButtons: "メッセージに少しカーソルを合わせるとボタンが表示されます。ここで非表示にするか、横の矢印をクリックして表示する方式に変更できます。",
       tourAd: "**広告ブロッカー:** ここでオン・オフを切り替えます。オンのときはアイコンが緑、オフのときは赤になります。",
       transEngine: "翻訳エンジン",
       transEngineTip: "Google: 既定。DeepL: 自分の API キーを入力(無料プランで十分)。キーがない場合や未対応の言語では Google を使います。メッセージは選んだサービスに送信されます。",
@@ -1351,6 +1371,7 @@
       favEmpty: "お気に入りのメッセージはまだありません。ユーザーの履歴でメッセージの横にある★をクリックしてください。",
       onThisChannel: "このチャンネル：",
       switchOn: "オン",
+      theme: 'テーマ', themeDark: 'ダーク', themeLight: 'ライト', themeOled: 'OLED',
       liveButtons: 'チャットメッセージのボタン', liveHover: 'マウスを重ねる', liveArrow: '小さな矢印',
       switchOff: "オフ",
       clickEnable: "クリックでオンにする",
@@ -1398,7 +1419,7 @@
       tourB7: "**ニックネームを入力**して保存済みユーザーを探し、メッセージを表示します。",
       tourB8: "全画面での縦列チャットの**幅**、**位置（右／左）**、**自動で開くか**をここで設定します。",
       tourB9: "**設定 → 言語:** 拡張機能の言語をここで変更します。",
-      tourB10: "**設定 → クイックガイド:** このツアーはいつでも**再開**できます。",
+      tourB10: "**設定**の閉じるボタンの隣にある **?** からガイドを再開できます。",
       tourB11: "全画面での**チャットの表示形式**をここで選びます。",
       tourB12: "**縦列チャット：**チャットが動画の横に縦列で開きます。",
       tourB13: "**ポップアップチャット：**チャットが動画の上に、ガラスのような浮かぶウィンドウで開きます。",
@@ -1464,7 +1485,7 @@
   }
   Object.assign(I18N.tr, {
     "arSearch": "Tüm kanallarda ara",
-    "arStats": "Depolama ve istatistikler",
+    "arStats": "İstatistikler",
     "arContext": "Konuşma bağlamı",
     "arAll": "Tüm kanallar",
     "arFindChannel": "Kanal ara…",
@@ -1486,7 +1507,7 @@
     "arOff": "Kayıt kapalı",
     "arFail": "Kayıt hatası",
     "arWait": "Kayıt beklemede",
-    "arDebug": "Hata ayıklama kaydı",
+    "arDebug": "Hata Ayıklama",
     "arDates": "Tarih aralığını kontrol et",
     "arChannel": "Kanal",
     "arTotal": "Toplam",
@@ -1807,7 +1828,7 @@
   });
   Object.assign(I18N.tr, {
     "guideKeys": "Enter ile çevir · Shift+Enter ile yeni satır",
-    "guideLive": "Mesajın üzerine gel. Sondaki simgelerle **kopyala** veya **favorilere ekle**. Yıldız, sadece kendi mesajlarını kaydederken de çalışır.",
+    "guideLive": "Kullanıcı adının solundaki simgelerle mesajı **kopyalayabilir**, **favorilere ekleyebilir** veya **çevirebilirsin**.",
     "guideStatus": "**Yeşil** kayıt açık, **sarı** diğer sekme kaydediyor veya kayıt beklemede, **gri** kapalı, **kırmızı** hata demek. Yazma bekleniyorsa son değişiklikler henüz kaydedilmedi.",
     "guideSearch": "Bir kelime veya kullanıcı adı yaz. Kanal listesinin üstünde adı yazarak kanalı bul. Tarih, **yanıt** ve **favori** filtrelerini birlikte kullanabilirsin.",
     "guideContext": "Sonuçtaki **bağlam simgesi** önceki ve sonraki en fazla 10’ar kayıtlı mesajı gösterir. Bir yanıtın metnine tıklarsan **yanıt zinciri** açılır. Geçmişte ve favorilerde sağ tıkla da bağlamı açabilirsin.",
@@ -1821,7 +1842,7 @@
   });
   Object.assign(I18N.en, {
     "guideKeys": "Enter to translate · Shift+Enter for a new line",
-    "guideLive": "Hover over a message to **copy** it or **star** it. You can star someone else’s message even when you only record your own.",
+    "guideLive": "Use the icons to the left of a username to **copy**, **star** or **translate** a message.",
     "guideStatus": "**Green** means enabled, **yellow** means standby or another tab is recording, **gray** means off and **red** means an error. Pending changes are waiting to be saved.",
     "guideSearch": "Enter a keyword or username. Type in the channel picker to narrow the list. Combine dates with **replies** and **favorites** filters.",
     "guideContext": "The **context icon** shows up to 10 saved messages on either side. Click a reply to open its **thread**. In history and favorites, right-click a message for context.",
@@ -1835,7 +1856,7 @@
   });
   Object.assign(I18N.pt, {
     "guideKeys": "Enter para traduzir · Shift+Enter para nova linha",
-    "guideLive": "Passe o mouse sobre a mensagem para **copiar** ou **favoritar**, mesmo se só registrar suas mensagens.",
+    "guideLive": "Use os ícones à esquerda do nome para **copiar**, **favoritar** ou **traduzir** a mensagem.",
     "guideStatus": "**Verde** indica registro ativo, **amarelo** indica espera ou outra aba, **cinza** indica desligado e **vermelho** indica erro. Alterações pendentes ainda não foram salvas.",
     "guideSearch": "Busque texto ou usuário. Digite no seletor de canais para filtrar. Combine datas, **respostas** e **favoritos**.",
     "guideContext": "O ícone de contexto mostra até 10 mensagens salvas antes e depois. Clique numa resposta para abrir a conversa. No histórico e nos favoritos, use o botão direito para ver o contexto.",
@@ -1849,7 +1870,7 @@
   });
   Object.assign(I18N.de, {
     "guideKeys": "Enter übersetzt · Shift+Enter für eine neue Zeile",
-    "guideLive": "Zeige auf eine Nachricht, um sie zu **kopieren** oder als **Favorit** zu speichern. Das geht auch, wenn du nur eigene Nachrichten aufzeichnest.",
+    "guideLive": "Mit den Symbolen links vom Namen kannst du Nachrichten **kopieren**, **favorisieren** oder **übersetzen**.",
     "guideStatus": "**Grün** bedeutet aktiv, **Gelb** wartet oder ein anderer Tab zeichnet auf, **Grau** aus und **Rot** Fehler. Ausstehende Änderungen sind noch nicht gespeichert.",
     "guideSearch": "Suche nach Text oder Benutzer. Tippe im Kanalmenü, um die Liste zu filtern. Kombiniere Zeitraum, **Antworten** und **Favoriten**.",
     "guideContext": "Das Kontextsymbol zeigt bis zu 10 gespeicherte Nachrichten davor und danach. Klicke auf eine Antwort für den Verlauf. In Verlauf und Favoriten öffnet ein Rechtsklick den Kontext.",
@@ -1863,7 +1884,7 @@
   });
   Object.assign(I18N.fr, {
     "guideKeys": "Entrée pour traduire · Maj+Entrée pour une nouvelle ligne",
-    "guideLive": "Survolez un message pour le **copier** ou l’ajouter aux **favoris**, même si vous ne gardez que vos messages.",
+    "guideLive": "Les icônes à gauche du nom permettent de **copier**, **ajouter aux favoris** ou **traduire** un message.",
     "guideStatus": "**Vert** indique un enregistrement actif, **jaune** une attente ou un autre onglet, **gris** un arrêt et **rouge** une erreur. Les modifications en attente ne sont pas encore enregistrées.",
     "guideSearch": "Cherchez un texte ou un utilisateur. Tapez dans le sélecteur de canal pour filtrer la liste. Combinez dates, **réponses** et **favoris**.",
     "guideContext": "L’icône de contexte affiche jusqu’à 10 messages enregistrés avant et après. Cliquez sur une réponse pour voir le fil. Dans l’historique et les favoris, un clic droit ouvre le contexte.",
@@ -1877,7 +1898,7 @@
   });
   Object.assign(I18N.it, {
     "guideKeys": "Invio per tradurre · Maiusc+Invio per una nuova riga",
-    "guideLive": "Passa sul messaggio per **copiarlo** o salvarlo nei **preferiti**, anche quando registri solo i tuoi messaggi.",
+    "guideLive": "Usa le icone a sinistra del nome per **copiare**, **aggiungere ai preferiti** o **tradurre** il messaggio.",
     "guideStatus": "**Verde** indica registrazione attiva, **giallo** attesa o un’altra scheda, **grigio** disattivata e **rosso** errore. Le modifiche in attesa non sono ancora salvate.",
     "guideSearch": "Cerca testo o utente. Digita nel selettore dei canali per filtrare la lista. Combina date, **risposte** e **preferiti**.",
     "guideContext": "L’icona del contesto mostra fino a 10 messaggi salvati prima e dopo. Clicca su una risposta per aprire la conversazione. In cronologia e preferiti usa il tasto destro per il contesto.",
@@ -1891,7 +1912,7 @@
   });
   Object.assign(I18N.ja, {
     "guideKeys": "Enter で翻訳 · Shift+Enter で改行",
-    "guideLive": "メッセージにカーソルを合わせて**コピー**や**お気に入り登録**ができます。自分の発言のみ記録している場合も使えます。",
+    "guideLive": "ユーザー名の左のアイコンでメッセージの**コピー**、**お気に入り登録**、**翻訳**ができます。",
     "guideStatus": "**緑**は有効、**黄**は待機中または別タブで記録中、**灰色**はオフ、**赤**はエラーです。書き込み待ちの変更は未保存です。",
     "guideSearch": "本文やユーザー名で検索できます。チャンネル選択欄に入力して一覧を絞り、日付、**返信**、**お気に入り**を組み合わせます。",
     "guideContext": "前後の会話アイコンで保存済みの前後各10件を表示します。返信をクリックするとスレッドが開きます。履歴やお気に入りでは右クリックでも前後を表示できます。",
@@ -2802,7 +2823,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     if (!transStat) { el.textContent = ''; return; }
     const key = { ok: 'engStatOk', fall: 'engStatFall', fail: 'engStatFail', nokey: 'engStatNoKey', nolang: 'engStatNoLang' }[transStat.k];
     el.textContent = tr(key, { e: TRANS_ENGN[transStat.e] });
-    el.style.color = transStat.k === 'ok' ? '#53fc18' : '#f5a623';
+    el.style.color = transStat.k === 'ok' ? 'var(--kch-accent,#53fc18)' : 'var(--kch-warning,#f5a623)';
   }
   function setTransStat(k, e) { transStat = { k, e }; updateEngStat(); }
   // Aynı motor, hedef ve metin için tüm satırlar tek isteği paylaşır.
@@ -3135,12 +3156,17 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     const old = document.getElementById('kch-draft-trigger');
     const send = document.getElementById('send-message-button');
     if (!send?.parentElement || noChannel()) { old?.remove(); return; }
-    if (old && old.parentNode===send.parentNode) { old.title = tr('txDraft'); return; }
-    old?.remove();
-    const btn = txButton(()=>openDraft(btn),'txDraft');
-    btn.id = 'kch-draft-trigger';
-    btn.onmousedown = e=>e.preventDefault();
-    send.parentNode.insertBefore(btn,send);
+    const btn = old || txButton(() => openDraft(btn), 'txDraft');
+    if (!old) {
+      btn.id = 'kch-draft-trigger';
+      btn.onmousedown = e => e.preventDefault();
+    }
+    const title = tr('txDraft');
+    if (btn.title !== title) {
+      btn.title = title;
+      btn.setAttribute('aria-label', title);
+    }
+    if (btn.nextElementSibling !== send) send.before(btn);
   }
 
   function setTrans(on) {
@@ -3275,7 +3301,50 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   let fsSetEl = null;     // tam ekran chat ayarları penceresi
   let fsChat = null;      // tam ekran sütun chat durumu: { unit, parent, next, container, ro, marked }
 
+  const THEME_KEY = 'kch_theme';
+  const THEMES = ['dark', 'light', 'oled'];
+  const THEME_LABELS = { dark: 'themeDark', light: 'themeLight', oled: 'themeOled' };
+  let theme = 'dark';
+
+  function applyTheme(value) {
+    theme = THEMES.includes(value) ? value : 'dark';
+    document.documentElement.dataset.kchTheme = theme;
+    document.querySelectorAll('#kch-themes [data-theme-choice]').forEach(updateThemeChoice);
+    const label = document.querySelector('#kch-settings .kch-s-theme .kch-valbtn');
+    if (label) {
+      label.dataset.i18n = THEME_LABELS[theme];
+      label.textContent = tr(label.dataset.i18n);
+    }
+  }
+
   const css = `
+    /* Koyu temada her kuralın önceki rengi korunur. */
+    :root[data-kch-theme="light"] :is(.kch-root,#kch-intro){
+      --kch-bg:#fff;--kch-surface:#f4f6f8;--kch-field:#fff;--kch-raised:#e8edf1;--kch-hover:#e1e7ec;
+      --kch-line:#cbd2da;--kch-text:#14191e;--kch-secondary:#394552;--kch-muted:#56616e;
+      --kch-accent:#116c2d;--kch-onaccent:#fff;--kch-selected:#d9f5df;--kch-warning:#976000;
+      --kch-alert:#fff0ef;--kch-alertline:#f0bdb9;--kch-danger:#b52632;--kch-link:#135db3;--kch-purple:#6941ae;
+      --kch-scheme:light;--kch-scroll:#919ca8;--kch-shadow:rgba(17,24,39,.2)
+    }
+    :root[data-kch-theme="oled"] :is(.kch-root,#kch-intro){
+      --kch-bg:#000;--kch-surface:#000;--kch-field:#000;--kch-raised:#101010;--kch-hover:#181818;
+      --kch-line:#353535;--kch-text:#fff;--kch-secondary:#c7c7c7;--kch-muted:#a0a0a0;--kch-selected:#0b2811
+    }
+    :root[data-kch-theme="light"] .kch-root svg[stroke="#53fc18"]{stroke:var(--kch-accent)}
+    :root[data-kch-theme="light"] .kch-root{color-scheme:light}
+    :root[data-kch-theme="light"] .kch-root .kch-nick-color{filter:brightness(.55)}
+    #kch-settings .kch-s-tour{width:24px;height:24px;padding:3px;justify-content:center;flex:none;border-radius:50%}
+    #kch-settings .kch-s-theme .kch-valbtn{display:inline-flex;align-items:center;gap:6px}
+    #kch-settings .kch-s-theme .kch-valbtn::after{content:"›";font-size:15px;line-height:1}
+    #kch-themes{width:260px}
+    #kch-themes .kch-setbody{overflow-y:auto;min-height:0}
+    #kch-themes .kch-uitem{padding:9px 10px;border:1px solid var(--kch-line,#3a3a3d);border-radius:6px}
+    #kch-themes .kch-cur{border-color:currentColor;background:var(--kch-selected,#233824)}
+    #kch-themes .kch-uitem::before{content:"";width:14px;height:14px;border-radius:50%;background:#18181b;border:1px solid #85858b}
+    #kch-themes [data-theme-choice="light"]::before{background:#fff}
+    #kch-themes [data-theme-choice="oled"]::before{background:#000}
+    #kch-themes .kch-ucount{margin-left:auto}
+    #kch-settings .kch-s-theme .kch-valbtn::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--kch-bg,#18181b);border:1px solid currentColor}
     .kch-adhud{position:fixed;z-index:2147483646;pointer-events:none;max-width:min(60vw,420px);padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.38);color:rgba(255,255,255,.88);font:600 11px/1.35 system-ui,sans-serif;text-align:right;white-space:pre-line;text-shadow:0 1px 2px rgba(0,0,0,.8)}
     .kch-adhud.kch-hot{background:rgba(255,160,0,.5);color:#fff}
     /* Kapalı ok tek başına 14px yer kaplar. Gecikmeli modda boşluk sadece açılınca eklenir. */
@@ -3297,29 +3366,36 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     .kch-live-tools>.kch-star:hover,.kch-live-tools>.kch-star.kch-on{color:#f5c518}
     .kch-live-tools svg{display:block;width:1em;height:1em;pointer-events:none}
     .kch-root{position:fixed;z-index:2147483647;display:flex;flex-direction:column;max-width:calc(100vw - 16px);
-      background:#18181b;color:#efeff1;border:1px solid #3a3a3d;border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.6);
+      background:var(--kch-bg,#18181b);color:var(--kch-text,#efeff1);border:1px solid var(--kch-line,#3a3a3d);border-radius:8px;box-shadow:0 8px 28px var(--kch-shadow,rgba(0,0,0,.6));
       font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
     #kch-panel{width:320px;max-height:320px}
     .kch-root .kch-jump{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:28px;height:28px;box-sizing:border-box;border-radius:50%;
-      border:2px solid #53fc18;background:#000!important;color:#53fc18;display:none;align-items:center;justify-content:center;
-      cursor:pointer;padding:0;box-shadow:0 0 0 3px rgba(0,0,0,.6),0 2px 10px rgba(0,0,0,.8)}
+      border:2px solid var(--kch-accent,#53fc18);background:var(--kch-bg,#000)!important;color:var(--kch-accent,#53fc18);display:none;align-items:center;justify-content:center;
+      cursor:pointer;padding:0;box-shadow:0 0 0 3px var(--kch-shadow,rgba(0,0,0,.6)),0 2px 10px rgba(0,0,0,.8)}
     .kch-root .kch-jump svg{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%)}
-    .kch-root .kch-jump:hover{background:#53fc18!important;color:#000}
+    .kch-root .kch-jump:hover{background:var(--kch-accent,#53fc18)!important;color:#000}
     #kch-chain{width:300px;max-height:340px}
+    /* Şeffaf sohbet sütununun arkasında oynatıcının siyahı yerine Kick'in sayfa zemini görünsün. */
+    [data-kch-fs] > [data-kch-unit]{background-color:var(--color-surface-bg-lowest,#090b0f);--kch-column-radius:18px 0 0 18px}
+    [data-kch-fs][data-kch-side="left"] > [data-kch-unit]{--kch-column-radius:0 18px 18px 0}
+    [data-kch-fs] > [data-kch-unit],[data-kch-fs] > [data-kch-unit] #channel-chatroom{border-radius:var(--kch-column-radius)}
+    [data-kch-fs] > [data-kch-unit].header-space{padding-top:0!important}
     [data-kch-fs] > video{flex:1 1 0!important;min-width:0!important;width:auto!important}
     [data-kch-fs] > [data-kch-ovl],[data-kch-fs] > .absolute{right:var(--kch-chat-w,0px)!important}
     [data-kch-fs] > [data-kch-unit] #channel-chatroom{opacity:1!important;flex:none!important;width:var(--kch-fs-w,var(--chat-width,331px))!important}
     [data-kch-fs][data-kch-side="left"] > [data-kch-unit]{order:-1}
     [data-kch-fs][data-kch-side="left"] > [data-kch-ovl],[data-kch-fs][data-kch-side="left"] > .absolute{left:var(--kch-chat-w,0px)!important;right:0!important}
     [data-kch-fs][data-kch-side="left"] > .kch-fsopen{left:12px;right:auto;top:12px}
-    [data-kch-fs][data-kch-side="left"] #channel-chatroom > div > .contents > div:first-child{flex-direction:row-reverse}
-    [data-kch-fs][data-kch-side="left"] #channel-chatroom > div > .contents > div:first-child > button.ml-auto{margin-left:0!important;margin-right:auto!important}
+    /* Kick'in iç paneli de seçilen sütun genişliğini izlesin. */
+    [data-kch-fs] > [data-kch-unit] #channel-chatroom > div{width:100%!important;max-width:100%!important;min-width:0!important}
+    [data-kch-fs][data-kch-side="left"] #channel-chatroom :is([data-header],.contents > div:first-child):has(> button svg[data-ds-icon="CollapseRight"]){flex-direction:row-reverse}
+    [data-kch-fs][data-kch-side="left"] #channel-chatroom :is([data-header],.contents > div:first-child):has(> button svg[data-ds-icon="CollapseRight"]) > button.ml-auto{margin-left:0!important;margin-right:auto!important}
     [data-kch-fs][data-kch-side="left"] #channel-chatroom svg[data-ds-icon="CollapseRight"]{transform:scaleX(-1)}
     [data-kch-fs="off"] > [data-kch-unit]{width:0!important;overflow:hidden;visibility:hidden;pointer-events:none;transition:width .25s ease,visibility 0s linear .25s}
     [data-kch-fs][data-kch-anim] > [data-kch-unit]{overflow:hidden}
     [data-kch-fs][data-kch-side="left"] > [data-kch-unit] [class*="right-[calc(100%+8px)]"]{left:calc(100% + 8px)!important;right:auto!important}
     .kch-fsopen{position:fixed;top:var(--kch-hudb,12px);right:12px;z-index:2147483000;width:36px;height:36px;box-sizing:border-box;border-radius:8px;
-      border:1px solid #3a3a3d;background:rgba(24,24,27,.92);color:#efeff1;display:none;align-items:center;justify-content:center;cursor:pointer;padding:0}
+      border:1px solid var(--kch-line,#3a3a3d);background:var(--kch-bg,rgba(24,24,27,.92));color:var(--kch-text,#efeff1);display:none;align-items:center;justify-content:center;cursor:pointer;padding:0}
     .kch-fsopen{transition:opacity .3s ease}
     [data-kch-fs] #user-identity,[data-kch-fs] [data-radix-popper-content-wrapper]{z-index:2147483000!important}
     [data-kch-fs] > [data-kch-unit] > *{transition:transform .25s ease}
@@ -3327,12 +3403,12 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     [data-kch-fs][data-kch-slide="left"] > [data-kch-unit] > *{transform:translateX(-100%)}
     [data-kch-fs][data-kch-notrans] > [data-kch-unit] > *{transition:none!important}
     [data-kch-fs][data-kch-slide] > .kch-fsopen{display:none!important}
-    .kch-fsopen:hover{color:#53fc18;border-color:#53fc18}
+    .kch-fsopen:hover{color:var(--kch-accent,#53fc18);border-color:var(--kch-accent,#53fc18)}
     [data-kch-pop="off"] > .kch-fsopen{display:flex}
     [data-kch-pop].cursor-none > .kch-fsopen{opacity:0;pointer-events:none}
     [data-kch-pop] #user-identity,[data-kch-pop] [data-radix-popper-content-wrapper]{z-index:2147483000!important}
     [data-kch-pop] > [data-kch-popunit]{position:absolute!important;left:var(--kch-px,12px);top:var(--kch-py,40%);width:var(--kch-pw,350px)!important;height:var(--kch-ph,440px)!important;
-      max-width:none!important;min-width:0!important;flex:none!important;box-sizing:border-box;padding-top:8px;z-index:100000;border-radius:18px;overflow:hidden;
+      max-width:none!important;min-width:0!important;flex:none!important;box-sizing:border-box;margin:0!important;padding:8px 0 0!important;z-index:100000;border-radius:18px;overflow:hidden;
       background:rgba(18,18,22,var(--kch-pa,.45));-webkit-backdrop-filter:blur(var(--kch-pb,14px)) saturate(1.5);backdrop-filter:blur(var(--kch-pb,14px)) saturate(1.5);
       border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);
       transform:none;transition:opacity .22s ease,transform .22s ease,left .3s ease,top .3s ease,width .3s ease,height .3s ease,visibility 0s}
@@ -3345,11 +3421,14 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     [data-kch-pop] > [data-kch-popunit] [data-testid="pinned-message-content"]{-webkit-line-clamp:unset!important;line-clamp:unset!important;display:block!important;overflow:visible!important}
     [data-kch-pop].cursor-none > [data-kch-popunit]{top:var(--kch-pyi,var(--kch-py,40%))}
     [data-kch-pop] > [data-kch-popunit] #channel-chatroom{width:100%!important;height:100%!important;opacity:1!important;flex:1 1 auto!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-    [data-kch-pop] > [data-kch-popunit] #channel-chatroom > div > .contents > div:first-child{display:none!important}
-    [data-kch-pop] > [data-kch-popunit] #channel-chatroom div:has(> button[aria-label="Expand leaderboard"]),
-    [data-kch-pop] > [data-kch-popunit] #channel-chatroom div:has(> div > button[aria-label="Expand leaderboard"]){display:none!important}
-    [data-kch-pop] > [data-kch-popunit] #chatroom-footer div:has(> div > [data-testid="channel-points-button"]),
-    [data-kch-pop] > [data-kch-popunit] #chatroom-footer div:has(> div > #send-message-button){display:none!important}
+    /* Yeni Kick düzeninde ilk çocuk, mesaj listesini ve yazı alanını da içeriyor. */
+    [data-kch-popunit] #channel-chatroom > div > .contents > div:first-child:not(:has(#chatroom-messages,#chatroom-footer)):has(svg[data-ds-icon="CollapseRight"]),
+    [data-kch-popunit] #channel-chatroom [data-header]:has(svg[data-ds-icon="CollapseRight"]):not(:has(#chatroom-messages,#chatroom-footer)){display:none!important}
+    [data-kch-popunit] #channel-chatroom [data-island] > [data-display]:has(button[data-toggle] svg[data-ds-icon^="ResultHexagon"]),
+    [data-kch-popunit] #channel-chatroom div:has(> button[aria-label="Expand leaderboard"]):not(:has(#chatroom-messages,#chatroom-footer)){display:none!important}
+    [data-kch-popunit] #channel-chatroom [data-island]:has(> [data-header]){margin-top:0!important;padding-block:0!important}
+    /* Gönder artık yazı alanıyla aynı satırda. Yalnızca ayrı alt araç satırını gizle. */
+    [data-kch-popunit] #chatroom-footer div:has(> div > :is([data-testid="channel-points-button"],#send-message-button)):not(:has(#chat-input-wrapper,[contenteditable],textarea)){display:none!important}
     [data-kch-pop] > [data-kch-popunit] #channel-chatroom div.absolute.bottom-2{z-index:5}
     [data-kch-pop] > [data-kch-popunit] #chatroom-footer{position:absolute!important;left:0!important;right:auto!important;width:calc(100% - 14px)!important;max-width:calc(100% - 14px)!important;box-sizing:border-box!important;bottom:0;z-index:3;opacity:0;transition:opacity .18s ease}
     [data-kch-pop] > [data-kch-popunit] #chatroom-footer:hover,[data-kch-pop] > [data-kch-popunit] #chatroom-footer:focus-within{opacity:1;background:rgba(10,10,14,.55)!important;
@@ -3369,123 +3448,123 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     [data-kch-pop][data-kch-resize] > .kch-popresize{display:flex}
     [data-kch-pop="off"] > .kch-popresize{display:none!important}
     [data-kch-noanim] > *,[data-kch-dragging] > *{transition:none!important}
-    .kch-root .kch-fsrange{flex:1;min-width:80px;margin:0;accent-color:#53fc18;cursor:pointer}
+    .kch-root .kch-fsrange{flex:1;min-width:80px;margin:0;accent-color:var(--kch-accent,#53fc18);cursor:pointer}
     .kch-root .kch-fsrow.kch-locked{cursor:default}
-    .kch-root .kch-fsrow.kch-locked:hover{border-color:#3a3a3d}
-    .kch-root .kch-fsrow.kch-locked .kch-valbtn{color:#8a8a90;cursor:default}
+    .kch-root .kch-fsrow.kch-locked:hover{border-color:var(--kch-line,#3a3a3d)}
+    .kch-root .kch-fsrow.kch-locked .kch-valbtn{color:var(--kch-muted,#8a8a90);cursor:default}
     .kch-root .kch-fsrow > .kch-fsval{width:40px}
-    .kch-root .kch-lockbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border-radius:6px;border:1px solid #3a3a3d;background:#18181b;color:#8a8a90;cursor:pointer}
-    .kch-root .kch-lockbtn:hover{color:#efeff1;border-color:#53fc18}
-    .kch-root .kch-lockbtn.kch-on{color:#53fc18;border-color:#53fc18}
+    .kch-root .kch-lockbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border-radius:6px;border:1px solid var(--kch-line,#3a3a3d);background:var(--kch-bg,#18181b);color:var(--kch-muted,#8a8a90);cursor:pointer}
+    .kch-root .kch-lockbtn:hover{color:var(--kch-text,#efeff1);border-color:var(--kch-accent,#53fc18)}
+    .kch-root .kch-lockbtn.kch-on{color:var(--kch-accent,#53fc18);border-color:var(--kch-accent,#53fc18)}
     .kch-root .kch-fsrow .kch-vwrap{display:flex;align-items:center;gap:8px;flex:none}
-    .kch-root .kch-fsval{width:38px;text-align:right;color:#53fc18;font-weight:700;font-size:12px;flex:none}
+    .kch-root .kch-fsval{width:38px;text-align:right;color:var(--kch-accent,#53fc18);font-weight:700;font-size:12px;flex:none}
     [data-kch-fs].cursor-none > .kch-fsopen{opacity:0;pointer-events:none}
     [data-kch-fs="off"] > .kch-fsopen{display:flex}
     [data-kch-fs] > [data-kch-unit]{flex:none;height:100%;position:relative;z-index:100000;width:var(--kch-fs-w,var(--chat-width,331px));transition:width .25s ease,visibility 0s}
-    .kch-root .kch-head{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#232326;border-bottom:1px solid #3a3a3d;user-select:none}
+    .kch-root .kch-head{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--kch-surface,#232326);border-bottom:1px solid var(--kch-line,#3a3a3d);user-select:none}
     #kch-panel .kch-head{cursor:move}
     #kch-panel.kch-docked .kch-head{cursor:default}
     .kch-root .kch-logo{width:18px;height:18px;border-radius:4px;flex:none;object-fit:cover}
-    .kch-root .kch-title{font-weight:700;color:#53fc18;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .kch-root .kch-hshield.kch-on{color:#53fc18}
-    .kch-root .kch-hshield.kch-bad{color:#ff5a5f}
+    .kch-root .kch-title{font-weight:700;color:var(--kch-accent,#53fc18);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .kch-root .kch-hshield.kch-on{color:var(--kch-accent,#53fc18)}
+    .kch-root .kch-hshield.kch-bad{color:var(--kch-danger,#ff5a5f)}
     .kch-root#kch-adwin .kch-title{white-space:normal;line-height:1.2}
-    .kch-root .kch-ver{color:#8a8a90;font-size:11px;flex:none;white-space:nowrap}
-    .kch-root .kch-title.kch-plain{color:#efeff1}
-    .kch-root .kch-count{color:#adadb8;font-size:12px}
-    .kch-root button{background:none;border:0;color:#adadb8;cursor:pointer;font-size:14px;padding:2px 6px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center}
-    .kch-root button:hover{background:#3a3a3d;color:#fff}
+    .kch-root .kch-ver{color:var(--kch-muted,#8a8a90);font-size:11px;flex:none;white-space:nowrap}
+    .kch-root .kch-title.kch-plain{color:var(--kch-text,#efeff1)}
+    .kch-root .kch-count{color:var(--kch-secondary,#adadb8);font-size:12px}
+    .kch-root button{background:none;border:0;color:var(--kch-secondary,#adadb8);cursor:pointer;font-size:14px;padding:2px 6px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center}
+    .kch-root button:hover{background:var(--kch-line,#3a3a3d);color:var(--kch-text,#fff)}
     .kch-root button svg{display:block}
-    .kch-root .kch-del:hover{color:#ff6b6b}
-    .kch-root .kch-confirm{display:none;align-items:center;gap:6px;padding:6px 10px;background:#2a1d1d;border-bottom:1px solid #4a2a2a;font-size:12px}
+    .kch-root .kch-del:hover{color:var(--kch-danger,#ff6b6b)}
+    .kch-root .kch-confirm{display:none;align-items:center;gap:6px;padding:6px 10px;background:var(--kch-alert,#2a1d1d);border-bottom:1px solid var(--kch-alertline,#4a2a2a);font-size:12px}
     .kch-root .kch-confirm span{flex:1}
-    .kch-root .kch-confirm button{font-size:12px;padding:3px 9px;border:1px solid #4a4a50}
-    .kch-root .kch-confirm .kch-yes{color:#ff6b6b;border-color:#ff6b6b}
-    .kch-root .kch-search{margin:8px 10px 4px;padding:5px 8px;background:#0e0e10;border:1px solid #3a3a3d;border-radius:4px;color:#efeff1;outline:none}
-    .kch-root .kch-search:focus{border-color:#53fc18}
+    .kch-root .kch-confirm button{font-size:12px;padding:3px 9px;border:1px solid var(--kch-hover,#4a4a50)}
+    .kch-root .kch-confirm .kch-yes{color:var(--kch-danger,#ff6b6b);border-color:var(--kch-danger,#ff6b6b)}
+    .kch-root .kch-search{margin:8px 10px 4px;padding:5px 8px;background:var(--kch-field,#0e0e10);border:1px solid var(--kch-line,#3a3a3d);border-radius:4px;color:var(--kch-text,#efeff1);outline:none}
+    .kch-root .kch-search:focus{border-color:var(--kch-accent,#53fc18)}
     .kch-root .kch-list,.kch-root .kch-clist{overflow-y:auto;padding:4px 10px 10px;flex:1;min-height:0;position:relative}
     .kch-root .kch-msg{position:relative;padding:4px 44px 4px 0;border-bottom:1px solid transparent;word-break:break-word}
-    .kch-root .kch-star,.kch-root .kch-copy{position:absolute;top:3px;padding:2px;color:#8b8b95;opacity:0}
+    .kch-root .kch-star,.kch-root .kch-copy{position:absolute;top:3px;padding:2px;color:var(--kch-muted,#8b8b95);opacity:0}
     .kch-root .kch-star{right:0}
     .kch-root .kch-copy{right:22px}
     .kch-root .kch-msg:hover .kch-star,.kch-root .kch-star.kch-on,
     .kch-root .kch-msg:hover .kch-copy,.kch-root .kch-fav:hover .kch-copy,.kch-root .kch-copy.kch-done{opacity:1}
     @media (hover:none){.kch-root .kch-star,.kch-root .kch-copy{opacity:.6}}
-    .kch-root .kch-star:hover{color:#f5c518}
-    .kch-root .kch-copy:hover{color:#efeff1}
+    .kch-root .kch-star:hover{color:var(--kch-warning,#f5c518)}
+    .kch-root .kch-copy:hover{color:var(--kch-text,#efeff1)}
     .kch-root .kch-fav .kch-copy{top:5px}
-    .kch-root .kch-link{color:#53a8ff;text-decoration:underline;word-break:break-all}
-    .kch-root .kch-link:hover{color:#8cc4ff}
+    .kch-root .kch-link{color:var(--kch-link,#53a8ff);text-decoration:underline;word-break:break-all}
+    .kch-root .kch-link:hover{color:var(--kch-link,#8cc4ff)}
     #kch-favs{width:min(540px,calc(100vw - 16px));max-height:360px}
     .kch-root .kch-fbody{display:flex;flex:1;min-height:0}
-    .kch-root .kch-fchans{width:150px;flex:none;overflow-y:auto;border-right:1px solid #2e2e32;padding:6px 6px 8px}
+    .kch-root .kch-fchans{width:150px;flex:none;overflow-y:auto;border-right:1px solid var(--kch-raised,#2e2e32);padding:6px 6px 8px}
     .kch-root .kch-fbody.kch-nochan .kch-fchans{display:none}
-    .kch-root .kch-fchan{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;padding:6px 8px;margin-bottom:3px;border:0;border-radius:6px;background:transparent;color:#efeff1;font-size:13px;text-align:left;cursor:pointer}
-    .kch-root .kch-fchan:hover{background:#2a2a2e}
-    .kch-root .kch-fchan.kch-cur{background:#232326;box-shadow:inset 2px 0 0 #53fc18}
+    .kch-root .kch-fchan{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;padding:6px 8px;margin-bottom:3px;border:0;border-radius:6px;background:transparent;color:var(--kch-text,#efeff1);font-size:13px;text-align:left;cursor:pointer}
+    .kch-root .kch-fchan:hover{background:var(--kch-raised,#2a2a2e)}
+    .kch-root .kch-fchan.kch-cur{background:var(--kch-surface,#232326);box-shadow:inset 2px 0 0 var(--kch-accent,#53fc18)}
     .kch-root .kch-fchan b{font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .kch-root .kch-fchan small{font-size:11px;color:#adadb8}
+    .kch-root .kch-fchan small{font-size:11px;color:var(--kch-secondary,#adadb8)}
     .kch-root .kch-fbody .kch-list{flex:1;min-width:0}
     #kch-langs{width:220px}
     #kch-fsset{width:340px}
     #kch-backup{width:300px}
     @keyframes kch-dim-in{from{opacity:0}to{opacity:1}}
     #kch-news{width:460px;height:min(620px,calc(100vh - 32px))}
-    .kch-root .kch-newsbody{flex:1;min-height:0;overflow-y:auto;padding:6px 18px 14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
-    .kch-root .kch-newsbody h4{margin:16px 0 8px;font-size:15px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
-    .kch-root .kch-newsbody h4 i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#0b0e0f;background:#53fc18;border-radius:4px;padding:1px 6px}
-    .kch-root .kch-news-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.5;color:#dcdce0}
+    .kch-root .kch-newsbody{flex:1;min-height:0;overflow-y:auto;padding:6px 18px 14px;scrollbar-width:thin;scrollbar-color:var(--kch-scroll,rgba(255,255,255,.25)) transparent}
+    .kch-root .kch-newsbody h4{margin:16px 0 8px;font-size:15px;font-weight:700;color:var(--kch-text,#fff);display:flex;align-items:center;gap:8px}
+    .kch-root .kch-newsbody h4 i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--kch-onaccent,#0b0e0f);background:var(--kch-accent,#53fc18);border-radius:4px;padding:1px 6px}
+    .kch-root .kch-news-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.5;color:var(--kch-text,#dcdce0)}
     .kch-root .kch-news-list li{position:relative;padding-left:16px}
-    .kch-root .kch-news-list li::before{content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:#53fc18}
-    .kch-root .kch-news-list b{color:#fff}
+    .kch-root .kch-news-list li::before{content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--kch-accent,#53fc18)}
+    .kch-root .kch-news-list b{color:var(--kch-text,#fff)}
     .kch-root .kch-logo.kch-logolink{cursor:pointer}
     .kch-root .kch-bakbody{display:flex;flex-direction:column;gap:8px;padding:10px;overflow-y:auto;min-height:0}
-    .kch-root .kch-bak-why{margin:0 0 4px;font-size:12.5px;line-height:1.5;color:#adadb8}
-    .kch-root .kch-bak-sub{margin:-3px 2px 6px;font-size:11.5px;line-height:1.45;color:#8a8a90}
+    .kch-root .kch-bak-why{margin:0 0 4px;font-size:12.5px;line-height:1.5;color:var(--kch-secondary,#adadb8)}
+    .kch-root .kch-bak-sub{margin:-3px 2px 6px;font-size:11.5px;line-height:1.45;color:var(--kch-muted,#8a8a90)}
     @keyframes kch-fade{from{opacity:0}to{opacity:1}}
     #kch-intro{left:0;top:0;width:100vw;height:100vh;max-width:none;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;pointer-events:none}
     #kch-intro .kch-tblock{position:fixed;inset:0;pointer-events:auto;background:transparent}
-    #kch-intro .kch-tspot{position:fixed;border-radius:9px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);outline:2px solid #53fc18;
+    #kch-intro .kch-tspot{position:fixed;border-radius:9px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);outline:2px solid var(--kch-accent,#53fc18);
       transition:left .25s,top .25s,width .25s,height .25s;pointer-events:none}
     #kch-intro .kch-tspot.kch-none{outline:none}
-    #kch-intro .kch-tip{position:fixed;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:14px 16px;background:#18181b;color:#efeff1;
-      border:1px solid #53fc18;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.7);pointer-events:auto;animation:kch-fade .2s ease-out}
+    #kch-intro .kch-tip{position:fixed;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:14px 16px;background:var(--kch-bg,#18181b);color:var(--kch-text,#efeff1);
+      border:1px solid var(--kch-accent,#53fc18);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.7);pointer-events:auto;animation:kch-fade .2s ease-out}
     #kch-intro .kch-tip p{max-height:45vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-    #kch-intro .kch-example{display:flex;gap:7px;align-items:center;padding:8px 10px;margin:0 0 8px;background:#29292d;border-radius:6px;color:#dedee4;font-size:13px}
-    #kch-intro .kch-example strong{color:#bda6ff}
+    #kch-intro .kch-example{display:flex;gap:7px;align-items:center;padding:8px 10px;margin:0 0 8px;background:var(--kch-raised,#29292d);border-radius:6px;color:var(--kch-text,#dedee4);font-size:13px}
+    #kch-intro .kch-example strong{color:var(--kch-purple,#bda6ff)}
     #kch-intro .kch-example svg{flex:none}
     @media(max-height:480px){#kch-intro .kch-tip{max-height:calc(100vh - 16px);overflow-y:auto}#kch-intro .kch-arrow{display:none!important}}
-    #kch-intro .kch-tip h4{display:flex;align-items:center;gap:8px;margin:0 0 7px;font-size:16px;font-weight:700;color:#53fc18}
+    #kch-intro .kch-tip h4{display:flex;align-items:center;gap:8px;margin:0 0 7px;font-size:16px;font-weight:700;color:var(--kch-accent,#53fc18)}
     #kch-intro .kch-tlogo{width:24px;height:24px;border-radius:5px;flex:none}
     #kch-intro .kch-tip.kch-first .kch-tlogo{width:40px;height:40px;border-radius:8px}
     #kch-intro .kch-tip.kch-first h4{font-size:18px}
     #kch-intro .kch-tip p{margin:0;font-size:14px;line-height:1.55;white-space:pre-line}
-    #kch-intro .kch-tip b{font-weight:800;color:#fff;border-bottom:2px solid #53fc18}
-    #kch-intro .kch-arrow{position:absolute;width:14px;height:14px;background:#18181b;border:1px solid #53fc18;transform:rotate(45deg)}
-    #kch-intro .kch-q{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;box-sizing:border-box;margin-left:6px;border:1.5px solid #53fc18;border-radius:50%;
-      font-size:11px;font-weight:700;color:#53fc18;cursor:help;position:relative;vertical-align:middle;white-space:normal}
-    #kch-intro .kch-q .kch-qtip{display:none;position:absolute;right:-8px;bottom:calc(100% + 9px);width:250px;padding:9px 11px;background:#232326;border:1px solid #53fc18;
-      border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.6);font-size:12px;font-weight:400;line-height:1.45;color:#efeff1;text-align:left;z-index:2}
+    #kch-intro .kch-tip b{font-weight:800;color:var(--kch-text,#fff);border-bottom:2px solid var(--kch-accent,#53fc18)}
+    #kch-intro .kch-arrow{position:absolute;width:14px;height:14px;background:var(--kch-bg,#18181b);border:1px solid var(--kch-accent,#53fc18);transform:rotate(45deg)}
+    #kch-intro .kch-q{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;box-sizing:border-box;margin-left:6px;border:1.5px solid var(--kch-accent,#53fc18);border-radius:50%;
+      font-size:11px;font-weight:700;color:var(--kch-accent,#53fc18);cursor:help;position:relative;vertical-align:middle;white-space:normal}
+    #kch-intro .kch-q .kch-qtip{display:none;position:absolute;right:-8px;bottom:calc(100% + 9px);width:250px;padding:9px 11px;background:var(--kch-surface,#232326);border:1px solid var(--kch-accent,#53fc18);
+      border-radius:8px;box-shadow:0 6px 20px var(--kch-shadow,rgba(0,0,0,.6));font-size:12px;font-weight:400;line-height:1.45;color:var(--kch-text,#efeff1);text-align:left;z-index:2}
     #kch-intro .kch-q:hover .kch-qtip,#kch-intro .kch-q:focus .kch-qtip{display:block}
     #kch-intro .kch-tlangs{display:none;flex-wrap:wrap;gap:6px;margin-top:12px}
     #kch-intro .kch-tip.kch-first .kch-tlangs{display:flex}
-    #kch-intro .kch-tlang{display:inline-flex;align-items:center;padding:4px 9px;border:1px solid #3a3a3d;border-radius:6px;background:transparent;color:#efeff1;font-size:12px;cursor:pointer}
-    #kch-intro .kch-tlang:hover{border-color:#53fc18}
-    #kch-intro .kch-tlang.kch-cur{background:#53fc18;border-color:#53fc18;color:#0b0e0f;font-weight:700}
+    #kch-intro .kch-tlang{display:inline-flex;align-items:center;padding:4px 9px;border:1px solid var(--kch-line,#3a3a3d);border-radius:6px;background:transparent;color:var(--kch-text,#efeff1);font-size:12px;cursor:pointer}
+    #kch-intro .kch-tlang:hover{border-color:var(--kch-accent,#53fc18)}
+    #kch-intro .kch-tlang.kch-cur{background:var(--kch-accent,#53fc18);border-color:var(--kch-accent,#53fc18);color:var(--kch-onaccent,#0b0e0f);font-weight:700}
     #kch-intro .kch-tfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
-    #kch-intro .kch-tcount{flex:1;text-align:center;font-size:12px;color:#adadb8}
-    #kch-intro .kch-next{padding:6px 14px;border:0;border-radius:6px;background:#53fc18;color:#0b0e0f;font-weight:700;cursor:pointer}
-    #kch-intro .kch-back{padding:6px 10px;border:1px solid #3a3a3d;border-radius:6px;background:transparent;color:#efeff1;cursor:pointer}
-    #kch-intro .kch-back:hover{border-color:#53fc18}
+    #kch-intro .kch-tcount{flex:1;text-align:center;font-size:12px;color:var(--kch-secondary,#adadb8)}
+    #kch-intro .kch-next{padding:6px 14px;border:0;border-radius:6px;background:var(--kch-accent,#53fc18);color:var(--kch-onaccent,#0b0e0f);font-weight:700;cursor:pointer}
+    #kch-intro .kch-back{padding:6px 10px;border:1px solid var(--kch-line,#3a3a3d);border-radius:6px;background:transparent;color:var(--kch-text,#efeff1);cursor:pointer}
+    #kch-intro .kch-back:hover{border-color:var(--kch-accent,#53fc18)}
     #kch-intro .kch-tbtns{display:flex;gap:6px}
-    #kch-intro .kch-skip{padding:6px 4px;border:0;background:transparent;color:#adadb8;cursor:pointer}
-    .kch-root .kch-fsrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;min-height:40px;box-sizing:border-box;background:#232326;border:1px solid #3a3a3d;border-radius:6px;font-size:13px}
+    #kch-intro .kch-skip{padding:6px 4px;border:0;background:transparent;color:var(--kch-secondary,#adadb8);cursor:pointer}
+    .kch-root .kch-fsrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;min-height:40px;box-sizing:border-box;background:var(--kch-surface,#232326);border:1px solid var(--kch-line,#3a3a3d);border-radius:6px;font-size:13px}
     .kch-root .kch-fsrow.kch-click{cursor:pointer;user-select:none}
-    .kch-root .kch-fsrow.kch-click:hover{border-color:#53fc18}
-    .kch-root .kch-valbtn{padding:3px 10px;border-radius:5px;background:#18181b;border:1px solid #3a3a3d;color:#53fc18;font-weight:700;font-size:12px;cursor:pointer;flex:none}
-    .kch-root .kch-valbtn:hover{border-color:#53fc18}
+    .kch-root .kch-fsrow.kch-click:hover{border-color:var(--kch-accent,#53fc18)}
+    .kch-root .kch-valbtn{padding:3px 10px;border-radius:5px;background:var(--kch-bg,#18181b);border:1px solid var(--kch-line,#3a3a3d);color:var(--kch-accent,#53fc18);font-weight:700;font-size:12px;cursor:pointer;flex:none}
+    .kch-root .kch-valbtn:hover{border-color:var(--kch-accent,#53fc18)}
     .kch-root .kch-menu-btn.kch-soon{opacity:.5;cursor:default}
-    .kch-root .kch-menu-btn.kch-soon:hover{background:#232326}
+    .kch-root .kch-menu-btn.kch-soon:hover{background:var(--kch-surface,#232326)}
     .kch-root .kch-tabbar{padding:10px 10px 0}
     .kch-root .kch-menu.kch-tabpane{display:none}
     .kch-root .kch-menu.kch-tabpane.kch-open{display:flex}
@@ -3495,186 +3574,188 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     .kch-root[data-tabdir="l"] .kch-menu.kch-tabpane.kch-open{animation:kch-tab-l .2s ease-out}
     .kch-root .kch-segbtn{text-align:center}
     .kch-root .kch-tabseg{position:relative}
-    .kch-root .kch-segind{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 8px) / 3);border-radius:6px;background:#53fc18;transition:transform .22s ease}
+    .kch-root .kch-segind{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 8px) / 3);border-radius:6px;background:var(--kch-accent,#53fc18);transition:transform .22s ease}
     .kch-root .kch-tabseg[data-sel="fs"] .kch-segind{transform:translateX(calc(100% + 2px))}
-    .kch-root .kch-cb{width:18px;height:18px;flex:none;box-sizing:border-box;border-radius:5px;border:2px solid #6b6b73;background:transparent;padding:0;cursor:pointer;position:relative;transition:background .15s ease,border-color .15s ease}
-    .kch-root .kch-cb:hover{border-color:#adadb8}
-    .kch-root .kch-cb[aria-checked="true"]{background:#53fc18;border-color:#53fc18}
-    .kch-root .kch-cb[aria-checked="true"]::after{content:"";position:absolute;left:50%;top:46%;width:4px;height:8px;margin:-4px 0 0 -2px;box-sizing:content-box;border:solid #0b0e0f;border-width:0 2px 2px 0;transform:rotate(45deg)}
+    .kch-root .kch-cb{width:18px;height:18px;flex:none;box-sizing:border-box;border-radius:5px;border:2px solid var(--kch-muted,#6b6b73);background:transparent;padding:0;cursor:pointer;position:relative;transition:background .15s ease,border-color .15s ease}
+    .kch-root .kch-cb:hover{border-color:var(--kch-secondary,#adadb8)}
+    .kch-root .kch-cb[aria-checked="true"]{background:var(--kch-accent,#53fc18);border-color:var(--kch-accent,#53fc18)}
+    .kch-root .kch-cb[aria-checked="true"]::after{content:"";position:absolute;left:50%;top:46%;width:4px;height:8px;margin:-4px 0 0 -2px;box-sizing:content-box;border:solid var(--kch-onaccent,#0b0e0f);border-width:0 2px 2px 0;transform:rotate(45deg)}
     .kch-root .kch-cb:disabled{opacity:.4;cursor:not-allowed}
-    .kch-root .kch-q{display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;box-sizing:border-box;border:1.5px solid #53fc18;border-radius:50%;font-size:10px;font-weight:700;color:#53fc18;cursor:help;position:relative}
-    .kch-root .kch-q .kch-qtip{display:none;position:absolute;left:-90px;top:calc(100% + 8px);width:250px;padding:9px 11px;background:#232326;border:1px solid #53fc18;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.6);font-size:12px;font-weight:400;line-height:1.45;color:#efeff1;text-align:left;z-index:5;white-space:normal}
+    .kch-root .kch-q{display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;box-sizing:border-box;border:1.5px solid var(--kch-accent,#53fc18);border-radius:50%;font-size:10px;font-weight:700;color:var(--kch-accent,#53fc18);cursor:help;position:relative}
+    .kch-root .kch-q .kch-qtip{display:none;position:absolute;left:-90px;top:calc(100% + 8px);width:250px;padding:9px 11px;background:var(--kch-surface,#232326);border:1px solid var(--kch-accent,#53fc18);border-radius:8px;box-shadow:0 6px 20px var(--kch-shadow,rgba(0,0,0,.6));font-size:12px;font-weight:400;line-height:1.45;color:var(--kch-text,#efeff1);text-align:left;z-index:5;white-space:normal}
     .kch-root .kch-q:hover .kch-qtip,.kch-root .kch-q:focus .kch-qtip{display:block}
-    .kch-root .kch-transsel,.kch-root .kch-transin{width:100%;box-sizing:border-box;margin:2px 0;padding:7px 8px;border-radius:8px;border:1px solid #3a3a3d;background:#18181b;color:#efeff1;font:inherit;font-size:13px}
-    .kch-root .kch-transin::placeholder{color:#7d7d85}
+    .kch-root .kch-transsel,.kch-root .kch-transin{width:100%;box-sizing:border-box;margin:2px 0;padding:7px 8px;border-radius:8px;border:1px solid var(--kch-line,#3a3a3d);background:var(--kch-bg,#18181b);color:var(--kch-text,#efeff1);font:inherit;font-size:13px}
+    .kch-root .kch-transin::placeholder{color:var(--kch-muted,#7d7d85)}
     .kch-root .kch-tselbtn{display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer}
-    .kch-root .kch-tselbtn:hover{border-color:#53fc18}
-    .kch-root .kch-tselbtn .kch-tchev{margin-left:auto;color:#adadb8;font-size:11px}
-    .kch-root .kch-tlistbox{max-height:170px;overflow-y:auto;margin-top:4px;border:1px solid #3a3a3d;border-radius:8px;background:#18181b;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
-    .kch-root .kch-tli{display:flex;align-items:center;gap:8px;padding:6px 9px;cursor:pointer;color:#efeff1;font-size:13px}
-    .kch-root .kch-tli:hover{background:#2a2a2e}
-    .kch-root .kch-tli.kch-cur{background:#232326;box-shadow:inset 2px 0 0 #53fc18}
+    .kch-root .kch-tselbtn:hover{border-color:var(--kch-accent,#53fc18)}
+    .kch-root .kch-tselbtn .kch-tchev{margin-left:auto;color:var(--kch-secondary,#adadb8);font-size:11px}
+    .kch-root .kch-tlistbox{max-height:170px;overflow-y:auto;margin-top:4px;border:1px solid var(--kch-line,#3a3a3d);border-radius:8px;background:var(--kch-bg,#18181b);scrollbar-width:thin;scrollbar-color:var(--kch-scroll,rgba(255,255,255,.25)) transparent}
+    .kch-root .kch-tli{display:flex;align-items:center;gap:8px;padding:6px 9px;cursor:pointer;color:var(--kch-text,#efeff1);font-size:13px}
+    .kch-root .kch-tli:hover{background:var(--kch-raised,#2a2a2e)}
+    .kch-root .kch-tli.kch-cur{background:var(--kch-surface,#232326);box-shadow:inset 2px 0 0 var(--kch-accent,#53fc18)}
     .kch-root .kch-tselwrap,.kch-root .kch-engwrap{width:68%}
     .kch-root .kch-engs{display:flex;gap:6px;margin:3px 0}
-    .kch-root .kch-engcard{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 6px 8px;border:1px solid #3a3a3d;border-radius:9px;background:#18181b;color:#adadb8;font-size:12px;cursor:pointer}
-    .kch-root .kch-engcard:hover{border-color:#53fc18}
-    .kch-root .kch-engcard.kch-on{border-color:#53fc18;background:rgba(83,252,24,.1);color:#efeff1;font-weight:700}
-    .kch-root .kch-engbadge{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#2a2a2e;color:#adadb8;font-size:15px;font-weight:700}
-    .kch-root .kch-engcard.kch-on .kch-engbadge{background:#53fc18;color:#0b0e0f}
+    .kch-root .kch-engcard{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 6px 8px;border:1px solid var(--kch-line,#3a3a3d);border-radius:9px;background:var(--kch-bg,#18181b);color:var(--kch-secondary,#adadb8);font-size:12px;cursor:pointer}
+    .kch-root .kch-engcard:hover{border-color:var(--kch-accent,#53fc18)}
+    .kch-root .kch-engcard.kch-on{border-color:var(--kch-accent,#53fc18);background:rgba(83,252,24,.1);color:var(--kch-text,#efeff1);font-weight:700}
+    .kch-root .kch-engbadge{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--kch-raised,#2a2a2e);color:var(--kch-secondary,#adadb8);font-size:15px;font-weight:700}
+    .kch-root .kch-engcard.kch-on .kch-engbadge{background:var(--kch-accent,#53fc18);color:var(--kch-onaccent,#0b0e0f)}
     #kch-settings{width:260px;max-height:calc(100vh - 16px)}
     #kch-settings .kch-setbody{overflow-y:auto;min-height:0}
     .kch-root .kch-setbody{padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px}
     .kch-root .kch-flrow{display:inline-flex;align-items:center;gap:8px}
-    .kch-root .kch-transsel option{background:#18181b;color:#efeff1}
+    .kch-root .kch-transsel option{background:var(--kch-bg,#18181b);color:var(--kch-text,#efeff1)}
     .kch-root .kch-tabseg[data-sel="trans"] .kch-segind{transform:translateX(calc(200% + 4px))}
-    [data-kch-tr]{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:#9aa0a6;font-style:italic;word-break:break-word}
-    #kch-ctrl [data-pane="trans"]{gap:9px;color-scheme:dark}
+    [data-kch-tr]{display:block;margin-top:2px;font-size:12px;line-height:1.35;color:var(--kch-muted,#9aa0a6);font-style:italic;word-break:break-word}
+    #kch-ctrl [data-pane="trans"]{gap:9px;color-scheme:var(--kch-scheme,dark)}
     #kch-ctrl [data-pane="trans"]>*{flex:none}
-    #kch-ctrl .tx-main{padding:5px 1px 10px;justify-content:space-between;border-bottom:1px solid #343439}
+    #kch-ctrl .tx-main{padding:5px 1px 10px;justify-content:space-between;border-bottom:1px solid var(--kch-line,#343439)}
     .tx-grid,.tx-langs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
     #kch-ctrl .tx-grid>div{width:auto;min-width:0}
     .tx-label,.tx-reply,.tx-langs label{display:flex;align-items:center;gap:7px}
-    .tx-label{margin-bottom:5px;color:#bcbcc5;font-size:12px}
-    .tx-grid .kch-q{width:14px;height:14px;color:#bcbcc5;border-color:#777781}
-    #kch-ctrl .tx-grid select,#kch-draft :is(select,textarea){box-sizing:border-box;min-width:0;width:100%;padding:7px;background:#101013;color:#f3f3f4;border:1px solid #3b3b42;border-radius:6px;outline:none;font:inherit;color-scheme:dark}
-    #kch-ctrl .tx-grid select:focus,#kch-draft :is(select,textarea):focus{border-color:#53fc18}
-    .tx-fold{border-radius:6px;background:#242428;padding:0 9px}
+    .tx-label{margin-bottom:5px;color:var(--kch-secondary,#bcbcc5);font-size:12px}
+    .tx-grid .kch-q{width:14px;height:14px;color:var(--kch-secondary,#bcbcc5);border-color:var(--kch-muted,#777781)}
+    #kch-ctrl .tx-grid select,#kch-draft :is(select,textarea){box-sizing:border-box;min-width:0;width:100%;padding:7px;background:var(--kch-field,#101013);color:var(--kch-text,#f3f3f4);border:1px solid var(--kch-line,#3b3b42);border-radius:6px;outline:none;font:inherit;color-scheme:var(--kch-scheme,dark)}
+    #kch-ctrl .tx-grid select:focus,#kch-draft :is(select,textarea):focus{border-color:var(--kch-accent,#53fc18)}
+    .tx-fold{border-radius:6px;background:var(--kch-surface,#242428);padding:0 9px}
     .tx-fold summary{cursor:pointer;padding:8px 0;list-style:none;display:flex;align-items:center;gap:6px}
-    .tx-fold summary:after{content:'⌄';color:#bcbcc5;margin-left:auto}
+    .tx-fold summary:after{content:'⌄';color:var(--kch-secondary,#bcbcc5);margin-left:auto}
     .tx-fold[open] summary:after{transform:rotate(180deg)}
     .tx-fold[open]{padding-bottom:9px}
-    .tx-fold b{color:#53fc18;font-size:11px}
-    .tx-small{font-size:11px;line-height:1.45;color:#a9abb5}
+    .tx-fold b{color:var(--kch-accent,#53fc18);font-size:11px}
+    .tx-small{font-size:11px;line-height:1.45;color:var(--kch-muted,#a9abb5)}
     .tx-langs{gap:6px;max-height:148px;overflow:auto;margin-top:7px;scrollbar-width:thin}
     .tx-langs label{font-size:12px;cursor:pointer}
-    .tx-reply input,.tx-langs input{accent-color:#53fc18;width:14px;height:14px;cursor:pointer}
+    .tx-reply input,.tx-langs input{accent-color:var(--kch-accent,#53fc18);width:14px;height:14px;cursor:pointer}
     .kch-engstat:empty,[data-kch-tr]:empty{display:none}
-    .tx-render{font-size:12px;line-height:1.45;margin-top:5px;color:#c9d8cc;overflow-wrap:anywhere}
-    .tx-quote{border-inline-start:2px solid #7f8e83;padding-inline-start:5px;color:#a3a5b0;font-size:11px}
+    .tx-render{font-size:12px;line-height:1.45;margin-top:5px;color:var(--kch-secondary,#c9d8cc);overflow-wrap:anywhere}
+    .tx-quote{border-inline-start:2px solid #7f8e83;padding-inline-start:5px;color:var(--kch-muted,#a3a5b0);font-size:11px}
     .kch-root .ka-has:has(>.tx-icon){padding-right:87px}
     .kch-root .ka-has>button.tx-icon{position:absolute;top:3px;right:66px;padding:2px;opacity:0}
     .kch-root .ka-has:is(:hover,:focus-within)>button.tx-icon{opacity:1}
     @media(hover:none){.kch-root .ka-has>button.tx-icon{opacity:.8}}
-    .kch-root .tx-icon:hover,.kch-live-tools .tx-icon:hover{color:#53fc18}
+    .kch-root .tx-icon:hover,.kch-live-tools .tx-icon:hover{color:var(--kch-accent,#53fc18)}
+    #chatroom-footer div:has(> #kch-draft-trigger) > div:has(#chat-input-wrapper){min-width:0}
     #kch-draft-trigger{flex:none;background:transparent;color:inherit;border:0;width:28px;height:28px;padding:4px;display:inline-grid;place-items:center;cursor:pointer;border-radius:5px}
-    #kch-draft-trigger:hover{color:#53fc18;background:#ffffff12}
+    #kch-draft-trigger:hover{color:var(--kch-accent,#53fc18);background:#ffffff12}
     #kch-draft{top:50%;left:50%;transform:translate(-50%,-50%);width:390px;max-height:90vh}
     .tx-body{display:grid;gap:10px;padding:12px;overflow:auto}
     #kch-draft textarea{resize:vertical;min-height:64px}
     .tx-actions{display:flex;align-items:center;gap:8px}
-    #kch-draft .tx-actions button{padding:8px;font-size:13px;flex:1;background:#303036;min-width:30%}
+    #kch-draft .tx-actions button{padding:8px;font-size:13px;flex:1;background:var(--kch-raised,#303036);min-width:30%}
     #kch-draft .tx-actions select{flex:1}
-    #kch-draft .tx-actions .tx-primary{background:#53fc18;color:#131414;font-weight:600}
+    #kch-draft .tx-actions .tx-primary{background:var(--kch-accent,#53fc18);color:var(--kch-onaccent,#131414);font-weight:600}
     #kch-draft button:disabled{opacity:.5;cursor:default}
-    .tx-status{font-size:12px;color:#bbbcc3}
+    .tx-status{font-size:12px;color:var(--kch-secondary,#bbbcc3)}
     .tx-status:empty{display:none}
     .kch-root .kch-tabseg .kch-segbtn{position:relative;z-index:1;transition:color .22s ease;justify-content:center;line-height:1.2}
     .kch-root .kch-tabseg .kch-segbtn.kch-on{background:transparent}
-    .kch-root .kch-seglabel{font-size:12px;color:#adadb8;padding:0 2px}
-    .kch-root .kch-seg{display:flex;gap:2px;padding:2px;background:#18181b;border:1px solid #3a3a3d;border-radius:8px}
-    .kch-root .kch-segbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 8px;border:0;border-radius:6px;background:transparent;color:#adadb8;font-size:12px;cursor:pointer}
-    .kch-root .kch-segbtn.kch-on{background:#53fc18;color:#0b0e0f;font-weight:700}
+    .kch-root .kch-seglabel{font-size:12px;color:var(--kch-secondary,#adadb8);padding:0 2px}
+    .kch-root .kch-seg{display:flex;gap:2px;padding:2px;background:var(--kch-bg,#18181b);border:1px solid var(--kch-line,#3a3a3d);border-radius:8px}
+    .kch-root .kch-segbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 8px;border:0;border-radius:6px;background:transparent;color:var(--kch-secondary,#adadb8);font-size:12px;cursor:pointer}
+    .kch-root .kch-segbtn.kch-on{background:var(--kch-accent,#53fc18);color:var(--kch-onaccent,#0b0e0f);font-weight:700}
     .kch-root .kch-segbtn[disabled]{opacity:.45;cursor:default}
     .kch-root .kch-segbtn i{font-style:normal;font-size:10px;font-weight:400}
-    .kch-root .kch-tag{font-size:11px;color:#adadb8}
-    .kch-root .kch-fav{padding:6px 0;border-bottom:1px solid #2a2a2e;position:relative;padding-right:44px;word-break:break-word}
+    .kch-root .kch-tag{font-size:11px;color:var(--kch-secondary,#adadb8)}
+    .kch-root .kch-fav{padding:6px 0;border-bottom:1px solid var(--kch-raised,#2a2a2e);position:relative;padding-right:44px;word-break:break-word}
     .kch-root .kch-fav .kch-fwho{font-weight:700;margin-right:6px}
     .kch-root .kch-fav .kch-star{opacity:1;top:5px}
-    .kch-root .kch-time{color:#767680;font-size:11px;margin-right:6px}
-    .kch-root .kch-isreply{border-left:2px solid #53fc18;padding-left:7px}
-    .kch-root .kch-reply{display:flex;align-items:center;gap:4px;color:#8b8b95;font-size:11px;margin-bottom:2px;min-width:0}
+    .kch-root .kch-time{color:var(--kch-muted,#767680);font-size:11px;margin-right:6px}
+    .kch-root .kch-isreply{border-left:2px solid var(--kch-accent,#53fc18);padding-left:7px}
+    .kch-root .kch-reply{display:flex;align-items:center;gap:4px;color:var(--kch-muted,#8b8b95);font-size:11px;margin-bottom:2px;min-width:0}
     .kch-root .kch-reply svg{flex:none}
     .kch-root .kch-reply span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
     .kch-root .kch-emote{height:22px;width:auto;vertical-align:middle;margin:0 1px}
     .kch-root .kch-reply .kch-emote{height:14px}
-    .kch-root .kch-empty{color:#767680;padding:14px 0;text-align:center}
+    .kch-root .kch-empty{color:var(--kch-muted,#767680);padding:14px 0;text-align:center}
     .kch-root mark{background:#53fc1840;color:inherit;border-radius:2px}
     .kch-root .kch-clickable{cursor:pointer}
-    .kch-root .kch-clickable:hover{background:#ffffff0a}
+    .kch-root .kch-clickable:hover{background:var(--kch-hover,#ffffff0a)}
     .kch-root .kch-msg.kch-sel,.kch-root .kch-fav.kch-sel{background:#53fc1818}
-    .kch-root .kch-day{display:flex;align-items:center;gap:8px;margin:8px 0 4px;color:#8b8b95;font-size:11px;font-weight:600}
-    .kch-root .kch-day i{flex:1;height:0;border-top:1px solid #3a3a3d}
+    .kch-root .kch-day{display:flex;align-items:center;gap:8px;margin:8px 0 4px;color:var(--kch-muted,#8b8b95);font-size:11px;font-weight:600}
+    .kch-root .kch-day i{flex:1;height:0;border-top:1px solid var(--kch-line,#3a3a3d)}
     #kch-chain .kch-citem{padding:4px 6px;border-radius:4px;word-break:break-word}
     #kch-chain .kch-citem.kch-sel{background:#53fc1822}
     #kch-chain .kch-cnick{font-weight:700}
     #kch-chain .kch-missing .kch-ctext{opacity:.6;font-style:italic}
     #kch-ctrl{width:350px}
     .kch-root .kch-menu{display:flex;flex-direction:column;gap:6px;padding:10px;overflow-y:auto;min-height:0}
-    .kch-root .kch-menu-btn{justify-content:space-between;gap:8px;width:100%;padding:8px 10px;font-size:13px;color:#efeff1;background:#232326;border:1px solid #3a3a3d;border-radius:6px}
-    .kch-root .kch-menu-btn:hover{background:#2d2d31}
-    .kch-root .kch-trow{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:2px 2px 2px 4px;font-size:13px;color:#efeff1}
+    .kch-root .kch-menu-btn{justify-content:space-between;gap:8px;width:100%;padding:8px 10px;font-size:13px;color:var(--kch-text,#efeff1);background:var(--kch-surface,#232326);border:1px solid var(--kch-line,#3a3a3d);border-radius:6px}
+    .kch-root .kch-menu-btn:hover{background:var(--kch-hover,#2d2d31)}
+    .kch-root .kch-trow{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:2px 2px 2px 4px;font-size:13px;color:var(--kch-text,#efeff1)}
     .kch-root .kch-switch,.kch-root .kch-switch:hover{position:relative;width:76px;height:22px;padding:0 9px;border-radius:11px;border:0;
-      background:#53fc18;color:#0b0e0f;font-weight:800;font-size:10px;letter-spacing:.3px;justify-content:flex-start;flex:none;transition:background .15s}
+      background:var(--kch-accent,#53fc18);color:var(--kch-onaccent,#0b0e0f);font-weight:800;font-size:10px;letter-spacing:.3px;justify-content:flex-start;flex:none;transition:background .15s}
     .kch-root .kch-switch .kch-knob{position:absolute;top:3px;left:calc(100% - 19px);width:16px;height:16px;border-radius:50%;background:#fff;
       box-shadow:0 1px 3px rgba(0,0,0,.4);transition:left .15s}
-    .kch-root .kch-switch.kch-off,.kch-root .kch-switch.kch-off:hover{background:#3a3a3d;color:#adadb8;justify-content:flex-end}
-    .kch-root .kch-switch.kch-off .kch-knob{left:3px;background:#8b8b95}
+    .kch-root .kch-switch.kch-off,.kch-root .kch-switch.kch-off:hover{background:var(--kch-line,#3a3a3d);color:var(--kch-secondary,#adadb8);justify-content:flex-end}
+    .kch-root .kch-switch.kch-off .kch-knob{left:3px;background:var(--kch-muted,#8b8b95)}
     .kch-root .kch-usearch{display:none;flex-direction:column;gap:6px}
     .kch-root .kch-usearch.kch-open{display:flex}
     .kch-root .kch-uinput{margin:0}
     .kch-root .kch-ures{max-height:200px;overflow-y:auto;display:flex;flex-direction:column}
-    .kch-root .kch-uitem{justify-content:space-between;gap:8px;width:100%;padding:5px 8px;font-size:13px;color:#efeff1}
-    .kch-root .kch-uitem .kch-ucount{color:#767680;font-size:11px;flex:none}
-    .kch-root .kch-uitem.kch-sel,.kch-root .kch-uitem:focus-visible{outline:2px solid #53fc18;outline-offset:-2px}
-    .kch-root .kch-uitem.kch-cur,.kch-root .kch-uitem.kch-cur .kch-ucount{color:#53fc18}
+    .kch-root .kch-uitem{justify-content:space-between;gap:8px;width:100%;padding:5px 8px;font-size:13px;color:var(--kch-text,#efeff1)}
+    .kch-root .kch-uitem .kch-ucount{color:var(--kch-muted,#767680);font-size:11px;flex:none}
+    .kch-root .kch-uitem.kch-sel,.kch-root .kch-uitem:focus-visible{outline:2px solid var(--kch-accent,#53fc18);outline-offset:-2px}
+    .kch-root .kch-uitem.kch-cur,.kch-root .kch-uitem.kch-cur .kch-ucount{color:var(--kch-accent,#53fc18)}
     .kch-root .kch-uitem.kch-cur .kch-ucount{font-size:13px}
-    .kch-root .kch-uhint{color:#767680;font-size:12px;padding:6px 2px}
-    .kch-root .kch-mi-ico{display:inline-flex;color:#adadb8;flex:none}
+    .kch-root .kch-uhint{color:var(--kch-muted,#767680);font-size:12px;padding:6px 2px}
+    .kch-root .kch-mi-ico{display:inline-flex;color:var(--kch-secondary,#adadb8);flex:none}
     @keyframes kch-in-down{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
     @keyframes kch-in-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
     .kch-root.kch-anim-down{animation:kch-in-down .18s ease-out}
     .kch-root.kch-anim-up{animation:kch-in-up .18s ease-out}
     div[data-index] button[data-prevent-expand][disabled]{pointer-events:none!important}
-    #kch-archive,#kch-around{top:50%;left:50%;transform:translate(-50%,-50%);width:526px;max-height:min(82vh,720px);z-index:2147483647;color-scheme:dark}
+    #kch-archive,#kch-around{top:50%;left:50%;transform:translate(-50%,-50%);width:526px;max-height:min(82vh,720px);z-index:2147483647;color-scheme:var(--kch-scheme,dark)}
     #kch-around{width:460px;box-shadow:0 0 0 100vmax #0008}
     .kch-root .ka-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 13px 12px;scrollbar-width:thin}
     .kch-root .ka-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 13px 4px;max-height:42vh;overflow:auto;flex:none}
     .ka-form .ka-wide{grid-column:1/-1}
-    .kch-root .ka-form input:not([type=checkbox]),.kch-root .ka-form select{display:block;box-sizing:border-box;width:100%;min-width:0;padding:7px 8px;font:inherit;color:#efeff1;background:#101013;border:1px solid #414148;border-radius:5px}
-    .ka-form input:focus,.ka-form select:focus{outline:1px solid #53fc18}
-    #kch-archive .ka-picker{display:flex;justify-content:space-between;gap:6px;min-width:0;padding:7px 8px;border:1px solid #414148;background:#101013;color:#efeff1;font:inherit;border-radius:5px}
+    .kch-root .ka-form input:not([type=checkbox]),.kch-root .ka-form select{display:block;box-sizing:border-box;width:100%;min-width:0;padding:7px 8px;font:inherit;color:var(--kch-text,#efeff1);background:var(--kch-field,#101013);border:1px solid var(--kch-hover,#414148);border-radius:5px}
+    .ka-form input:focus,.ka-form select:focus{outline:1px solid var(--kch-accent,#53fc18)}
+    #kch-archive .ka-picker{display:flex;justify-content:space-between;gap:6px;min-width:0;padding:7px 8px;border:1px solid var(--kch-hover,#414148);background:var(--kch-field,#101013);color:var(--kch-text,#efeff1);font:inherit;border-radius:5px}
     .ka-picker span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .ka-picker::after{content:"";width:6px;height:6px;flex:none;margin-right:3px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
-    #kch-archive .ka-picker[aria-expanded=true]{border-color:#53fc18}
-    #kch-archive .ka-options{position:fixed;inset:auto;margin:0;box-sizing:border-box;min-width:0;padding:6px;border-radius:7px;border:1px solid #47474d;color:#efeff1;background:#19191c;box-shadow:0 6px 22px #0009;z-index:10;font:inherit}
+    #kch-archive .ka-picker[aria-expanded=true]{border-color:var(--kch-accent,#53fc18)}
+    #kch-archive .ka-options{position:fixed;inset:auto;margin:0;box-sizing:border-box;min-width:0;padding:6px;border-radius:7px;border:1px solid var(--kch-line,#47474d);color:var(--kch-text,#efeff1);background:var(--kch-bg,#19191c);box-shadow:0 6px 22px #0009;z-index:10;font:inherit}
     #kch-archive .ka-options[hidden]{display:none}
-    #kch-archive .ka-options input{display:block;box-sizing:border-box;width:100%;padding:7px;border-radius:4px;background:#0e0e10;color:inherit;font:inherit;border:1px solid #53fc18;outline:0}
+    #kch-archive .ka-options input{display:block;box-sizing:border-box;width:100%;padding:7px;border-radius:4px;background:var(--kch-field,#0e0e10);color:inherit;font:inherit;border:1px solid var(--kch-accent,#53fc18);outline:0}
     .ka-choices{margin-top:5px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
     .ka-choices [role=option]{padding:6px 8px;cursor:pointer;border-radius:4px;overflow-wrap:anywhere}
-    .ka-choices [aria-selected=true]{color:#53fc18}
-    .ka-choices .ka-cursor,.ka-choices [role=option]:hover{background:#333338}
+    .ka-choices [aria-selected=true]{color:var(--kch-accent,#53fc18)}
+    .ka-choices .ka-cursor,.ka-choices [role=option]:hover{background:var(--kch-raised,#333338)}
 
-    .ka-form label{font-size:12px;color:#c3c3cb;display:flex;gap:5px;align-items:center}
+    .ka-form label{font-size:12px;color:var(--kch-secondary,#c3c3cb);display:flex;gap:5px;align-items:center}
     .ka-form label:has(input[type=date]){display:block}
-    .ka-form input[type=checkbox]{accent-color:#53fc18}
-    .kch-root button.ka-submit{padding:7px;background:#53fc18;color:#0a1607;font-weight:700;font-size:13px}
-    .kch-root .ka-muted,.kch-root .ka-caption{font-size:12px;color:#afb0b9}
+    .ka-form input[type=checkbox]{accent-color:var(--kch-accent,#53fc18)}
+    .kch-root button.ka-submit{padding:7px;background:var(--kch-accent,#53fc18);color:var(--kch-onaccent,#0a1607);font-weight:700;font-size:13px}
+    .kch-root .ka-muted,.kch-root .ka-caption{font-size:12px;color:var(--kch-secondary,#afb0b9)}
     .kch-root .ka-caption{padding:9px 13px;flex:none}
-    .kch-root .ka-hit{border-top:1px solid #303037;padding:8px 5px;overflow-wrap:anywhere}
+    .kch-root .ka-hit{border-top:1px solid var(--kch-raised,#303037);padding:8px 5px;overflow-wrap:anywhere}
     .kch-root .ka-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-    .ka-line strong{color:#b0b0ba;overflow-wrap:anywhere}
-    .kch-root .ka-hit.ka-chain-open{box-shadow:inset 3px 0 #53fc18;background:#29372b}
-    .kch-root .ka-hit.ka-selected:hover{background:#29452b}
+    .ka-line strong{color:var(--kch-secondary,#b0b0ba);overflow-wrap:anywhere}
+    .kch-root .ka-hit.ka-chain-open{box-shadow:inset 3px 0 var(--kch-accent,#53fc18);background:var(--kch-selected,#29372b)}
+    .kch-root .ka-hit.ka-selected:hover{background:var(--kch-selected,#29452b)}
     .ka-line .ka-end{margin-inline-start:auto;display:flex;gap:3px}
-    .kch-root .ka-selected{background:#233824;border-inline-start:3px solid #53fc18}
+    .kch-root .ka-selected{background:var(--kch-selected,#233824);border-inline-start:3px solid var(--kch-accent,#53fc18)}
     .kch-root .ka-kpis{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 0}
-    .ka-kpis>div{background:#242429;padding:9px;border-radius:6px}
-    .ka-kpis strong{display:block;color:#f4f4f6;font-size:16px}
+    .ka-kpis>div{background:var(--kch-surface,#242429);padding:9px;border-radius:6px}
+    .ka-kpis strong{display:block;color:var(--kch-text,#f4f4f6);font-size:16px}
     .ka-stats{width:100%;font-size:12px;border-collapse:collapse;font-variant-numeric:tabular-nums}
-    .ka-stats :is(td,th){text-align:right;padding:8px 4px;border-bottom:1px solid #303036;overflow-wrap:anywhere}
-    .ka-stats :is(td,th):first-child{text-align:left;color:#c5c6cd}
+    .ka-stats :is(td,th){text-align:right;padding:8px 4px;border-bottom:1px solid var(--kch-raised,#303036);overflow-wrap:anywhere}
+    .ka-stats :is(td,th):first-child{text-align:left;color:var(--kch-secondary,#c5c6cd)}
     .kch-root .kch-msg.ka-has,.kch-root .kch-fav.ka-has{padding-right:66px}
-    .kch-root button.ka-context{position:absolute;right:44px;top:3px;padding:2px;opacity:0;color:#adadb8}
+    .kch-root button.ka-context{position:absolute;right:44px;top:3px;padding:2px;opacity:0;color:var(--kch-secondary,#adadb8)}
     .kch-root .ka-has:hover .ka-context,.kch-root .ka-has:focus-within .ka-context{opacity:1}
     @media(hover:none){.kch-root button.ka-context{opacity:.8}}
-    .kch-root .ka-health{display:flex;align-items:center;gap:6px;color:#bdbdc7;font-size:12px;flex-wrap:wrap}
-    .ka-light{width:8px;height:8px;border-radius:50%;background:var(--ka-color,#8b8b95);flex:none}
+    .kch-root .ka-health{display:flex;align-items:center;gap:6px;color:var(--kch-secondary,#bdbdc7);font-size:12px;flex-wrap:wrap}
+    .ka-light{width:8px;height:8px;border-radius:50%;background:var(--ka-color,var(--kch-muted,#8b8b95));flex:none}
     .ka-nav{position:relative;display:inline-flex}
     .ka-nav .ka-light{position:absolute;right:-3px;bottom:-2px;box-shadow:0 0 0 1.5px #111;pointer-events:none}
     .kch-root .kch-s-debug span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   `;
 
   function injectStyles() {
+    applyTheme(GM_getValue(THEME_KEY, 'dark'));
     const style = document.createElement('style');
     style.textContent = css;
     document.head.appendChild(style);
@@ -3789,7 +3870,10 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     openBtn.onclick = () => setFsChatHidden(false);
     fs.appendChild(openBtn);
     fsChat.openBtn = openBtn;
-    fsChat.setW = () => fs.style.setProperty('--kch-chat-w', Math.round(unit.getBoundingClientRect().width) + 'px');
+    fsChat.setW = () => {
+      fs.style.setProperty('--kch-chat-w', Math.round(unit.getBoundingClientRect().width) + 'px');
+      alignColumnSettings();
+    };
     applyFsSettings();
     fsChat.ro = new ResizeObserver(fsChat.setW);
     fsChat.ro.observe(unit);
@@ -3799,7 +3883,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // Boyutu ve köşesi panelden seçilir; kilit açılırsa üstündeki ince şeritten tutulup taşınabilir.
   // Yazı yazma alanı fare üzerine gelmedikçe gizlenir, üstteki bağış şeridi ve alttaki düğme çubuğu gösterilmez.
   const popClamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const POP_MARGIN = 16, POP_BOTTOM = 64; // alt boşluk oynatıcı kontrol çubuğuna yer bırakır
+  const POP_MARGIN = 16, POP_BOTTOM = 80; // alt boşluk oynatıcı kontrol çubuğuna yer bırakır
 
   // Konum / boyut / saydamlık ayarlarını (CSS değişkenleri) tam ekran kutusuna uygular.
   // Alt köşelerde oynatıcı kontrol çubuğu görünürken chat onun üstüne çıkar, gizlenince (cursor-none) aşağı iner.
@@ -4224,7 +4308,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
 
   // ---- Mesaj satırı düğmeleri ----
   const LIVE_MODE_KEY = 'kch_live_mode';
-  const LIVE_DELAY_MS = 320;
+  const LIVE_DELAY_MS = 400;
   const LIVE_MODES = ['hover', 'arrow', 'off'];
   const LIVE_LABELS = { hover: 'liveHover', arrow: 'liveArrow', off: 'switchOff' };
   const normalizeLiveMode = value => LIVE_MODES.includes(value) ? value : 'hover';
@@ -4765,7 +4849,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       const row = h('div', 'kch-citem' + (it.sel ? ' kch-sel' : '') + (it.missing ? ' kch-missing' : ''));
       if (it.ts) row.appendChild(timeEl(it.ts));
       const nick = h('span', 'kch-cnick', it.name);
-      nick.style.color = it.color || '#efeff1';
+      if (it.color) nick.classList.add('kch-nick-color');
+      nick.style.color = it.color || 'var(--kch-text,#efeff1)';
       row.appendChild(nick);
       row.appendChild(document.createTextNode(': '));
       const tx = h('span', 'kch-ctext');
@@ -4961,7 +5046,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       if (entry) bindChainClick(row, slug, f.k, entry, true);
       if (f.r) row.appendChild(replyPreview(f.r, emotes));
       const who = h('span', 'kch-fwho', (u && u.name) || f.n);
-      who.style.color = (u && u.color) || '#efeff1';
+      if (u && u.color) who.classList.add('kch-nick-color');
+      who.style.color = (u && u.color) || 'var(--kch-text,#efeff1)';
       row.appendChild(who);
       row.appendChild(h('span', 'kch-time', fmtDate(f.ts) + ' ' + fmtTime(f.ts)));
       row.appendChild(document.createElement('br'));
@@ -5305,6 +5391,51 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     };
     document.addEventListener('visibilitychange', f);
   }
+  function updateThemeChoice(button) {
+    const selected = button.dataset.themeChoice === theme;
+    button.classList.toggle('kch-cur', selected);
+    button.setAttribute('aria-pressed', String(selected));
+    button.querySelector('.kch-ucount').textContent = selected ? '✓' : '';
+  }
+
+  function openThemeWindow(rect, up) {
+    setEl = createWindow('kch-themes', [
+      '<div class="kch-head"><button class="kch-x kch-back" data-i18n-title="back">', ICON.back, '</button>',
+      '<span class="kch-title kch-plain" data-i18n="theme"></span>',
+      '<button class="kch-x kch-close" data-i18n-title="close">', ICON.close, '</button></div>',
+      '<div class="kch-setbody"></div>',
+    ], 'kch-anim-' + (up ? 'up' : 'down'));
+    const back = () => {
+      backToMenu();
+      setEl?.querySelector('.kch-s-theme')?.focus({ preventScroll: true });
+    };
+    setEl.querySelector('.kch-back').onclick = back;
+    setEl.querySelector('.kch-close').onclick = closeSettings;
+    const list = setEl.querySelector('.kch-setbody');
+    for (const value of THEMES) {
+      const button = h('button', 'kch-uitem');
+      button.type = 'button';
+      button.dataset.themeChoice = value;
+      const label = h('span', '', tr(THEME_LABELS[value]));
+      label.dataset.i18n = THEME_LABELS[value];
+      const mark = h('span', 'kch-ucount');
+      mark.setAttribute('aria-hidden', 'true');
+      button.append(label, mark);
+      updateThemeChoice(button);
+      button.onclick = () => {
+        if (value !== theme) {
+          applyTheme(value);
+          GM_setValue(THEME_KEY, value);
+        }
+        back();
+      };
+      list.appendChild(button);
+    }
+    placeBeside(setEl, rect, up, 260);
+    list.querySelector('.kch-cur').focus();
+    document.addEventListener('pointerdown', onSetOutsidePointer, true);
+  }
+
   function openSettingsWindow(rect, up) {
     closeSettings();
     fromSettingsRet = null;
@@ -5312,15 +5443,15 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     setEl = createWindow('kch-settings', [
       '<div class="kch-head"><button class="kch-x kch-back" data-i18n-title="back">', ICON.back, '</button>', ICON.gear,
       '<span class="kch-title kch-plain" data-i18n="menuSettings"></span>',
+      '<button type="button" class="kch-x kch-s-tour" data-i18n-title="introHelp">', ICON.help, '</button>',
       '<button class="kch-x kch-close" data-i18n-title="close">', ICON.close, '</button></div>',
       '<div class="kch-setbody">',
-      canUpd ? '<button type="button" class="kch-menu-btn kch-s-upd"><span class="kch-updtxt" data-i18n="updCheck"></span><span class="kch-mi-ico">' + ICON.refresh + '</span></button>' : '',
-      '<button type="button" class="kch-menu-btn kch-s-bak"><span data-i18n="backupTitle"></span><span class="kch-mi-ico">', ICON.backup, '</span></button>',
-      '<button type="button" class="kch-menu-btn ka-open-stats"><span data-i18n="arStats"></span><span class="kch-mi-ico">', ICON.storageInfo, '</span></button>',
-
+      '<button type="button" class="kch-menu-btn kch-s-theme"><span data-i18n="theme"></span><span class="kch-valbtn" aria-live="polite" data-i18n="', THEME_LABELS[theme], '"></span></button>',
       '<button type="button" class="kch-menu-btn kch-s-lang"><span data-i18n="menuLang"></span><span class="kch-mi-ico">', ICON.globe, '</span></button>',
-      '<button type="button" class="kch-menu-btn kch-s-tour"><span data-i18n="introHelp"></span><span class="kch-mi-ico">', ICON.help, '</span></button>',
+      '<button type="button" class="kch-menu-btn ka-open-stats"><span data-i18n="arStats"></span><span class="kch-mi-ico">', ICON.storageInfo, '</span></button>',
+      '<button type="button" class="kch-menu-btn kch-s-bak"><span data-i18n="backupTitle"></span><span class="kch-mi-ico">', ICON.backup, '</span></button>',
       '<button type="button" class="kch-menu-btn kch-s-debug"><span data-i18n="arDebug" data-i18n-title="menuDebug"></span><span class="kch-mi-ico">', ICON.download, '</span></button>',
+      canUpd ? '<button type="button" class="kch-menu-btn kch-s-upd"><span class="kch-updtxt" data-i18n="updCheck"></span><span class="kch-mi-ico">' + ICON.refresh + '</span></button>' : '',
       '</div>',
     ], 'kch-anim-' + (up ? 'up' : 'down'));
     setEl.querySelector('.kch-back').onclick = backToMenu;
@@ -5337,12 +5468,13 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     setEl.querySelector('.ka-open-stats').onclick = () => { closeSettings(); openArchive(true); };
     setEl.querySelector('.kch-s-debug').onclick = downloadDebug;
     setEl.querySelector('.kch-s-lang').onclick = from(openLangWindow);
+    setEl.querySelector('.kch-s-theme').onclick = from(openThemeWindow);
     setEl.querySelector('.kch-s-tour').onclick = () => { closeSettings(); openIntro(); };
     const ub = setEl.querySelector('.kch-s-upd');
     if (ub) {
       const txt = ub.querySelector('.kch-updtxt');
       let found = false;
-      const say = (k, vars, green) => { txt.removeAttribute('data-i18n'); txt.textContent = tr(k, vars); txt.style.color = green ? '#53fc18' : ''; };
+      const say = (k, vars, green) => { txt.removeAttribute('data-i18n'); txt.textContent = tr(k, vars); txt.style.color = green ? 'var(--kch-accent,#53fc18)' : ''; };
       ub.onclick = () => {
         if (found) {
           if (typeof GM_openInTab === 'function') { try { GM_openInTab(UPDATE_URL, { active: true, insert: true, setParent: true }); } catch (e) { window.open(UPDATE_URL, '_blank'); } }
@@ -5418,6 +5550,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     { title: () => tr('tourT3'), body: 'tourB3', ctrl: true, tab: 'history', get: tourRow(0) },
     { title: () => tr('recordAll'), body: 'tourB4', hint: 'tourH4', ctrl: true, tab: 'history', get: tourRow(1) },
     { title: () => tr('tabHistory'), body: 'guideStatus', ctrl: true, tab: 'history', get: tourSel('.ka-health') },
+    { title: () => tr('liveButtons'), body: 'guideButtons', ctrl: true, tab: 'history', get: tourSel('.kch-live-mode') },
     { title: () => tr('arSearch'), body: 'guideSearch', ctrl: true, tab: 'history', get: tourSel('.ka-open-search') },
     { title: () => tr('arContext'), body: 'guideContext', demo: 'context', ctrl: true, tab: 'history', get: tourSel('.ka-open-search') },
     { title: () => tr('downloadChannel'), body: 'tourB5', ctrl: true, tab: 'history', get: tourSel('.kch-m-dl') },
@@ -5439,17 +5572,18 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     ...(AD_CAN ? [
       { title: () => tr('adBlock'), body: 'tourAd', ctrl: true, get: tourSel('.kch-hshield') },
     ] : []),
-    // Ayarlar penceresi tur sırasında kendiliğinden açılır; içindekiler tanıtılır, en sonda yedekleme gösterilir
+    // Ayarlar menüsündeki sırayı izleyip başlıktaki rehber simgesiyle bitir.
     { title: () => tr('menuSettings'), body: 'tourBSet', ctrl: true, get: tourSel('.kch-hset') }, // önce düğme gösterilir, sonraki adımda pencere açılır
-    ...(typeof GM_xmlhttpRequest === 'function' ? [
-      { title: () => tr('updCheck'), body: 'tourSUpd', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-upd') },
-    ] : []),
+    { title: () => tr('theme'), body: 'guideTheme', win: 'set', get: () => setEl?.querySelector('.kch-s-theme') },
+    { title: () => tr('menuLang'), body: 'tourB9', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-lang') },
+    { title: () => tr('arStats'), body:'guideStats', win:'set', get:()=>setEl?.querySelector('.ka-open-stats') },
     { title: () => tr('backupTitle'), body: 'tourB14', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-bak') },
     { title: () => tr('menuBackup'), body: 'tourB15', win: 'bak', get: () => bakEl && bakEl.querySelector('.kch-b-save') },
     { title: () => tr('menuRestore'), body: 'tourB16', win: 'bak', get: () => bakEl && bakEl.querySelector('.kch-b-load') },
-    { title: () => tr('arStats'), body:'guideStats', win:'set', get:()=>setEl?.querySelector('.ka-open-stats') },
-    { title: () => tr('menuLang'), body: 'tourB9', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-lang') },
     { title: () => tr('arDebug'), body:'guideDebug', win:'set', get:()=>setEl?.querySelector('.kch-s-debug') },
+    ...(typeof GM_xmlhttpRequest === 'function' ? [
+      { title: () => tr('updCheck'), body: 'tourSUpd', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-upd') },
+    ] : []),
     { title: () => tr('introHelp'), body: 'tourB10', win: 'set', get: () => setEl && setEl.querySelector('.kch-s-tour') },
   ];
 
@@ -5593,9 +5727,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     if (step.demo) {
       const demo = h('div','kch-example');
       demo.setAttribute('aria-hidden','true');
-      demo.innerHTML = '<strong>Alex</strong><span>👋</span>' +
-        (step.demo==='context' ? archiveIcon + ICON.copy :
-          (TRANS_CAN ? txGlyph : '') + ICON.copy + ICON.star);
+      const message = '<strong>Alex</strong><span>👋</span>';
+      demo.innerHTML = step.demo === 'context' ? message + archiveIcon + ICON.copy :
+        ICON.copy + ICON.star + (TRANS_CAN ? txGlyph : '') + message;
       bodyEl.before(demo);
     }
     if (step.hint) { // sonuna "?" simgesi: üzerine gelince açıklama çıkar
@@ -5669,6 +5803,67 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.52.6', [
+      'Mesaj düğmelerinin görünme süresi 400 ms’ye çıkarıldı.',
+    ], [
+      'Increased the message button hover delay to 400 ms.',
+    ]],
+    ['1.52.5', [
+      'Sütun sohbetin yeri veya genişliği değiştiğinde ayar paneli de oynatıcıdaki düğmeyle birlikte hareket ediyor.',
+    ], [
+      'The column chat settings panel now follows the player button when you switch sides or resize chat.',
+    ]],
+    ['1.52.4', [
+      'Tam ekran sütun sohbetin yayına bakan köşeleri yuvarlatıldı.',
+    ], [
+      'Rounded the corners facing the video in fullscreen column chat.',
+    ]],
+    ['1.52.3', [
+      'Tam ekran sütun sohbet artık Kick’in normal sohbet arka planını kullanıyor.',
+    ], [
+      'Fullscreen column chat now uses the same background as regular Kick chat.',
+    ]],
+    ['1.52.2', [
+      'Pop-up sohbetin görünümü artık eklenti temasıyla değişmiyor.',
+      'Ayarlar yeniden düzenlendi. Güncellenen Kısa Rehber’i başlıktaki **?** simgesinden açabilirsin.',
+    ], [
+      'Pop-up chat no longer changes with the extension theme.',
+      'Reordered Settings and moved the updated quick guide to the **?** icon in the header.',
+    ]],
+    ['1.52.1', [
+      'Temalar artık ayrı bir panelden doğrudan seçilebiliyor.',
+    ], [
+      'Choose a theme directly from the new theme panel.',
+    ]],
+    ['1.52.0', [
+      'Ayarlara Koyu, Açık ve OLED temaları eklendi. Varsayılan tema Koyu.',
+    ], [
+      'Added Dark, Light and OLED themes in Settings. Dark is the default.',
+    ]],
+    ['1.51.5', [
+      'Dar tam ekran sohbette mesajların ve yazı alanının kesilmesi düzeltildi.',
+    ], [
+      'Fixed clipped messages and input controls in narrow fullscreen chat.',
+    ]],
+    ['1.51.4', [
+      'Oynatıcı kontrolleri görünürken alt köşelerdeki pop-up sohbet biraz yukarı taşındı.',
+    ], [
+      'Moved pop-up chat slightly higher in the bottom corners when player controls are visible.',
+    ]],
+    ['1.51.3', [
+      'Tam ekran sütun sohbetin üstündeki boşluk kaldırıldı.',
+      'Pop-up sohbette abonelik sıralaması gizlendi.',
+    ], [
+      'Removed the extra space above fullscreen column chat.',
+      'Hid the subscription leaderboard in pop-up chat.',
+    ]],
+    ['1.51.2', [
+      'Kick’in yeni arayüzünde tam ekran pop-up sohbetin boş görünmesi düzeltildi.',
+      'Taslak çeviri düğmesi yeni mesaj yazma alanına uyarlandı.',
+    ], [
+      'Fixed an empty fullscreen pop-up chat after the Kick layout update.',
+      'Adjusted the translation button for the new chat input.',
+    ]],
     ['1.51.1', [
       'Kopyala, favorile ve çevir düğmeleri artık mesajın üzerinde 320 ms bekleyince açılır.',
       'Chat Geçmişi sekmesinden küçük ok modunu seçebilir veya sohbet mesajı düğmelerini kapatabilirsin.',
@@ -6235,7 +6430,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       tg.type = 'button';
       tg.appendChild(h('span', '', tr(fsChatHidden ? 'fsChatShow' : 'popHide')));
       const ei = h('span', 'kch-mi-ico');
-      ei.style.color = '#53fc18';
+      ei.style.color = 'var(--kch-accent,#53fc18)';
       ei.innerHTML = fsChatHidden
         ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
         : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19c-6.4 0-10-7-10-7a18 18 0 0 1 5.1-5.9M9.9 5.2A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a18 18 0 0 1-2.2 3.2M1 1l22 22"/></svg>';
@@ -6325,6 +6520,16 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
   const WIDTH_LABEL = { default: 'fsWDefault', narrow: 'fsWNarrow', wide: 'fsWWide', max: 'fsWMax' };
 
+  // Sütun animasyonunda düğmenin sağ kenarını izle, panelin dikey konumunu koru.
+  function alignColumnSettings() {
+    if (!fsSetEl || fsChat?.mode !== 'column' || ctrlAnchorId !== PLAYER_BTN_ID) return;
+    const rect = document.getElementById(ctrlAnchorId)?.getBoundingClientRect();
+    if (!rect?.width) return;
+    const width = fsSetEl.offsetWidth;
+    const left = Math.max(8, Math.min(rect.right - width, innerWidth - width - 8));
+    fsSetEl.style.left = Math.round(left) + 'px';
+  }
+
   function openFsSettings(rect, up) {
     closeFsSettings();
     fsSetEl = createWindow('kch-fsset', [
@@ -6337,6 +6542,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     fsSetEl.querySelector('.kch-close').onclick = closeFsSettings;
     placeBeside(fsSetEl, rect, up, 300);
     renderFsSettings();
+    alignColumnSettings();
     document.addEventListener('pointerdown', onFsSetOutsidePointer, true);
   }
 
@@ -6550,7 +6756,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       const b = h('button', 'kch-uitem');
       b.type = 'button';
       const nm = h('span', '', name);
-      nm.style.color = u.color || '#efeff1';
+      if (u.color) nm.classList.add('kch-nick-color');
+      nm.style.color = u.color || 'var(--kch-text,#efeff1)';
       b.appendChild(nm);
       b.appendChild(h('span', 'kch-ucount', msgCount(u.msgs.length)));
       b.onclick = () => openFromSearch(name);
@@ -7127,7 +7334,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     const row = h('div','ka-hit');
     const line = h('div','ka-line');
     const nick = h('strong','',name);
-    nick.style.color = item.color || '#b0b0ba';
+    if (item.color) nick.classList.add('kch-nick-color');
+    nick.style.color = item.color || 'var(--kch-secondary,#b0b0ba)';
     line.append(nick, h('span','ka-muted',(actions ? '#' + slug + ' · ' : '') + archiveStamp(m[0])));
     const end = h('span','ka-end');
     if (actions) {
@@ -7607,6 +7815,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       return str(names) || (Array.isArray(names) && names.every(str));
     }
     if ([FSSET_KEY, POP_KEY].includes(key)) return obj(data);
+    if (key === THEME_KEY) return THEMES.includes(data);
     if ([FSCHAT_KEY, ADBLOCK_KEY, ADHUD_KEY].includes(key)) return typeof data === 'boolean';
     if ([LANG_KEY, TRANSSKIP_KEY].includes(key)) return str(data);
     return true; // Önceki sürümlerin diğer tercihlerini koru.
@@ -7754,6 +7963,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
         if (remote) setLiveMode(newV, true);
       });
       GM_addValueChangeListener(LANG_KEY, (name, oldV, newV, remote) => { if (remote) setLanguage(newV, true); });
+      GM_addValueChangeListener(THEME_KEY, (name, oldV, newV, remote) => { if (remote) applyTheme(newV); });
     } catch (e) { /* yoksay */ }
     window.addEventListener('beforeunload', () => { flush(); releaseLeader(); });
     window.addEventListener('pagehide', () => flush());
