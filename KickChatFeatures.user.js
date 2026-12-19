@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.55.6
+// @version      1.55.7
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -38,18 +38,26 @@
   const CREDIT = 'KickChatFeatures';
   const BACKUP_ONLY = false; // __BACKUP_ONLY__ (eski adlı sürümde true: sadece yedekleme, yedekten yükleme yok)
 
-  // Dosya düzeni (yukarıdan aşağı):
-  //   1. Ayarlar                  9. Kullanıcı paneli
-  //   2. Yardımcılar             10. Yanıt zinciri
-  //   3. Tercihler               11. Favoriler
-  //   4. Depolama                12. Kick kartına bağlama
-  //   5. Sekme liderliği         13. Kontrol penceresi ve düğmeler
-  //   6. Satır okuyucu           14. Olaylar
-  //   7. Kayıtçı                 15. Menü komutları
-  //   8. Arayüz temeli           16. Başlatma
+  // İÇİNDEKİLER — Bölüm başlığına gitmek için köşeli parantez içinde numarayı ara.
+  //   01  Ayarlar ve sabitler                 17  Yanıt zinciri
+  //   02  Ortak yardımcılar                   18  Favoriler
+  //   03  Kanal tercihleri ve diller          19  Ayarlar ve sürüm karşılaştırması
+  //   04  Depolama ve temizlik                20  Deneysel reklam engelleme
+  //   05  Sekme liderliği                     21  Güncelleme, tema ve dil seçimi
+  //   06  Kick mesajlarını okuma              22  Kısa rehber
+  //   07  Mesaj kaydı ve tekrar kontrolü      23  Sürüm notları ve tanıtımlar
+  //   08  Anlık çeviri ve taslaklar           24  Tam ekran sohbet ayarları
+  //   09  Sohbet değişikliklerini izleme      25  Kick kullanıcı kartı
+  //   10  Pencere durumu, temalar ve CSS      26  Kontrol paneli ve araç çubukları
+  //   11  Tam ekran sohbet ve sütun modu      27  Kullanıcı tıklamaları ve kartlar
+  //   12  Pop-up sohbet ve sabitli mesajlar   28  Arşiv, arama ve istatistikler
+  //   13  Sohbet modları ve geçişler          29  Arayüz olayları
+  //   14  Ortak pencere ve mesaj öğeleri      30  Hata ayıklama ve yedekleme
+  //   15  Canlı mesaj düğmeleri               31  Tampermonkey menüsü
+  //   16  Kullanıcı geçmişi paneli            32  Başlatma ve zamanlayıcılar
 
   // =====================================================================
-  // 1. AYARLAR
+  // [01] Ayarlar ve sabitler
   // =====================================================================
   const MAX_MSG_PER_USER = 500;     // Bir kullanıcı için saklanacak en fazla mesaj (eklentiyi kullananın kendi hesabı hariç: sınırsız)
   const MAX_USERS = 5000;           // Kanal başına saklanacak en fazla kullanıcı
@@ -83,9 +91,10 @@
   const NICK_SEL = 'button[data-prevent-expand][title], button.font-bold[title]';
 
   // =====================================================================
-  // 2. YARDIMCILAR
+  // [02] Ortak yardımcılar
   // =====================================================================
   const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
   // /batujnax            -> batujnax
   // /popout/batujnax/chat -> batujnax
@@ -116,6 +125,18 @@
     if (text !== undefined) e.textContent = text;
     return e;
   };
+
+  // Aynı metni tekrar yazmak gereksiz childList bildirimleri oluşturur.
+  function setLabel(el, value) {
+    const text = String(value);
+    if (el.textContent !== text) el.textContent = text;
+  }
+
+  function syncSwitch(button, on) {
+    button.classList.toggle('kch-off', !on);
+    button.setAttribute('aria-checked', String(!!on));
+    setLabel(button.querySelector('b'), tr(on ? 'switchOn' : 'switchOff'));
+  }
 
   // Her çağrıda, zaman damgası bir önceki çağrıdan farklı bir güne düştüyse true döner
   const dayChangeDetector = () => {
@@ -187,7 +208,7 @@
   }
 
   // =====================================================================
-  // 3. TERCİHLER (kanal bazlı kapatma, kayıt kapsamı, dil)
+  // [03] Kanal tercihleri ve diller
   // =====================================================================
   const readMap = (key) => {
     try { const v = JSON.parse(GM_getValue(key, '{}')); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; }
@@ -1994,7 +2015,7 @@
   }
 
   // =====================================================================
-  // 4. DEPOLAMA
+  // [04] Depolama ve temizlik
   // =====================================================================
   // slug -> { users: { nickLower: { name, color, msgs: [[zaman, mesaj, yanıtlanan, kickSaati], ...] } }, emotes: { ad: resimAdresi } }
   const storageKey = (slug) => STORAGE_PREFIX + slug;
@@ -2177,7 +2198,7 @@
   }
 
   // =====================================================================
-  // 5. SEKME LİDERLİĞİ
+  // [05] Sekme liderliği
   // =====================================================================
   // Aynı kanal birden fazla sekmede açıksa sadece biri (lider) mesajları kaydeder. Diğerleri sadece paneli gösterir.
   // Böylece iki sekme birbirinin kaydını ezmez ve mesajlar ikiye katlanmaz.
@@ -2234,7 +2255,7 @@
   }
 
   // =====================================================================
-  // 6. SATIR OKUYUCU (Kick DOM'u -> mesaj)
+  // [06] Kick mesajlarını okuma
   // =====================================================================
   // Neyi gördüysek onu kaydederiz. Böylece 7TV'nin gizli bıraktığı emote adı, orijinal + kopya emote
   // gibi çift içerikler iki kez sayılmaz.
@@ -2421,7 +2442,7 @@
   }
 
   // =====================================================================
-  // 7. KAYITÇI (hangi mesaj yeni?)
+  // [07] Mesaj kaydı ve tekrar kontrolü
   // =====================================================================
   // Kick'in sanal listesi satırları yeniden çizer ve yeniden numaralandırır (data-index kayar).
   // Bu yüzden bir mesajı data-index ile ya da DOM düğümüyle değil İÇERİĞİYLE tanırız:
@@ -2429,7 +2450,7 @@
   // hepsi aynı anda taze okunur. Bir içerikten ekranda, daha önce kaydedilenden FAZLA satır varsa
   // sadece o fazlalık yeni mesaj sayılır (aynı kişinin art arda yazdığı aynı mesajlar da böylece korunur).
   const dirtyRows = new Set();      // son gruptan beri değişen satırlar
-  const parsedRows = new WeakMap(); // satır -> { msg, K, seenAt } (değişmeyen satırlar yeniden okunmaz)
+  const parsedRows = new WeakMap(); // satır -> { msg, K, minute, seenAt } (değişmeyen satırlar yeniden okunmaz)
   const lastKey = new WeakMap();    // satır -> { K, name, label } (aynı satırın içeriği sonradan değişirse birleştirmek için)
   const recorded = new Map();       // K -> { n: kaydedilen sayı, entries: [...], t }
   let lastPrune = Date.now();
@@ -2460,8 +2481,7 @@
   // Sadece "sayfaya girdikten sonra" atılan mesajlar kaydedilir:
   //  - Kick saati giriş dakikasından önceyse (açılışta ekrana basılan geçmiş sohbet) kaydedilmez
   //  - Kick saati şimdiden 2 dakikadan eskiyse (yeniden çizilen eski satır) kaydedilmez
-  function isFresh(label, c, seenAt) {
-    const lm = labelMinutes(label);
+  function isFresh(lm, c, seenAt) {
     if (lm < 0) return seenAt - loadStart >= LOAD_PHASE_MS;  // saat okunamadıysa: açılış evresinden sonra görüneni canlı say
     const age = (c.now - lm + 1440) % 1440;                  // mesaj kaç dakika önce atıldı (gece yarısı dahil)
     if (age > FRESH_MAX_AGE_MIN && age < 1440 - FRESH_MAX_AGE_MIN) return false; // çok eski (ileri tarafa 2 dk saat sapması toleransı)
@@ -2601,29 +2621,35 @@
   // Ekrandaki satırları okur (değişmeyenler önbellekten) ve "girişten sonra atılmış" olanları eski -> yeni sıralı döndürür
   function readFreshRows(slug, c) {
     const items = [];
+    const counts = new Map();
+    let sorted = true;
     document.querySelectorAll(ROW_SEL).forEach((row) => {
       let p = parsedRows.get(row);
       if (!p || dirtyRows.has(row)) {
         let msg = null;
         try { msg = parseRow(row); } catch (e) { dbg('okuma-hatasi', { hata: String((e && e.message) || e) }); }
-        p = { msg, seenAt: c.t, K: msg ? [slug, msg.name, msg.timeLabel, msg.text, msg.reply].join('\u0001') : '' };
+        p = { msg, minute: msg ? labelMinutes(msg.timeLabel) : -1, seenAt: c.t, K: msg ? [slug, msg.name, msg.timeLabel, msg.text, msg.reply].join('\u0001') : '' };
         parsedRows.set(row, p);
         if (msg) learnEmotes(slug, msg.emotes);
       }
-      if (p.msg && isFresh(p.msg.timeLabel, c, p.seenAt)) {
-        const idx = parseInt(row.getAttribute('data-index'), 10);
-        items.push({ row, msg: p.msg, K: p.K, idx: isNaN(idx) ? Infinity : idx });
+      if (p.msg && isFresh(p.minute, c, p.seenAt)) {
+        const index = parseInt(row.getAttribute('data-index'), 10);
+        const idx = Number.isNaN(index) ? Infinity : index;
+        if (items.length && idx < items[items.length - 1].idx) sorted = false;
+        items.push({ row, msg: p.msg, K: p.K, idx });
+        // Birleştirme için tüm anahtarların varlığı, kayıt için sıradaki tekrar sayısı gerekir.
+        counts.set(p.K, 0);
       }
     });
     dirtyRows.clear();
-    return items.sort((a, b) => a.idx - b.idx); // eşitlikte DOM sırası korunur
+    if (!sorted) items.sort((a, b) => a.idx - b.idx); // eşitlikte DOM sırası korunur
+    return { items, counts };
   }
 
   // Aynı satırın içeriği az önce değiştiyse (örn. yanıt bilgisi geç geldi) yeni kayıt açmak yerine eskisini günceller.
   // Güncellenen kaydı döndürür, uygun değilse null.
-  function mergeChangedRow(slug, row, msg, domCount, c) {
-    const prev = lastKey.get(row);
-    if (!prev || prev.slug !== slug || prev.K === undefined || prev.name !== msg.name || prev.label !== msg.timeLabel || domCount.get(prev.K)) return null;
+  function mergeChangedRow(slug, prev, msg, counts, c) {
+    if (prev.slug !== slug || prev.K === undefined || prev.name !== msg.name || prev.label !== msg.timeLabel || counts.has(prev.K)) return null;
     const prec = recorded.get(prev.K);
     const old = prec && prec.entries[prec.entries.length - 1];
     if (!old || c.t - old[0] >= 20000) return null;
@@ -2643,16 +2669,15 @@
   }
 
   // Ekranda kaydedilenden fazla olan satırlar yeni mesajdır
-  function recordNewRows(slug, items, domCount, c) {
-    const occurrence = new Map();
+  function recordNewRows(slug, items, counts, c) {
     items.forEach(({ row, msg, K }) => {
-      const n = (occurrence.get(K) || 0) + 1;
-      occurrence.set(K, n);
+      const n = counts.get(K) + 1;
+      counts.set(K, n);
       let rec = recorded.get(K);
       if (!rec) recorded.set(K, (rec = { n: 0, entries: [], t: c.t }));
       if (n > rec.n) {
         const prev = lastKey.get(row);
-        const entry = (prev && prev.K !== K && mergeChangedRow(slug, row, msg, domCount, c)) || recordMessage(slug, msg, n);
+        const entry = (prev && prev.K !== K && mergeChangedRow(slug, prev, msg, counts, c)) || recordMessage(slug, msg, n);
         if (entry) {
           rec.entries.push(entry);
           liveRows.set(row, { slug, sig: liveSig(msg), entry });
@@ -2665,10 +2690,10 @@
   }
 
   // Eski anahtarları arada temizle (Kick saati dakika olduğu için 10 dakikadan eski içerik bir daha taze sayılmaz)
-  function pruneRecorded(domCount, c) {
+  function pruneRecorded(counts, c) {
     if (c.t - lastPrune <= 60000) return;
     lastPrune = c.t;
-    recorded.forEach((rec, K) => { if (c.t - rec.t > 600000 && !domCount.has(K)) recorded.delete(K); });
+    recorded.forEach((rec, K) => { if (c.t - rec.t > 600000 && !counts.has(K)) recorded.delete(K); });
   }
 
   function reconcile() {
@@ -2681,11 +2706,9 @@
       if (!leader) { dirtyRows.clear(); return; }   // lider sekme değilsek kayıt yapma
 
       const c = freshCtx();
-      const items = readFreshRows(slug, c);
-      const domCount = new Map();                   // ekranda her içerikten kaç satır var
-      items.forEach((it) => domCount.set(it.K, (domCount.get(it.K) || 0) + 1));
-      recordNewRows(slug, items, domCount, c);
-      pruneRecorded(domCount, c);
+      const { items, counts } = readFreshRows(slug, c);
+      recordNewRows(slug, items, counts, c);
+      pruneRecorded(counts, c);
       captureErrors.delete(slug);
     } catch (e) {
       captureErrors.add(channelSlug());
@@ -2695,7 +2718,7 @@
   }
 
   // =====================================================================
-  // ANLIK ÇEVİRİ (başka dildeki mesajların altına çeviri satırı)
+  // [08] Anlık çeviri ve taslaklar
   // =====================================================================
   // Mesajın yazı kısmı (emote adları, linkler, @etiketler hariç) Google Translate'in resmi olmayan ucuna gönderilir.
   // Yanıt mesajın dilini de söyler; mesaj zaten seçili dildeyse satır eklenmez. Varsayılan KAPALI (gizlilik).
@@ -2870,9 +2893,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     if (!ctrlEl) return;
     const el = ctrlEl.querySelector('.kch-engstat');
     if (!el) return;
-    if (!transStat) { el.textContent = ''; return; }
+    if (!transStat) { setLabel(el, ''); return; }
     const key = { ok: 'engStatOk', fall: 'engStatFall', fail: 'engStatFail', nokey: 'engStatNoKey', nolang: 'engStatNoLang' }[transStat.k];
-    el.textContent = tr(key, { e: TRANS_ENGN[transStat.e] });
+    setLabel(el, tr(key, { e: TRANS_ENGN[transStat.e] }));
     el.style.color = transStat.k === 'ok' ? 'var(--kch-accent,#53fc18)' : 'var(--kch-warning,#f5a623)';
   }
   function setTransStat(k, e) { transStat = { k, e }; updateEngStat(); }
@@ -3070,6 +3093,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     });
     host.appendChild(btn);
   }
+
+  // ---- Gönderilmemiş mesajın çevirisi ----
   // Taslak yalnızca kullanıcının Çevir komutunda servise gider. Gönderme işlemi yok.
   let draftWin = null, lastDraftLang = '';
   const txEditor = () => document.querySelector(
@@ -3241,10 +3266,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     if (!ctrlEl) return;
     const sw = ctrlEl.querySelector('.kch-sw-trans');
     if (!sw) return;
-    sw.classList.toggle('kch-off', !transOn);
-    sw.setAttribute('aria-checked', transOn ? 'true' : 'false');
+    syncSwitch(sw, transOn);
     sw.disabled = !TRANS_CAN || noChannel();
-    sw.querySelector('b').textContent = tr(transOn ? 'switchOn' : 'switchOff');
     const find = s => ctrlEl.querySelector(s);
     const target = find('.tx-target');
     const autoLabel = tr('txPanel')+' · '+(TRANS_LANGS[lang] || lang);
@@ -3258,8 +3281,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     if (target.value !== code) target.value = code;
     const engine = find('.tx-engine');
     if (engine.value!==transCfg.engine) engine.value = transCfg.engine;
-    find('.kch-qt-custom').textContent = tr('txGuide');
-    find('.kch-qt-eng').textContent = tr('transEngineTip');
+    setLabel(find('.kch-qt-custom'), tr('txGuide'));
+    setLabel(find('.kch-qt-eng'), tr('transEngineTip'));
     find('.tx-reply input').checked = transCfg.replies;
     find('.tx-compose').disabled = !TRANS_CAN;
     const field = find('.tx-words input');
@@ -3267,12 +3290,15 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     const dk = find('.kch-deeplkey');
     dk.style.display = transCfg.engine==='deepl' ? '' : 'none';
     if (document.activeElement!==dk) dk.value = transKey;
-    find('.tx-count').textContent = transCfg.excluded.length || '';
-    find('.tx-word-count').textContent = transSkipRaw.split(/[,;\n]/).filter(w=>w.trim()).length || '';
+    setLabel(find('.tx-count'), transCfg.excluded.length || '');
+    setLabel(find('.tx-word-count'), transSkipRaw.split(/[,;\n]/).filter(w=>w.trim()).length || '');
     ctrlEl.querySelectorAll('.tx-langs input').forEach(el=>{ el.checked = transCfg.excluded.includes(el.value); });
     updateEngStat();
   }
 
+  // =====================================================================
+  // [09] Sohbet değişikliklerini izleme
+  // =====================================================================
   function markRow(node) {
     if (!(node instanceof Element)) return;
     const r = node.closest(ROW_SEL);
@@ -3282,7 +3308,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   function markRowsIn(node) {
     if (!(node instanceof Element)) return;
     markRow(node);
-    node.querySelectorAll(ROW_SEL).forEach((r) => dirtyRows.add(r));
+    if (node.childElementCount) node.querySelectorAll(ROW_SEL).forEach((r) => dirtyRows.add(r));
   }
 
   function startObserver() {
@@ -3306,7 +3332,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       }
       syncActiveTools();
       if (dirtyRows.size) {
-        const rows = Array.from(dirtyRows).filter(r=>transOn || transSig.has(r));
+        const rows = [];
+        for (const row of dirtyRows) if (transOn || transSig.has(row)) rows.push(row);
         reconcile();
         if (rows.length) transSchedule(rows);
       }
@@ -3315,7 +3342,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // =====================================================================
-  // 8. ARAYÜZ TEMELİ (durum, stiller, ortak parçalar)
+  // [10] Pencere durumu, temalar ve CSS
   // =====================================================================
   // Açık pencerelerin durumu
   let panel = null;       // kullanıcı geçmişi paneli
@@ -3351,6 +3378,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   let fsSetEl = null;     // tam ekran chat ayarları penceresi
   let fsChat = null;      // tam ekran sütun chat durumu: { unit, parent, next, container, ro, marked }
 
+  // ---- Tema seçimi ----
   const THEME_KEY = 'kch_theme';
   const THEME_LABELS = {
     dark: 'themeDark', light: 'themeLight', oled: 'themeOled',
@@ -3372,6 +3400,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     }
   }
 
+  // ---- Stil kuralları ----
   const css = `
     /* Koyu temada her kuralın önceki rengi korunur. */
     :root[data-kch-theme="light"] :is(.kch-root,#kch-intro){
@@ -3965,7 +3994,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     return document.body;
   }
 
-  // ---- Tam ekranda sütun chat ----
+  // =====================================================================
+  // [11] Tam ekran sohbet ve sütun modu
+  // =====================================================================
   // Chat, tam ekran yapılan oynatıcı kutusunun dışında olduğu için tam ekranda görünmez.
   // Tam ekrana girince chat'in kendi kabuğu (olduğu gibi, yeniden oluşturulmadan) kutunun sağına taşınır,
   // video yana daralır; çıkınca chat eski yerine konur.
@@ -4071,6 +4102,33 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     return (u.parentElement && u !== document.body && !u.contains(main)) ? u : null;
   }
 
+  // İki tam ekran modunda da aynı açma düğmesini ve kapatma davranışını kullan.
+  function bindFsControls(chat) {
+    const { unit, container } = chat;
+    chat.onClick = (e) => {
+      const b = e.target instanceof Element ? e.target.closest('button') : null;
+      if (!b || !unit.contains(b)) return;
+      if (chat.mode === 'popup' && !chat.autoPinClick &&
+          b.matches('[data-island] > button[data-handle], [data-island] > [data-minimised-row] button')) {
+        chat.pinOpening = !b.matches('[aria-expanded="true"]');
+        chat.restoreIsland = null;
+      }
+      if (b.querySelector('svg[data-ds-icon="CollapseRight"]')) {
+        e.preventDefault();
+        e.stopPropagation();
+        setFsChatHidden(true);
+      }
+    };
+    unit.addEventListener('click', chat.onClick, true);
+    const openBtn = h('button', 'kch-fsopen');
+    openBtn.type = 'button';
+    openBtn.innerHTML = ICON.chat;
+    openBtn.title = tr('fsChatShow');
+    openBtn.onclick = () => setFsChatHidden(false);
+    container.appendChild(openBtn);
+    chat.openBtn = openBtn;
+  }
+
   function enterFsChat(fs) {
     if (fsChat || !fsChatEnabled() || !fs.querySelector('video')) return;
     if (fs.closest('[role="dialog"]')) return; // klip önizlemesi gibi pencerelerde chat taşınmaz
@@ -4088,23 +4146,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     unit.setAttribute('data-kch-unit', '1');
     paintColumn(unit, column);
     fs.appendChild(unit);
-    // Chat'in üstündeki kapatma düğmesi Kick'in durumunu değil sadece tam ekrandaki görünümü değiştirir
-    fsChat.onClick = (e) => {
-      const b = e.target instanceof Element ? e.target.closest('button') : null;
-      if (b && unit.contains(b) && b.querySelector('svg[data-ds-icon="CollapseRight"]')) {
-        e.preventDefault();
-        e.stopPropagation();
-        setFsChatHidden(true);
-      }
-    };
-    unit.addEventListener('click', fsChat.onClick, true);
-    const openBtn = h('button', 'kch-fsopen');
-    openBtn.type = 'button';
-    openBtn.innerHTML = ICON.chat;
-    openBtn.title = tr('fsChatShow');
-    openBtn.onclick = () => setFsChatHidden(false);
-    fs.appendChild(openBtn);
-    fsChat.openBtn = openBtn;
+    bindFsControls(fsChat);
     fsChat.setW = () => {
       fs.style.setProperty('--kch-chat-w', Math.round(unit.getBoundingClientRect().width) + 'px');
       alignColumnSettings();
@@ -4114,10 +4156,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     fsChat.ro.observe(unit);
   }
 
-  // ---- Pop-up chat: videonun üstünde yüzen, cam efektli chat ----
+  // =====================================================================
+  // [12] Pop-up sohbet ve sabitli mesajlar
+  // =====================================================================
   // Boyutu ve köşesi panelden seçilir; kilit açılırsa üstündeki ince şeritten tutulup taşınabilir.
   // Yazı yazma alanı fare üzerine gelmedikçe gizlenir, üstteki bağış şeridi ve alttaki düğme çubuğu gösterilmez.
-  const popClamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const POP_MARGIN = 16, POP_BOTTOM = 80; // alt boşluk oynatıcı kontrol çubuğuna yer bırakır
 
   // Konum / boyut / saydamlık ayarlarını (CSS değişkenleri) tam ekran kutusuna uygular.
@@ -4130,20 +4173,20 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     const maxH = H - POP_MARGIN - POP_BOTTOM;
     let w, hh;
     if (popSet.size === 'custom') {
-      w = popClamp(popSet.cw * W, 240, W - 2 * POP_MARGIN);
-      hh = popClamp(popSet.ch * H, 180, maxH);
+      w = clamp(popSet.cw * W, 240, W - 2 * POP_MARGIN);
+      hh = clamp(popSet.ch * H, 180, maxH);
     } else {
       const sz = POP_SIZES[popSet.size] || POP_SIZES.medium;
-      w = popClamp(sz[0], 200, W - 2 * POP_MARGIN);
-      hh = popClamp(sz[1], 160, maxH);
+      w = clamp(sz[0], 200, W - 2 * POP_MARGIN);
+      hh = clamp(sz[1], 160, maxH);
     }
     const custom = popSet.pos === 'custom';
     const bottomAnchor = !custom && popSet.pos[0] === 'b';
     const rightAnchor = !custom && popSet.pos[1] === 'r';
     let x, y, yIdle;
     if (custom) {
-      x = popClamp(popSet.x * W, 0, W - w);
-      y = yIdle = popClamp(popSet.y * H, 0, H - hh);
+      x = clamp(popSet.x * W, 0, W - w);
+      y = yIdle = clamp(popSet.y * H, 0, H - hh);
     } else {
       x = rightAnchor ? W - w - POP_MARGIN : POP_MARGIN;
       y = bottomAnchor ? H - hh - POP_BOTTOM : POP_MARGIN;
@@ -4160,8 +4203,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     st.setProperty('--kch-ph', Math.round(hh) + 'px');
     st.setProperty('--kch-rx', Math.round(handleRight ? x + w - 24 : x) + 'px');
     st.setProperty('--kch-ry', Math.round(handleBottom ? y + hh - 24 : y) + 'px');
-    st.setProperty('--kch-pa', String(popClamp(popSet.op, 0, 100) / 100));
-    st.setProperty('--kch-pb', popClamp(popSet.blur, 0, 40) + 'px');
+    st.setProperty('--kch-pa', String(clamp(popSet.op, 0, 100) / 100));
+    st.setProperty('--kch-pb', clamp(popSet.blur, 0, 40) + 'px');
     if (popSet.lock) c.removeAttribute('data-kch-unlock'); else c.setAttribute('data-kch-unlock', '1');
     if (popSet.sizeLock) c.removeAttribute('data-kch-resize'); else c.setAttribute('data-kch-resize', '1');
     if (fsChat.resizer) fsChat.resizer.style.cursor = handleRight === handleBottom ? 'nwse-resize' : 'nesw-resize';
@@ -4190,15 +4233,15 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
         const k = fsChat.cur;
         const dx = ev.clientX - start.px, dy = ev.clientY - start.py;
         if (resize) {
-          const w = popClamp(start.w + (k.handleRight ? dx : -dx), 240, k.W - 2 * POP_MARGIN);
-          const hh = popClamp(start.h + (k.handleBottom ? dy : -dy), 180, k.H - POP_MARGIN - POP_BOTTOM);
+          const w = clamp(start.w + (k.handleRight ? dx : -dx), 240, k.W - 2 * POP_MARGIN);
+          const hh = clamp(start.h + (k.handleBottom ? dy : -dy), 180, k.H - POP_MARGIN - POP_BOTTOM);
           popSet.size = 'custom';
           popSet.cw = w / k.W;
           popSet.ch = hh / k.H;
         } else {
           popSet.pos = 'custom';
-          popSet.x = popClamp(start.x + dx, 0, k.W - k.w) / k.W;
-          popSet.y = popClamp(start.y + dy, 0, k.H - k.h) / k.H;
+          popSet.x = clamp(start.x + dx, 0, k.W - k.w) / k.W;
+          popSet.y = clamp(start.y + dy, 0, k.H - k.h) / k.H;
         }
         applyPop();
       };
@@ -4277,7 +4320,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     }
   }
 
-  // Kaydırma çubuğu: tutamacı sürükle ya da çubuğa tıkla
+  // Pop-up sohbeti oynatıcıya taşı ve taşıma / boyutlandırma tutamaçlarını bağla.
   function enterPopChat(fs, unit) {
     fsChat = { mode: 'popup', unit, parent: unit.parentElement, next: unit.nextSibling, container: fs, ro: null, marked: [], onClick: null };
     fsChatHidden = fsEnterHidden || !fsSet.auto;
@@ -4296,26 +4339,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     ['click', 'dblclick'].forEach((t) => resizer.addEventListener(t, (e) => e.stopPropagation()));
     bindPopDrag(resizer, true);
     fs.appendChild(resizer);
-    const openBtn = h('button', 'kch-fsopen');
-    openBtn.type = 'button';
-    openBtn.innerHTML = ICON.chat;
-    openBtn.title = tr('fsChatShow');
-    openBtn.onclick = () => setFsChatHidden(false);
-    fs.appendChild(openBtn);
-    fsChat.onClick = (e) => { // başlık gizlenemese bile Kick'in kapatma düğmesi Kick'in durumunu değiştirmesin
-      const b = e.target instanceof Element ? e.target.closest('button') : null;
-      if (b && !fsChat.autoPinClick && b.matches('[data-island] > button[data-handle], [data-island] > [data-minimised-row] button')) {
-        fsChat.pinOpening = !b.matches('[aria-expanded="true"]');
-        fsChat.restoreIsland = null;
-      }
-      if (b && unit.contains(b) && b.querySelector('svg[data-ds-icon="CollapseRight"]')) {
-        e.preventDefault();
-        e.stopPropagation();
-        setFsChatHidden(true);
-      }
-    };
-    unit.addEventListener('click', fsChat.onClick, true);
-    Object.assign(fsChat, { handle, resizer, openBtn, setW: applyPop, pinSeen: '' });
+    bindFsControls(fsChat);
+    Object.assign(fsChat, { handle, resizer, setW: applyPop, pinSeen: '' });
     fs.setAttribute('data-kch-noanim', '1'); // ilk yerleşimde kayma animasyonu olmasın
     applyPop();
     requestAnimationFrame(() => requestAnimationFrame(() => fs.removeAttribute('data-kch-noanim')));
@@ -4325,6 +4350,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     fsChat.timer = setInterval(popTick, 350);
   }
 
+  // =====================================================================
+  // [13] Sohbet modları ve geçişler
+  // =====================================================================
   // Chat'in tarafını değiştirir. Açıksa eski kenardan ekran dışına kayar, karşı kenardan içeri girer
   // (ekranı dolanıp gelmiş gibi); kapalıysa ya da tam ekranda değilse sadece ayarı değiştirir.
   function changeFsSide(side) {
@@ -4478,7 +4506,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     if (favEl) renderFavs();
   }
 
-  // ---- Pencere ve küçük arayüz parçaları ----
+  // =====================================================================
+  // [14] Ortak pencere ve mesaj öğeleri
+  // =====================================================================
   // Ortak pencere iskeleti: #id, .kch-root ve içerik; tam ekran kutusuna (getHost) eklenir
   function createWindow(id, htmlParts, extraClass) {
     const w = document.createElement('div');
@@ -4584,7 +4614,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     appendRich(parent, text.slice(idx + q.length), emotes, false);
   }
 
-  // ---- Mesaj satırı düğmeleri ----
+  // =====================================================================
+  // [15] Canlı mesaj düğmeleri
+  // =====================================================================
   const LIVE_MODE_KEY = 'kch_live_mode';
   const LIVE_DELAY_MS = 400;
   const LIVE_MODES = ['hover', 'arrow', 'off'];
@@ -4828,7 +4860,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // =====================================================================
-  // 9. KULLANICI PANELİ (nick tıklayınca açılan geçmiş)
+  // [16] Kullanıcı geçmişi paneli
   // =====================================================================
   // Metin dosyası için mesaj listesini gün başlıklı satırlara çevirir.
   // items: [{ ts, who (isteğe bağlı), reply, text }]
@@ -5016,7 +5048,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // =====================================================================
-  // 10. YANIT ZİNCİRİ
+  // [17] Yanıt zinciri
   // =====================================================================
   function splitReply(r) {
     const i = r.indexOf(': ');
@@ -5219,7 +5251,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // =====================================================================
-  // 11. FAVORİLER
+  // [18] Favoriler
   // =====================================================================
   const favIndex = (data, key, ts) => data.favs.findIndex((f) => f.k === key && f.ts === ts);
 
@@ -5383,8 +5415,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     document.addEventListener('pointerdown', onFavsOutsidePointer, true);
   }
 
-  // ---- Dil penceresi (favoriler gibi kontrol penceresinin yerinde açılır; seçince kapanır) ----
-  // ---- Ayarlar penceresi: güncelleme kontrolü, yedekleme, dil, tur, sürüm notları
+  // =====================================================================
+  // [19] Ayarlar ve sürüm karşılaştırması
+  // =====================================================================
   let setEl = null;
   let fromSettingsRet = null; // Ayarlar'dan açılan pencerede geri → Ayarlar (konum burada saklanır)
   function closeSettings() {
@@ -5396,6 +5429,10 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   function onSetOutsidePointer(e) { closeOnOutside(e, setEl, closeSettings, introEl); }
   const vnum = (v) => String(v).split('.').map((x) => parseInt(x, 10) || 0);
   const newerVer = (a, b) => { const x = vnum(a), y = vnum(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+
+  // =====================================================================
+  // [20] Deneysel reklam engelleme
+  // =====================================================================
   // ---- Reklam engelleme (DENEYSEL): oynatıcının ana liste isteğindeki token, Kick'in genel API'sinin verdiği reklamsız
   // (aws:ads-opt-out=true) token ile değiştirilir; sunucu yayına hiç reklam dikmez. Oynatıcı işçisi (Web Worker) kancalanır.
   const ADBLOCK_KEY = 'kch_adblock';
@@ -5654,6 +5691,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     document.addEventListener('pointerdown', onAdOutsidePointer, true);
   }
 
+  // =====================================================================
+  // [21] Güncelleme, tema ve dil seçimi
+  // =====================================================================
   // Kur'a basılınca açılan Tampermonkey sekmesinden bu sekmeye dönülünce sayfa yenilenir (yeni sürüm yüklensin)
   let updArmed = false;
   function armUpdateReload() {
@@ -5773,6 +5813,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     document.addEventListener('pointerdown', onSetOutsidePointer, true);
   }
 
+  // ---- Dil seçimi ----
   function closeLangWindow() {
     if (!langEl) return;
     langEl.remove();
@@ -5813,7 +5854,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     document.addEventListener('pointerdown', onLangOutsidePointer, true);
   }
 
-  // ---- Tur: paneli gezdirip düğmeleri oklarla gösterir (ilk kurulumda bir kez; başlıktaki ? ile tekrar) ----
+  // =====================================================================
+  // [22] Kısa rehber
+  // =====================================================================
   let introSeen = false;
   try { introSeen = !!GM_getValue(INTRO_KEY, false); } catch (e) { /* yoksay */ }
 
@@ -5825,10 +5868,16 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       document.querySelector('video'))?.getBoundingClientRect();
     return box?.width && box.height ? box : { right: innerWidth, bottom: innerHeight };
   }
-  function rememberPlayerButton(btn) {
+  function visibleButtonRect(btn) {
     const r = btn?.getBoundingClientRect();
     if (!r?.width || !r.height || r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight ||
-        btn.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) return false;
+        btn.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) return null;
+    return r;
+  }
+
+  function rememberPlayerButton(btn) {
+    const r = visibleButtonRect(btn);
+    if (!r) return false;
     const box = playerBounds();
     playerButtonOffset = { x: box.right - r.right, y: box.bottom - r.bottom, w: r.width, h: r.height };
     return true;
@@ -5979,7 +6028,6 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     spot.classList.remove('kch-none');
     spot.style.cssText = 'left:' + (r.left - 4) + 'px;top:' + (r.top - 4) + 'px;width:' + (r.width + 8) + 'px;height:' + (r.height + 8) + 'px';
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
     const boxEl = step.win === 'set' ? setEl : (step.win ? bakEl : (step.ctrl ? ctrlEl : null));
     const box = boxEl ? boxEl.getBoundingClientRect() : r; // kutunun kaçınacağı alan
     let side;
@@ -6128,10 +6176,17 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     renderIntro();
   }
 
-  // İlk kurulumda, bir kanal sayfası açılınca tur bir kez gösterilir
+  // =====================================================================
+  // [23] Sürüm notları ve tanıtımlar
+  // =====================================================================
   // Sürüm notları panel logosundan açılır. Her sürümde önemli yenilikleri FEATURE_TIPS listesine ekle.
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.55.7', [
+      'Sohbet kaydı ve panel yenileme sırasında yapılan gereksiz işlemler azaltıldı.',
+    ], [
+      'Reduced repeated work when recording chat and refreshing the panel.',
+    ]],
     ['1.55.6', [
       'Pop-up sohbette raptiyenin üstte bıraktığı boşluk kaldırıldı.',
     ], [
@@ -6772,6 +6827,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     newsEl.style.left = Math.round(Math.max(8, (innerWidth - r.width) / 2)) + 'px';
     newsEl.style.top = Math.round(Math.max(16, (innerHeight - r.height) / 2)) + 'px';
   }
+
+  // ---- Yeni özellik baloncukları ve rozetler ----
   // Tanıtımı geçmek etiketi kaldırmaz. Etiket yalnızca ilgili ayar açıldığında kaybolur.
   function tipState() {
     try { return GM_getValue(TIPS_KEY, {}) || {}; } catch { return {}; }
@@ -6816,18 +6873,22 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     featureBubble = null;
   }
   function syncFeatureBubble() {
+    if (!introSeen || document.hidden || introEl || newsEl || ctrlEl || setEl || fsSetEl) {
+      hideFeatureBubble();
+      return;
+    }
     const state = tipState();
-    const batch = FEATURE_TIPS.filter(item => state.batch?.includes(item.id));
+    if (!state.batch?.length) return hideFeatureBubble();
+    const batch = FEATURE_TIPS.filter(item => state.batch.includes(item.id));
     const pending = batch.filter(item => !state[item.id]);
     const tip = pending[0];
-    if (!introSeen || !tip || document.hidden || introEl || newsEl || ctrlEl || setEl || fsSetEl) {
+    if (!tip) {
       hideFeatureBubble();
       return;
     }
     const button = document.getElementById(playerMode ? PLAYER_BTN_ID : NAV_BTN_ID);
-    const r = button?.getBoundingClientRect();
-    if (!r?.width || !r.height || r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight ||
-        button.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) {
+    const r = visibleButtonRect(button);
+    if (!r) {
       hideFeatureBubble();
       return;
     }
@@ -6907,7 +6968,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     openIntro();
   }
 
-  // ---- Tam ekran chat ayarları penceresi (kontrol penceresinin yerinde açılır) ----
+  // =====================================================================
+  // [24] Tam ekran sohbet ayarları
+  // =====================================================================
   function closeFsSettings() {
     choosingColumn = false;
     if (!fsSetEl) return;
@@ -6938,6 +7001,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     return row;
   }
 
+  // ---- Sütun temaları ve renk paleti ----
   function columnLabel(name) {
     if (name === 'kick') return 'Kick';
     return tr(name === 'custom' ? 'posCustom' : THEME_LABELS[name]);
@@ -7001,8 +7065,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     }
     function point(e) {
       const r = plane.getBoundingClientRect();
-      sat = popClamp((e.clientX - r.left) / r.width, 0, 1);
-      val = popClamp(1 - (e.clientY - r.top) / r.height, 0, 1);
+      sat = clamp((e.clientX - r.left) / r.width, 0, 1);
+      val = clamp(1 - (e.clientY - r.top) / r.height, 0, 1);
       emit(false);
     }
     plane.onpointerdown = e => {
@@ -7021,8 +7085,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       else return;
       e.preventDefault();
       e.stopPropagation();
-      sat = popClamp(sat,0,1);
-      val = popClamp(val,0,1);
+      sat = clamp(sat,0,1);
+      val = clamp(val,0,1);
       emit(true);
     };
     hue.oninput = () => { angle = hue.valueAsNumber; emit(false); };
@@ -7113,6 +7177,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     content.append(palette.box, edit);
   }
 
+  // ---- Ayar satırları ve görünüm seçenekleri ----
   function renderFsSettings() {
     if (!fsSetEl) return;
     const popup = fsSet.mode === 'popup';
@@ -7195,12 +7260,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   function fsSwitchRow(label, on, onToggle) {
     const row = h('div', 'kch-fsrow');
     row.appendChild(h('span', '', label));
-    const sw = h('button', 'kch-switch' + (on ? '' : ' kch-off'));
+    const sw = h('button', 'kch-switch');
     sw.type = 'button';
     sw.setAttribute('role', 'switch');
-    sw.setAttribute('aria-checked', on ? 'true' : 'false');
     sw.innerHTML = '<i class="kch-knob"></i><b></b>';
-    sw.querySelector('b').textContent = tr(on ? 'switchOn' : 'switchOff');
+    syncSwitch(sw, on);
     sw.onclick = onToggle;
     row.appendChild(sw);
     return row;
@@ -7256,9 +7320,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // =====================================================================
-  // 12. KICK KARTINA BAĞLAMA
+  // [25] Kick kullanıcı kartı
   // =====================================================================
-  // ---- Kick'in kendi kartını bulup panele bağlama ----
   // Kartın HTML yapısını bilmeden çalışır: sayfada, tıklanan nick'in adını
   // birebir içeren ve sohbet satırı olmayan metni bulur, ondan yukarı çıkarak
   // kart boyutundaki en büyük kutuyu kart sayar.
@@ -7396,7 +7459,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // =====================================================================
-  // 13. KONTROL PENCERESİ VE DÜĞMELER (aç/kapat, üst çubuk, oynatıcı çubuğu)
+  // [26] Kontrol paneli ve araç çubukları
   // =====================================================================
   const NAV_BTN_ID = 'kch-nav-btn';       // üst çubuktaki düğme
   const PLAYER_BTN_ID = 'kch-player-btn'; // tam ekran / tiyatro modunda oynatıcı çubuğundaki düğme
@@ -7484,7 +7547,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   function refreshLiveModeRow() {
     if (!ctrlEl) return;
     const row = ctrlEl.querySelector('.kch-live-mode');
-    row.querySelector('.kch-valbtn').textContent = tr(LIVE_LABELS[liveMode]);
+    setLabel(row.querySelector('.kch-valbtn'), tr(LIVE_LABELS[liveMode]));
     row.title = liveMode === 'hover' ? tr('liveHover') + ' (' + LIVE_DELAY_MS + ' ms)' : '';
   }
 
@@ -7493,20 +7556,16 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     paintHealth();
     const off = isDisabled();
     const sw = ctrlEl.querySelector('.kch-switch');
-    sw.classList.toggle('kch-off', off);
-    sw.setAttribute('aria-checked', off ? 'false' : 'true');
+    syncSwitch(sw, !off);
     sw.title = tr(off ? 'clickEnable' : 'clickDisable');
-    sw.querySelector('b').textContent = tr(off ? 'switchOff' : 'switchOn');
     const all = recordsEveryone(channelSlug());
     const swAll = ctrlEl.querySelector('.kch-sw-all');
-    swAll.classList.toggle('kch-off', !all);
-    swAll.setAttribute('aria-checked', all ? 'true' : 'false');
+    syncSwitch(swAll, all);
     swAll.title = tr(all ? 'clickDisable' : 'clickEnable');
     refreshLiveModeRow();
     refreshTransPane();
     ctrlEl.querySelectorAll('.kch-segbtn[data-fsmode]').forEach((b) => b.classList.toggle('kch-on', b.dataset.fsmode === fsSet.mode));
-    ctrlEl.querySelector('.kch-fslabel').textContent = tr(fsSet.mode === 'popup' ? 'fsPopSettings' : 'fsColSettings');
-    swAll.querySelector('b').textContent = tr(all ? 'switchOn' : 'switchOff');
+    setLabel(ctrlEl.querySelector('.kch-fslabel'), tr(fsSet.mode === 'popup' ? 'fsPopSettings' : 'fsColSettings'));
   }
 
   function onCtrlOutsidePointer(e) {
@@ -7854,6 +7913,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     let btn = document.getElementById(id);
     if (!btn) btn = createNavBtn(id, inPlayer);
     if (btn.parentElement !== group) group.insertBefore(btn, group.firstChild);
+    return btn;
   }
 
   // Kick'in üst çubuğundaki sağ ikon grubuna aç/kapat düğmesi (popout / tam ekranda üst çubuk yoktur, menü komutu kullanılır)
@@ -7886,13 +7946,13 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       if (btn) btn.remove();
       return;
     }
-    mountButton(PLAYER_BTN_ID, group, true);
-    if (!introEl) rememberPlayerButton(document.getElementById(PLAYER_BTN_ID));
+    const button = mountButton(PLAYER_BTN_ID, group, true);
+    if (!introEl) rememberPlayerButton(button);
     updateNavBtn();
   }
 
   // =====================================================================
-  // 14. OLAYLAR (nick tıklaması, Esc, Kick kartını koruma)
+  // [27] Kullanıcı tıklamaları ve kartlar
   // =====================================================================
   // Kick kendi nick'imizin düğmesini devre dışı bırakır (tıklanamaz). CSS ile düğmeyi pointer-events:none yaptığımız için
   // tıklama altındaki satıra düşer; imleç o düğmenin üstündeyse bunu nick tıklaması sayarız.
@@ -7936,6 +7996,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     }
   }
 
+  // =====================================================================
+  // [28] Arşiv, arama ve istatistikler
+  // =====================================================================
   // Arşiv taramaları yalnızca kullanıcı istediğinde çalışır. Kapalı kanalları
   // load() ile önbelleğe almaz, dinleyici kurmaz ve eski kayıtları değiştirmez.
   const archiveErrors = new Set(), captureErrors = new Set();
@@ -8071,6 +8134,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     return row;
   }
 
+  // ---- Mesajın çevresindeki sohbet ----
   function openAround(slug, key, m, name) {
     if (chainCtx?.source) closeChain(true);
     closeAround();
@@ -8229,6 +8293,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     return trigger;
   }
 
+  // ---- Arşiv araması ----
   function openArchive(stats) {
     closeArchive();
     const win = archiveWin = archiveShell('kch-archive', tr(stats ? 'arStats' : 'arSearch'), closeArchive);
@@ -8336,6 +8401,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     }
   }
 
+  // ---- Depolama istatistikleri ----
   function archiveSize(n) {
     const unit = n >= 1048576 ? 2 : n >= 1024 ? 1 : 0;
     return (n/Math.pow(1024,unit)).toLocaleString(LOCALES[lang],{maximumFractionDigits:1}) + [' B',' KiB',' MiB'][unit];
@@ -8386,6 +8452,10 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     });
     list.append(blocks,table);
   }
+
+  // =====================================================================
+  // [29] Arayüz olayları
+  // =====================================================================
   function bindUiEvents() {
     document.addEventListener('pointerdown', e => {
       if (chainEl && chainEl.contains(e.target)) return;
@@ -8421,7 +8491,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // =====================================================================
-  // 15. MENÜ KOMUTLARI (Tampermonkey menüsü)
+  // [30] Hata ayıklama ve yedekleme
   // =====================================================================
   const UPDATE_URL = 'https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js';
   const scriptVersion = () => (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) || '';
@@ -8457,7 +8527,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       return {
         dataIndex: r.dataset.index, nick: m.name, saat: m.timeLabel,
         metin: m.text.slice(0, 60), yanit: m.reply.slice(0, 60),
-        taze: p && p.msg && liveSig(p.msg) === sig ? isFresh(m.timeLabel, c, p.seenAt) : null,
+        taze: p && p.msg && liveSig(p.msg) === sig ? isFresh(labelMinutes(m.timeLabel), c, p.seenAt) : null,
         kayitKapsaminda: !isDisabled() && (recordsEveryone(slug) || isSelf(key)),
         bellekte: matches(memory), depoda: matches(stored), sig
       };
@@ -8613,6 +8683,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     document.addEventListener('pointerdown', onBakOutsidePointer, true);
   }
 
+  // =====================================================================
+  // [31] Tampermonkey menüsü
+  // =====================================================================
   function registerMenu() {
     GM_registerMenuCommand(tr('menuBackup'), backupAll);
     if (!BACKUP_ONLY) GM_registerMenuCommand(tr('menuRestore'), restoreAll);
@@ -8649,7 +8722,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // =====================================================================
-  // 16. BAŞLATMA
+  // [32] Başlatma ve zamanlayıcılar
   // =====================================================================
   function boot() {
     prepareFeatureTips();
