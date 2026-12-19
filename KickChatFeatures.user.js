@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.52.6
+// @version      1.55.6
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -71,6 +71,7 @@
   const FAVIDX_KEY = 'kch_favidx';      // kanal -> favori mesaj sayısı (favoriler penceresindeki kanal listesi için)
   const VER_KEY = 'kch_lastver';        // güncelleme notları en son hangi sürümde gösterildi
   const INTRO_KEY = 'kch_intro';        // kısa rehber gösterildi mi
+  const TIPS_KEY = 'kch_feature_tips';
   const ALL_KEY = 'kch_all';            // kanal -> true (o kanalda herkesin mesajı kaydedilir; yoksa sadece kendi hesapların)
   const LEADER_KEY = 'kch_leader';      // kanal -> { id, ts, vis } (kayıt yapan sekme)
   const SELF_KEY = 'kch_self';          // eklentiyi kullananın giriş yaptığı Kick hesapları (liste)
@@ -293,7 +294,8 @@
       engStatNoLang: "DeepL bu dili desteklemiyor, Google kullanıldı",
       menuSettings: "Ayarlar",
       tourBSet: "Eklentinin görünümünü ve dilini değiştir, kayıtlarını yönet veya güncellemeleri denetle.",
-      guideTheme: "**Koyu**, **Açık** veya **OLED** seç. Seçimin kaydedilir. Tema yalnızca eklenti panellerini etkiler. Pop-up sohbet kendi görünümünü korur.",
+      guideTheme: "Düz renklerden veya **geçişli temalardan** birini seç. Tercihin kaydedilir. Sütun ve pop-up sohbetin renkleri değişmez.",
+      themeSignature: 'İmza', themeAurora: 'Kutup Işıkları', themeMidnight: 'Gece Yarısı', themeSunset: 'Gün Batımı',
       guideButtons: "Bu satıra tıklayarak üç mod arasında geçiş yapabilirsin.\n\n**Üzerine gelince** mesajın üzerinde kısa süre bekle. **Küçük ok** modunda mesajın solundaki oka tıkla. **Kapalı** modunda düğmeler görünmez.",
       tourAd: "**Reklam Engelleyici:** buradan açıp kapatabilirsin. Açıkken simge yeşil, kapalıyken kırmızı olur.",
       transEngine: "Çeviri motoru",
@@ -369,6 +371,11 @@
       introNext: "İleri",
       introStart: "Başla",
       introSkip: "Geç",
+      tipNew: "YENİ",
+      tipColumnArt: "Sütun chat’e 4 geçişli tema geldi!",
+      tipSkipAll: "Tümünü Geç",
+      tipPalette: "Sütun chat rengini paletten seç veya HEX kodu gir.",
+      tipPanelArt: "Eklenti panelleri için 4 geçişli temayı keşfet!",
       introBack: "Geri",
       tourT3: "Chat Geçmişi'ni Aç/Kapat",
       tourB0: "Sohbette bir **kullanıcı adına** tıkladığında o kişinin kayıtlı mesajlarını Kick kartının altında görebilirsin.\n\nBu rehberde sohbet araçlarını ve ayarlarını tanıyacaksın.",
@@ -379,7 +386,7 @@
       tourB5: "Bu kanalda kaydedilen mesajları **.txt dosyası** olarak indirir.",
       tourB6: "**Geçmiş panelinde** mesajların yanındaki **★** ile favorilediğin mesajlar, **tüm kanallardan** burada toplanır.",
       tourB7: "Bir kullanıcı adı yazıp listeden kişiyi seç. Bu kanalda kaydedilen mesajları açılır.",
-      tourB8: "Sohbeti videonun **sağına** veya **soluna** yerleştir. Sütunun genişliğini ve tam ekrana geçince otomatik açılıp açılmayacağını buradan seçebilirsin.",
+      tourB8: "Sütunun yerini ve genişliğini buradan ayarla. **Chat Teması** yalnızca sütunu değiştirir. **Özel** ile renk seçebilir veya HEX kodu girebilirsin.",
       tourB9: "Listeden eklentinin dilini seç. Kick’in dili değişmez.",
       tourB10: "Bu rehberi tekrar açmak için **Ayarlar** başlığında kapatma düğmesinin yanındaki **?** simgesine tıkla.",
       tourB11: "Sohbeti videonun yanında görmek için **Sütun**, videonun üstünde yüzen bir pencere için **Pop-up** seç.",
@@ -389,6 +396,7 @@
       tourH4: "Diğer kullanıcıların mesajlarını kaydetmek depolamada daha fazla yer kaplar. Ancak yalnızca metin kaydedildiği için çok büyük bir alan tutmaz; çok kalabalık kanallarda zamanla artabilir.",
       fsWidth: "Chat genişliği",
       fsAuto: "Tam ekranda chati otomatik aç",
+      columnTheme: 'Chat Teması',
       fsSide: "Chat yeri",
       fsWDefault: "Varsayılan",
       fsWMax: "Maksimum",
@@ -466,7 +474,8 @@
       engStatNoLang: "DeepL doesn't support this language, Google was used",
       menuSettings: "Settings",
       tourBSet: "Choose a theme and language, manage saved data or check for updates.",
-      guideTheme: "Choose **Dark**, **Light** or **OLED**. Your choice is saved for extension panels. Pop-up chat keeps its own appearance.",
+      guideTheme: "Choose a solid or **gradient theme**. Your choice is saved for extension panels only.",
+      themeSignature: 'Signature', themeAurora: 'Aurora', themeMidnight: 'Midnight', themeSunset: 'Sunset',
       guideButtons: "Hover briefly to show the buttons. Click here to switch to **Small arrow** or turn them off. In arrow mode, click the arrow beside a message to reveal the buttons.",
       tourAd: "**Ad Blocker:** switch it on or off here. The icon is green while it is on and red while it is off.",
       transEngine: "Translation engine",
@@ -542,6 +551,11 @@
       introNext: "Next",
       introStart: "Get started",
       introSkip: "Skip",
+      tipNew: "NEW",
+      tipColumnArt: "4 new gradient themes for column chat!",
+      tipSkipAll: "Skip all",
+      tipPalette: "Pick a column chat color or enter a HEX code.",
+      tipPanelArt: "Explore 4 gradient themes for your panels!",
       introBack: "Back",
       tourT3: "Turn Chat History on/off",
       tourB0: "In Kick chat, **click a nick**: that person's saved messages open under Kick's card. Now a quick tour of the panel.",
@@ -562,6 +576,7 @@
       tourH4: "Saving other users' messages uses more storage. Since only text is saved it doesn't take up a huge amount, but it can add up over time in very busy channels.",
       fsWidth: "Chat width",
       fsAuto: "Open chat automatically in fullscreen",
+      columnTheme: 'Chat theme',
       fsSide: "Chat position",
       fsWDefault: "Default",
       fsWMax: "Maximum",
@@ -639,7 +654,8 @@
       engStatNoLang: "O DeepL não suporta este idioma, o Google foi usado",
       menuSettings: "Configurações",
       tourBSet: "Escolha o tema e o idioma, gerencie os dados ou verifique atualizações.",
-      guideTheme: "Escolha **Escuro**, **Claro** ou **OLED**. A escolha fica salva para os painéis da extensão. O chat pop-up mantém sua aparência.",
+      guideTheme: "Escolha uma cor sólida ou um **degradê**. A escolha fica salva apenas para os painéis da extensão.",
+      themeSignature: 'Assinatura', themeAurora: 'Aurora', themeMidnight: 'Meia-noite', themeSunset: 'Pôr do sol',
       guideButtons: "Passe o mouse brevemente para ver os botões. Clique aqui para desativá-los ou exibi-los ao clicar na seta ao lado da mensagem.",
       tourAd: "**Bloqueador de Anúncios:** ative ou desative aqui. O ícone fica verde quando ativo e vermelho quando desativado.",
       transEngine: "Mecanismo de tradução",
@@ -715,6 +731,11 @@
       introNext: "Avançar",
       introStart: "Começar",
       introSkip: "Pular",
+      tipNew: "NOVO",
+      tipColumnArt: "4 novos temas em degradê para o chat em coluna!",
+      tipSkipAll: "Pular tudo",
+      tipPalette: "Escolha a cor do chat em coluna ou digite um código HEX.",
+      tipPanelArt: "Conheça 4 temas em degradê para os painéis!",
       introBack: "Voltar",
       tourT3: "Ligar/desligar Histórico do chat",
       tourB0: "No chat da Kick, **clique em um nick**: as mensagens salvas dessa pessoa abrem abaixo do cartão da Kick. Agora um tour rápido pelo painel.",
@@ -735,6 +756,7 @@
       tourH4: "Salvar as mensagens de outros usuários usa mais armazenamento. Como só texto é salvo, não ocupa tanto espaço, mas pode crescer com o tempo em canais muito movimentados.",
       fsWidth: "Largura do chat",
       fsAuto: "Abrir o chat automaticamente em tela cheia",
+      columnTheme: 'Tema do chat',
       fsSide: "Posição do chat",
       fsWDefault: "Padrão",
       fsWMax: "Máximo",
@@ -812,7 +834,8 @@
       engStatNoLang: "DeepL unterstützt diese Sprache nicht, Google wurde genutzt",
       menuSettings: "Einstellungen",
       tourBSet: "Wähle Design und Sprache, verwalte Daten oder prüfe auf Updates.",
-      guideTheme: "Wähle **Dunkel**, **Hell** oder **OLED**. Die Auswahl wird für die Erweiterung gespeichert. Der Pop-up-Chat behält sein Aussehen.",
+      guideTheme: "Wähle eine Farbe oder einen **Farbverlauf**. Die Auswahl wird nur für die Erweiterungsfenster gespeichert.",
+      themeSignature: 'Signatur', themeAurora: 'Polarlicht', themeMidnight: 'Mitternacht', themeSunset: 'Sonnenuntergang',
       guideButtons: "Zeige kurz auf die Nachricht. Hier kannst du die Schaltflächen ausschalten oder per Klick auf den kleinen Pfeil neben der Nachricht einblenden.",
       tourAd: "**Werbeblocker:** hier ein- und ausschalten. Das Symbol ist grün, solange er an ist, und rot, solange er aus ist.",
       transEngine: "Übersetzungsdienst",
@@ -888,6 +911,11 @@
       introNext: "Weiter",
       introStart: "Los geht's",
       introSkip: "Überspringen",
+      tipNew: "NEU",
+      tipColumnArt: "4 neue Farbverläufe für den Spaltenchat!",
+      tipSkipAll: "Alle überspringen",
+      tipPalette: "Wähle eine Farbe für den Spaltenchat oder gib einen HEX-Code ein.",
+      tipPanelArt: "Entdecke 4 Farbverläufe für deine Menüs!",
       introBack: "Zurück",
       tourT3: "Chat-Verlauf ein-/ausschalten",
       tourB0: "Klicke im Kick-Chat **auf einen Nick**: Die gespeicherten Nachrichten der Person öffnen sich unter der Kick-Karte. Jetzt eine kurze Tour durch das Fenster.",
@@ -908,6 +936,7 @@
       tourH4: "Das Speichern der Nachrichten anderer Nutzer braucht mehr Speicher. Da nur Text gespeichert wird, ist das nicht riesig, kann sich in sehr belebten Kanälen aber mit der Zeit summieren.",
       fsWidth: "Chat-Breite",
       fsAuto: "Chat im Vollbild automatisch öffnen",
+      columnTheme: 'Chat-Design',
       fsSide: "Chat-Position",
       fsWDefault: "Standard",
       fsWMax: "Maximal",
@@ -985,7 +1014,8 @@
       engStatNoLang: "DeepL ne gère pas cette langue, Google a été utilisé",
       menuSettings: "Réglages",
       tourBSet: "Choisissez le thème et la langue, gérez vos données ou recherchez des mises à jour.",
-      guideTheme: "Choisissez **Sombre**, **Clair** ou **OLED**. Ce choix est enregistré pour les panneaux de l’extension. Le chat flottant garde son apparence.",
+      guideTheme: "Choisissez une couleur unie ou un **dégradé**. Ce choix est enregistré pour les panneaux de l’extension uniquement.",
+      themeSignature: 'Signature', themeAurora: 'Aurore boréale', themeMidnight: 'Minuit', themeSunset: 'Coucher de soleil',
       guideButtons: "Survolez brièvement le message. Cliquez ici pour désactiver les boutons ou les afficher en cliquant sur la flèche à côté du message.",
       tourAd: "**Bloqueur de pubs :** activez-le ou désactivez-le ici. L'icône est verte quand il est actif et rouge quand il est désactivé.",
       transEngine: "Moteur de traduction",
@@ -1061,6 +1091,11 @@
       introNext: "Suivant",
       introStart: "Commencer",
       introSkip: "Passer",
+      tipNew: "NOUVEAU",
+      tipColumnArt: "4 nouveaux dégradés pour le chat en colonne !",
+      tipSkipAll: "Tout passer",
+      tipPalette: "Choisis la couleur du chat en colonne ou saisis un code HEX.",
+      tipPanelArt: "Découvre 4 dégradés pour tes panneaux !",
       introBack: "Retour",
       tourT3: "Activer/désactiver l’historique du chat",
       tourB0: "Dans le chat Kick, **clique sur un pseudo** : ses messages enregistrés s’ouvrent sous la carte Kick. Voici un tour rapide de la fenêtre.",
@@ -1081,6 +1116,7 @@
       tourH4: "Enregistrer les messages des autres utilisateurs utilise plus de stockage. Comme seul le texte est enregistré, cela reste modeste, mais cela peut s’accumuler avec le temps sur les chaînes très actives.",
       fsWidth: "Largeur du chat",
       fsAuto: "Ouvrir le chat automatiquement en plein écran",
+      columnTheme: 'Thème du chat',
       fsSide: "Position du chat",
       fsWDefault: "Par défaut",
       fsWMax: "Maximum",
@@ -1158,7 +1194,8 @@
       engStatNoLang: "DeepL non supporta questa lingua, è stato usato Google",
       menuSettings: "Impostazioni",
       tourBSet: "Scegli tema e lingua, gestisci i dati o cerca aggiornamenti.",
-      guideTheme: "Scegli **Scuro**, **Chiaro** o **OLED**. La scelta viene salvata per i pannelli dell’estensione. La chat pop-up mantiene il suo aspetto.",
+      guideTheme: "Scegli un colore uniforme o una **sfumatura**. La scelta viene salvata solo per i pannelli dell’estensione.",
+      themeSignature: 'Firma', themeAurora: 'Aurora', themeMidnight: 'Mezzanotte', themeSunset: 'Tramonto',
       guideButtons: "Passa brevemente sul messaggio. Qui puoi disattivare i pulsanti o mostrarli facendo clic sulla freccia accanto al messaggio.",
       tourAd: "**Blocco pubblicità:** attivalo o disattivalo qui. L'icona è verde quando è attivo e rossa quando è disattivo.",
       transEngine: "Motore di traduzione",
@@ -1234,6 +1271,11 @@
       introNext: "Avanti",
       introStart: "Inizia",
       introSkip: "Salta",
+      tipNew: "NOVITÀ",
+      tipColumnArt: "4 nuove sfumature per la chat a colonna!",
+      tipSkipAll: "Salta tutto",
+      tipPalette: "Scegli il colore della chat a colonna o inserisci un codice HEX.",
+      tipPanelArt: "Scopri 4 sfumature per i pannelli!",
       introBack: "Indietro",
       tourT3: "Attiva/disattiva Cronologia chat",
       tourB0: "Nella chat di Kick, **clicca su un nick**: i messaggi salvati di quella persona si aprono sotto la scheda di Kick. Ora un breve giro della finestra.",
@@ -1254,6 +1296,7 @@
       tourH4: "Salvare i messaggi degli altri utenti usa più spazio. Poiché viene salvato solo testo, non è enorme, ma nei canali molto affollati può crescere nel tempo.",
       fsWidth: "Larghezza della chat",
       fsAuto: "Apri la chat automaticamente a schermo intero",
+      columnTheme: 'Tema della chat',
       fsSide: "Posizione della chat",
       fsWDefault: "Predefinita",
       fsWMax: "Massima",
@@ -1331,7 +1374,8 @@
       engStatNoLang: "DeepL は この言語に未対応のため Google を使用しました",
       menuSettings: "設定",
       tourBSet: "テーマと言語の変更、データの管理、更新の確認ができます。",
-      guideTheme: "**ダーク**、**ライト**、**OLED**から選べます。選択は保存され、拡張機能のパネルに適用されます。ポップアップチャットの外観は変わりません。",
+      guideTheme: "単色または**グラデーション**を選択できます。設定は拡張機能のパネルにのみ適用され、保存されます。",
+      themeSignature: 'シグネチャー', themeAurora: 'オーロラ', themeMidnight: '真夜中', themeSunset: '夕焼け',
       guideButtons: "メッセージに少しカーソルを合わせるとボタンが表示されます。ここで非表示にするか、横の矢印をクリックして表示する方式に変更できます。",
       tourAd: "**広告ブロッカー:** ここでオン・オフを切り替えます。オンのときはアイコンが緑、オフのときは赤になります。",
       transEngine: "翻訳エンジン",
@@ -1407,6 +1451,11 @@
       introNext: "次へ",
       introStart: "始める",
       introSkip: "スキップ",
+      tipNew: "新着",
+      tipColumnArt: "カラムチャットに4種類のグラデーションが登場！",
+      tipSkipAll: "すべてスキップ",
+      tipPalette: "カラムチャットの色をパレットやHEXコードで指定できます。",
+      tipPanelArt: "パネルのグラデーションテーマを4種類から選べます！",
       introBack: "戻る",
       tourT3: "チャット履歴のオン／オフ",
       tourB0: "Kickのチャットで**ニックネームをクリック**すると、その人の保存済みメッセージがKickのカードの下に開きます。では、パネルを簡単にご案内します。",
@@ -1427,6 +1476,7 @@
       tourH4: "他のユーザーのメッセージも保存すると、その分ストレージを使います。保存されるのはテキストだけなので大きな容量にはなりませんが、非常に活発なチャンネルでは時間とともに増えることがあります。",
       fsWidth: "チャットの幅",
       fsAuto: "全画面で自動的にチャットを開く",
+      columnTheme: 'チャットのテーマ',
       fsSide: "チャットの位置",
       fsWDefault: "デフォルト",
       fsWMax: "最大",
@@ -3302,13 +3352,18 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   let fsChat = null;      // tam ekran sütun chat durumu: { unit, parent, next, container, ro, marked }
 
   const THEME_KEY = 'kch_theme';
-  const THEMES = ['dark', 'light', 'oled'];
-  const THEME_LABELS = { dark: 'themeDark', light: 'themeLight', oled: 'themeOled' };
+  const THEME_LABELS = {
+    dark: 'themeDark', light: 'themeLight', oled: 'themeOled',
+    signature: 'themeSignature', aurora: 'themeAurora', midnight: 'themeMidnight', sunset: 'themeSunset',
+  };
+  const THEMES = Object.keys(THEME_LABELS);
+  const isGradient = name => own(THEME_LABELS, name) && !['dark', 'light', 'oled'].includes(name);
   let theme = 'dark';
 
   function applyTheme(value) {
     theme = THEMES.includes(value) ? value : 'dark';
     document.documentElement.dataset.kchTheme = theme;
+    document.documentElement.toggleAttribute('data-kch-gradient', isGradient(theme));
     document.querySelectorAll('#kch-themes [data-theme-choice]').forEach(updateThemeChoice);
     const label = document.querySelector('#kch-settings .kch-s-theme .kch-valbtn');
     if (label) {
@@ -3338,13 +3393,42 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     #kch-settings .kch-s-theme .kch-valbtn::after{content:"›";font-size:15px;line-height:1}
     #kch-themes{width:260px}
     #kch-themes .kch-setbody{overflow-y:auto;min-height:0}
-    #kch-themes .kch-uitem{padding:9px 10px;border:1px solid var(--kch-line,#3a3a3d);border-radius:6px}
+    #kch-themes .kch-uitem{padding:8px 10px;border:1px solid var(--kch-line,#3a3a3d);border-radius:6px;flex:none}
     #kch-themes .kch-cur{border-color:currentColor;background:var(--kch-selected,#233824)}
     #kch-themes .kch-uitem::before{content:"";width:14px;height:14px;border-radius:50%;background:#18181b;border:1px solid #85858b}
     #kch-themes [data-theme-choice="light"]::before{background:#fff}
     #kch-themes [data-theme-choice="oled"]::before{background:#000}
     #kch-themes .kch-ucount{margin-left:auto}
     #kch-settings .kch-s-theme .kch-valbtn::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--kch-bg,#18181b);border:1px solid currentColor}
+    /* Geçişler yalnızca eklenti pencerelerinde kullanılır. */
+    :root[data-kch-theme="signature"] .kch-root,#kch-themes [data-theme-choice="signature"],[data-kch-column-art="signature"]{
+      --kch-panel-art:radial-gradient(ellipse at 0 0,#42ff001c,transparent 56%),radial-gradient(ellipse at 100% 100%,#ac42ff26,transparent 62%),#121216;
+      --kch-start:#65ff34;--kch-end:#bc5eff;--kch-highlight:#71f74a}
+    :root[data-kch-theme="aurora"] .kch-root,#kch-themes [data-theme-choice="aurora"],[data-kch-column-art="aurora"]{
+      --kch-panel-art:linear-gradient(145deg,#172d29,#151620 50%,#352046);
+      --kch-start:#4cebb5;--kch-end:#bc5eff;--kch-highlight:#71f74a}
+    :root[data-kch-theme="midnight"] .kch-root,#kch-themes [data-theme-choice="midnight"],[data-kch-column-art="midnight"]{
+      --kch-panel-art:linear-gradient(145deg,#102c4b,#101828 50%,#2b1b49);
+      --kch-start:#50baff;--kch-end:#a071ff;--kch-highlight:#84ceff}
+    :root[data-kch-theme="sunset"] .kch-root,#kch-themes [data-theme-choice="sunset"],[data-kch-column-art="sunset"]{
+      --kch-panel-art:linear-gradient(145deg,#421b32,#21151e 51%,#462919);
+      --kch-start:#ff668e;--kch-end:#ffa45b;--kch-highlight:#ffba83}
+    :root[data-kch-gradient] .kch-root{
+      --kch-accent:var(--kch-highlight);--kch-bg:#111117;--kch-surface:#ffffff08;--kch-line:#ffffff1a;--kch-hover:#ffffff14;
+      --kch-raised:#ffffff0f;--kch-muted:#a9a7b5;--kch-secondary:#c6c4cd;
+      --kch-selected:color-mix(in srgb,var(--kch-accent) 12%,transparent)}
+    :root[data-kch-gradient] .kch-root:not(#kch-intro),:root[data-kch-gradient] #kch-intro .kch-tip{
+      background:var(--kch-panel-art);border-radius:12px;border-color:#ffffff21}
+    :root[data-kch-gradient] .kch-root .kch-head{
+      background:linear-gradient(90deg,color-mix(in srgb,var(--kch-start) 48%,transparent),transparent,color-mix(in srgb,var(--kch-end) 60%,transparent)) center bottom / calc(100% - 20px) 1px no-repeat}
+    :root[data-kch-gradient] .kch-root .kch-menu-btn{border-radius:8px}
+    :root[data-kch-gradient] .kch-root .kch-menu-btn:focus-visible{outline:1px solid var(--kch-accent);outline-offset:-1px}
+    :root[data-kch-gradient] .kch-root :is(.kch-qtip,.ka-form select){--kch-surface:#20202a;--kch-raised:#30303a}
+    :root[data-kch-gradient] .kch-root svg[stroke="#53fc18"]{stroke:var(--kch-accent)}
+    :root[data-kch-gradient] .kch-root .kch-valbtn{background:#080a1055}
+    :root[data-kch-gradient] #kch-settings .kch-s-theme .kch-valbtn::before,
+    #kch-themes .kch-gradient-choice::before{
+      background:linear-gradient(135deg,var(--kch-start),var(--kch-end));border:0}
     .kch-adhud{position:fixed;z-index:2147483646;pointer-events:none;max-width:min(60vw,420px);padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.38);color:rgba(255,255,255,.88);font:600 11px/1.35 system-ui,sans-serif;text-align:right;white-space:pre-line;text-shadow:0 1px 2px rgba(0,0,0,.8)}
     .kch-adhud.kch-hot{background:rgba(255,160,0,.5);color:#fff}
     /* Kapalı ok tek başına 14px yer kaplar. Gecikmeli modda boşluk sadece açılınca eklenir. */
@@ -3377,6 +3461,59 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     #kch-chain{width:300px;max-height:340px}
     /* Şeffaf sohbet sütununun arkasında oynatıcının siyahı yerine Kick'in sayfa zemini görünsün. */
     [data-kch-fs] > [data-kch-unit]{background-color:var(--color-surface-bg-lowest,#090b0f);--kch-column-radius:18px 0 0 18px}
+    [data-kch-unit][data-kch-tone]{
+      --color-surface-bg-lowest:var(--kch-column-bg);
+      --color-surface-bg-default:color-mix(in srgb,var(--kch-column-bg),var(--color-surface-fg-default) 6%);
+      --color-surface-bg-highest:color-mix(in srgb,var(--kch-column-bg),var(--color-surface-fg-default) 11%);
+      --color-surface-bg-overlay:var(--color-surface-bg-highest);
+      --color-surface-bg-overlay-highest:var(--color-surface-bg-default);
+      --color-surface-fg-subtle:var(--color-surface-fg-default);
+      --color-surface-fg-nontext:var(--color-surface-fg-default);
+    }
+    [data-kch-unit][data-kch-tone="dark"]{
+      --kch-ink:#fff;--color-surface-fg-default:var(--kch-ink);--color-surface-bg-sunken:#0003;
+      --kch-footer-bg:color-mix(in srgb,var(--kch-column-bg),black 22%);
+      --kch-input-bg:color-mix(in srgb,var(--kch-column-bg),black 44%)}
+    [data-kch-unit][data-kch-tone="light"]{
+      --kch-ink:#000;--color-surface-fg-default:var(--kch-ink);--color-surface-bg-sunken:#0000000d;--color-surface-fg-brand:#146631;color-scheme:light;
+      --kch-footer-bg:color-mix(in srgb,var(--kch-column-bg),black 9%);
+      --kch-input-bg:color-mix(in srgb,var(--kch-column-bg),white 55%)}
+    [data-kch-tone] #channel-chatroom{background-color:var(--kch-column-bg)}
+    [data-kch-unit][data-kch-column-art],[data-kch-unit][data-kch-column-art] #channel-chatroom{
+      background:var(--kch-panel-art)!important}
+    #kch-fsset .kch-swatch[data-kch-column-art]{background:linear-gradient(135deg,var(--kch-start),var(--kch-end));border:0}
+    #kch-fsset .kch-column-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    #kch-fsset .kch-column-grid .kch-column-choice{gap:6px;padding:7px 8px;white-space:normal;text-align:left;overflow-wrap:anywhere}
+    #kch-fsset .kch-menu:has(.kch-color-chip[aria-expanded=true]) .kch-column-grid{display:none}
+    /* Kick, sohbet başlığı ve sıralama kartı için ayrı yüzeyler kullanıyor. */
+    [data-kch-tone] #channel-chatroom [data-island]{
+      background-color:var(--color-surface-bg-default)!important;color:var(--color-surface-fg-default)!important}
+    [data-kch-tone] #channel-chatroom [data-island] [data-leaderboard]{
+      background-color:var(--color-surface-bg-highest)!important;
+      color:var(--color-surface-fg-default)!important}
+    [data-kch-tone] #channel-chatroom [data-island] :is([data-header],[data-header] h2,[data-header] button,[data-leaderboard] [data-toggle]){
+      color:var(--kch-ink)!important}
+    [data-kch-tone="light"] #channel-chatroom [data-leaderboard] [data-toggle] :is(span,svg){color:var(--kch-ink)!important}
+    [data-kch-tone] #channel-chatroom,[data-kch-tone] #chatroom-messages,[data-kch-tone] #chatroom-footer,
+    [data-kch-tone] #chatroom-messages [data-index] .max-w-full ~ span:not([style*="color"]),
+    [data-kch-tone] #chatroom-footer [contenteditable],[data-kch-tone] .kch-live-tools>button:not(.kch-on),
+    [data-kch-tone] .kch-live-arrow,[data-kch-tone] .tx-render{color:var(--color-surface-fg-default)}
+    [data-kch-tone="light"] #chatroom-messages button[title][style*="color"]{filter:brightness(.55)}
+    /* Emote satırı ve yazı kutusu, açık ve doygun zeminlerde de ayrı görünsün. */
+    [data-kch-tone] #channel-chatroom #chatroom-footer{
+      background-color:var(--kch-footer-bg)!important;
+      box-shadow:inset 0 1px color-mix(in srgb,var(--kch-ink) 22%,transparent)}
+    [data-kch-tone] #chatroom-footer #chat-input-wrapper{
+      background-color:var(--kch-input-bg)!important;color:var(--kch-ink)!important;
+      outline:1px solid color-mix(in srgb,var(--kch-ink) 42%,transparent)}
+    [data-kch-tone] #chatroom-footer #chat-input-wrapper:focus-within{outline:2px solid var(--kch-ink)}
+    [data-kch-tone] #chatroom-footer #chat-input-wrapper :is(.editor-input,.editor-paragraph,button,.editor-input ~ .pointer-events-none),
+    [data-kch-tone] #chatroom-footer :is(#kch-draft-trigger,button.bg-transparent,button:not([id]) > svg,span.text-xs,.text-white:not(#send-message-button,#send-message-button *)){
+      color:var(--kch-ink)!important;caret-color:var(--kch-ink)}
+    [data-kch-tone] #chatroom-footer #chat-input-wrapper .editor-input ~ .pointer-events-none{opacity:.82}
+    [data-kch-tone] #chatroom-footer svg[fill="#A8ADB3" i]{fill:var(--kch-ink)}
+    [data-kch-tone="light"] #chatroom-footer button:not(#send-message-button):not([data-variant="solid"]) :is(span,svg){
+      color:var(--kch-ink)!important}
     [data-kch-fs][data-kch-side="left"] > [data-kch-unit]{--kch-column-radius:0 18px 18px 0}
     [data-kch-fs] > [data-kch-unit],[data-kch-fs] > [data-kch-unit] #channel-chatroom{border-radius:var(--kch-column-radius)}
     [data-kch-fs] > [data-kch-unit].header-space{padding-top:0!important}
@@ -3412,7 +3549,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       background:rgba(18,18,22,var(--kch-pa,.45));-webkit-backdrop-filter:blur(var(--kch-pb,14px)) saturate(1.5);backdrop-filter:blur(var(--kch-pb,14px)) saturate(1.5);
       border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);
       transform:none;transition:opacity .22s ease,transform .22s ease,left .3s ease,top .3s ease,width .3s ease,height .3s ease,visibility 0s}
-    [data-kch-pop] > [data-kch-popunit] div:not([role="dialog"]):not([role="dialog"] *):not([class*="calc(100%+8px)"]):not([class*="calc(100%+8px)"] *):not([id$="-panel"]):not([id$="-panel"] *):not([data-testid="pinned-message-modal"]):not([data-testid="pinned-message-modal"] *):not(.z-absolute.overflow-hidden):not(.z-absolute.overflow-hidden *){background-color:transparent!important;background-image:none!important}
+    [data-kch-pop] > [data-kch-popunit] div:not([role="dialog"]):not([role="dialog"] *):not([class*="calc(100%+8px)"]):not([class*="calc(100%+8px)"] *):not([id$="-panel"]):not([id$="-panel"] *):not([data-testid="pinned-message-modal"]):not([data-testid="pinned-message-modal"] *):not([data-activities] *):not([data-detail],[data-detail] *):not(.z-absolute.overflow-hidden):not(.z-absolute.overflow-hidden *){background-color:transparent!important;background-image:none!important}
     [data-kch-pop] > [data-kch-popunit] #chat-expandable-panels-outlet *,[data-kch-pop] > [data-kch-popunit] [data-testid="pinned-message-modal"] *{text-shadow:none}
     [data-kch-pop] > [data-kch-popunit] #channel-chatroom > div{width:100%!important;max-width:100%!important;min-width:0!important}
     [data-kch-pop] > [data-kch-popunit] #chatroom-messages{scrollbar-width:thin!important;scrollbar-color:rgba(255,255,255,.35) transparent!important}
@@ -3427,6 +3564,24 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     [data-kch-popunit] #channel-chatroom [data-island] > [data-display]:has(button[data-toggle] svg[data-ds-icon^="ResultHexagon"]),
     [data-kch-popunit] #channel-chatroom div:has(> button[aria-label="Expand leaderboard"]):not(:has(#chatroom-messages,#chatroom-footer)){display:none!important}
     [data-kch-popunit] #channel-chatroom [data-island]:has(> [data-header]){margin-top:0!important;padding-block:0!important}
+    /* Küçültülmüş etkinlik sayacı tek başına tüm satırı kaplamasın. */
+    [data-kch-popunit] #channel-chatroom [data-island]:has(> [data-minimised-row]):has(> button[data-handle][aria-expanded="false"]):not(:has([data-detail],[data-activities],[data-alert],[data-waiting],[data-expanded])){
+      position:absolute!important;inset:0 8px auto auto!important;z-index:5;
+      width:fit-content!important;margin:0!important;grid-template-columns:auto!important;
+      grid-template-rows:auto!important;gap:0!important;padding:0!important;min-height:0!important}
+    [data-kch-popunit] #channel-chatroom [data-island]:has(> [data-minimised-row] button) > button[data-handle][data-minimised][aria-expanded="false"]{display:none!important}
+    /* Kick'in düğmesini ve erişilebilir adını koru, yalnızca sayaç etiketini değiştir. */
+    @supports (mask-image:linear-gradient(black,black)){
+      [data-kch-popunit] #channel-chatroom [data-island] > [data-minimised-row] > button:has(> [data-slot="button-label"]){
+        width:30px;height:30px;min-width:30px;padding:0;display:inline-grid;place-items:center;border-radius:50%}
+      [data-kch-popunit] #channel-chatroom [data-island] > [data-minimised-row] > button > [data-slot="button-label"]{
+        display:block;width:17px;height:17px;font-size:0!important;overflow:hidden;background:currentColor;
+        mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='rotate(45 12 12)' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12M8 3v6l-3 4v2h14v-2l-3-4V3M12 15v7'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+    }
+    [data-kch-popunit] #channel-chatroom [data-island] > [data-activities]:has([data-activity="pinned_message"]){
+      max-height:50vh;overflow-y:auto;padding-block:4px}
+    [data-kch-popunit] #channel-chatroom [data-island] > [data-activities] div:has(> [data-activity="pinned_message"]){
+      background:var(--color-surface-bg-highest,#23262b)!important;text-shadow:none}
     /* Gönder artık yazı alanıyla aynı satırda. Yalnızca ayrı alt araç satırını gizle. */
     [data-kch-popunit] #chatroom-footer div:has(> div > :is([data-testid="channel-points-button"],#send-message-button)):not(:has(#chat-input-wrapper,[contenteditable],textarea)){display:none!important}
     [data-kch-pop] > [data-kch-popunit] #channel-chatroom div.absolute.bottom-2{z-index:5}
@@ -3507,6 +3662,28 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     .kch-root .kch-fbody .kch-list{flex:1;min-width:0}
     #kch-langs{width:220px}
     #kch-fsset{width:340px}
+    #kch-fsset .kch-column-choice{display:flex;align-items:center;gap:9px;min-height:34px;flex:none}
+    #kch-fsset .kch-column-choice[aria-pressed="true"]{border-color:var(--kch-accent,#53fc18)}
+    #kch-fsset .kch-column-choice .kch-mark{margin-left:auto;color:var(--kch-accent,#53fc18)}
+    #kch-fsset .kch-swatch{display:inline-block;vertical-align:middle;width:15px;height:15px;border:1px solid #85858b;border-radius:50%;flex:none}
+    #kch-fsset .kch-column-open .kch-valbtn{display:flex;align-items:center;gap:6px}
+    #kch-fsset .kch-column-open .kch-valbtn::after{content:"›"}
+    #kch-fsset .kch-color-edit{display:flex;align-items:center;gap:8px;padding:4px 0}
+    #kch-fsset .kch-color-edit input{height:32px;min-width:0;border-radius:5px;border:1px solid var(--kch-line,#47474d);background:var(--kch-field,#101013);color:var(--kch-text,#efeff1)}
+    #kch-fsset .kch-color-chip{width:46px;height:32px;border:1px solid #85858b;box-shadow:inset 0 0 0 2px var(--kch-bg,#18181b)}
+    #kch-fsset .kch-color-chip[aria-expanded=true]{outline:2px solid var(--kch-accent,#53fc18);outline-offset:1px}
+    #kch-fsset .kch-menu:has(.kch-color-chip[aria-expanded=true]) .kch-column-choice{display:none}
+    #kch-fsset .kch-color-plane{position:relative;height:148px;border-radius:6px;cursor:crosshair;touch-action:none;user-select:none;
+      background:linear-gradient(transparent,#000),linear-gradient(to right,#fff,transparent),hsl(var(--hue) 100% 50%)}
+    #kch-fsset .kch-color-plane i{position:absolute;width:14px;height:14px;box-sizing:border-box;transform:translate(-50%,-50%);pointer-events:none;
+      border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #0009,0 1px 4px #0009}
+    #kch-fsset .kch-palette{flex:none;padding:6px 6px 0}
+    #kch-fsset .kch-hue{appearance:none;display:block;width:100%;height:14px;margin:14px 0 6px;border-radius:10px;cursor:pointer;
+      background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+    #kch-fsset .kch-hue::-moz-range-thumb{width:12px;height:16px;background:transparent;border:2px solid white;border-radius:5px;box-shadow:0 0 2px black}
+    #kch-fsset .kch-hue::-webkit-slider-thumb{appearance:none;width:14px;height:20px;background:transparent;border:2px solid white;border-radius:5px;box-shadow:0 0 2px black}
+    #kch-fsset .kch-color-edit input[type=text]{width:100px;padding:0 8px;font:13px monospace}
+    #kch-fsset .kch-color-edit input[aria-invalid=true]{border-color:var(--kch-danger,#ff6b6b)}
     #kch-backup{width:300px}
     @keyframes kch-dim-in{from{opacity:0}to{opacity:1}}
     #kch-news{width:460px;height:min(620px,calc(100vh - 32px))}
@@ -3679,6 +3856,25 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     #kch-chain .kch-cnick{font-weight:700}
     #kch-chain .kch-missing .kch-ctext{opacity:.6;font-style:italic}
     #kch-ctrl{width:350px}
+    .kch-root .kch-new{display:inline-block;flex:none;font-size:10px;font-weight:750;line-height:16px;padding:0 6px;
+      border-radius:5px;color:var(--kch-accent,#53fc18);background:color-mix(in srgb,currentColor 12%,transparent)}
+    .kch-root .kch-menu-btn .kch-new{margin-right:auto}
+
+    #kch-feature{flex-direction:row;align-items:center;gap:9px;padding:6px 9px;overflow:visible;
+      width:max-content;max-width:min(430px,100vw - 20px);border-radius:10px;font-size:13px;line-height:1.35}
+    #kch-feature::after{content:"";position:absolute;top:var(--tip-y);right:-6px;width:11px;height:11px;
+      transform:translateY(-50%) rotate(45deg);background:var(--kch-bg,#18181b);border:inherit;border-left:0;border-bottom:0}
+    #kch-feature[data-side="right"]::after{right:auto;left:-6px;transform:translateY(-50%) rotate(225deg)}
+    #kch-feature{cursor:pointer;flex-wrap:wrap;gap:6px 10px}
+    #kch-feature .kch-tip-count{font-size:12px;font-variant-numeric:tabular-nums;color:var(--kch-secondary,#d4d4db)}
+    #kch-feature .kch-tip-actions{display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap}
+    #kch-feature .kch-tip-skip.kch-tip-all{color:inherit;background:transparent}
+    #kch-feature .kch-tip-open span:last-child{min-width:0;overflow-wrap:anywhere}
+    #kch-feature .kch-tip-open{display:flex;gap:9px;align-items:center;color:inherit;background:transparent;font:inherit;text-align:left;white-space:normal;cursor:pointer;min-width:0}
+    #kch-feature .kch-tip-open:focus-visible{outline:2px solid var(--kch-accent,#53fc18)}
+    #kch-feature .kch-tip-skip{flex:none;padding:4px 8px;font:inherit;font-weight:600;cursor:pointer;border-radius:6px;
+      color:var(--kch-accent,#53fc18);background:color-mix(in srgb,currentColor 11%,transparent)}
+    #kch-feature .kch-tip-skip:hover{box-shadow:inset 0 0 0 1px currentColor}
     .kch-root .kch-menu{display:flex;flex-direction:column;gap:6px;padding:10px;overflow-y:auto;min-height:0}
     .kch-root .kch-menu-btn{justify-content:space-between;gap:8px;width:100%;padding:8px 10px;font-size:13px;color:var(--kch-text,#efeff1);background:var(--kch-surface,#232326);border:1px solid var(--kch-line,#3a3a3d);border-radius:6px}
     .kch-root .kch-menu-btn:hover{background:var(--kch-hover,#2d2d31)}
@@ -3775,6 +3971,44 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // video yana daralır; çıkınca chat eski yerine konur.
   // Ayarlar: mode (şimdilik sadece 'column'), width, auto (tam ekrana girince chat açık mı), side
   const FSSET_KEY = 'kch_fsset';
+  const COLUMN_KEY = 'kch_column_theme';
+  const COLUMN_COLORS = { kick: 'var(--color-surface-bg-lowest,#090b0f)', oled: '#000000', light: '#ffffff',
+    signature: '#121216', aurora: '#151620', midnight: '#101828', sunset: '#21151e', custom: null };
+  const validHex = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+  const validColumn = v => !!v && typeof v.name === 'string' && (v.name === 'dark' || own(COLUMN_COLORS, v.name)) && validHex(v.custom);
+  // Kaldırılan Koyu yerine Kick'i kullan, kayıtlı özel rengi koru.
+  const normalizeColumn = v => v.name === 'dark' ? { name: 'kick', custom: v.custom } : v;
+  const savedColumn = GM_getValue(COLUMN_KEY, null);
+  let column = validColumn(savedColumn) ? normalizeColumn(savedColumn) : { name: 'kick', custom: '#233047' };
+  let choosingColumn = false;
+
+  function paintColumn(unit, choice) {
+    if (isGradient(choice.name)) unit.dataset.kchColumnArt = choice.name;
+    else delete unit.dataset.kchColumnArt;
+    if (choice.name === 'kick') {
+      unit.removeAttribute('data-kch-tone');
+      unit.style.removeProperty('--kch-column-bg');
+      return;
+    }
+    const bg = COLUMN_COLORS[choice.name] || choice.custom;
+    // Beyaz ve siyah metinden kontrastı yüksek olanı seç.
+    const [r,g,b] = bg.slice(1).match(/../g).map(pair => {
+      const c = parseInt(pair, 16) / 255;
+      return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+    });
+    unit.style.setProperty('--kch-column-bg', bg);
+    unit.dataset.kchTone = .2126*r + .7152*g + .0722*b > .179 ? 'light' : 'dark';
+  }
+
+  function selectColumn(choice, remote = false) {
+    if (!validColumn(choice)) return;
+    choice = normalizeColumn(choice);
+    if (column.name === choice.name && column.custom === choice.custom) return;
+    column = { name: choice.name, custom: choice.custom };
+    if (fsChat?.mode === 'column') paintColumn(fsChat.unit, column);
+    if (!remote) GM_setValue(COLUMN_KEY, column);
+    else if (fsSetEl && fsSet.mode === 'column') renderFsSettings();
+  }
   const FS_WIDTHS = { default: 0, narrow: 280, wide: 400, max: 520 }; // px; 0: Kick'in kendi genişliği
   const FS_SIDES = ['right', 'left'];
   const fsSet = { mode: 'column', width: 'default', auto: true, side: 'right' };
@@ -3852,6 +4086,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     // Kick bu kutunun class'ını yeniden yazabildiği için işaretler class değil data- özniteliği
     fs.setAttribute('data-kch-fs', fsChatHidden ? 'off' : '1');
     unit.setAttribute('data-kch-unit', '1');
+    paintColumn(unit, column);
     fs.appendChild(unit);
     // Chat'in üstündeki kapatma düğmesi Kick'in durumunu değil sadece tam ekrandaki görünümü değiştirir
     fsChat.onClick = (e) => {
@@ -3981,6 +4216,39 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     });
   }
 
+  // Kick'in yeni etkinlik kutusu. Sayaç tek başına sabitli mesaj anlamına gelmez.
+  function syncPopPin(chat) {
+    const island = chat.unit.querySelector('#channel-chatroom [data-island]');
+    if (!island || !island.querySelector(':scope > button[data-handle]')) {
+      chat.restoreIsland = null;
+      chat.islandPin = null;
+      chat.pinOpening = false;
+      return;
+    }
+    if (island.matches('[data-off],[data-away]') || island.querySelector(':scope > [data-detail]')) return;
+    const list = island.querySelector(':scope > [data-activities]');
+    const handle = island.querySelector(':scope > button[data-handle][aria-expanded="true"]');
+    if (!list || !handle || handle.disabled) return;
+    const pin = list.querySelector('button[data-activity="pinned_message"]');
+    if (!pin || list.querySelector('[data-activity]:not([data-activity="pinned_message"])')) {
+      chat.pinOpening = false;
+      chat.restoreIsland = null;
+      return;
+    }
+    const key = pin.parentElement.querySelector('p')?.textContent.trim();
+    if (!key) return;
+    const manual = chat.pinOpening;
+    chat.pinOpening = false;
+    if (manual || key === chat.islandPin) {
+      chat.islandPin = key;
+      return;
+    }
+    chat.islandPin = key;
+    chat.restoreIsland = island;
+    chat.autoPinClick = true;
+    try { handle.click(); } finally { chat.autoPinClick = false; }
+  }
+
   // Sabitlenmiş mesajı (yeni ise) Kick'in kendi "gizle" düğmesiyle kapatır
   function popTick() {
     if (!fsChat || fsChat.mode !== 'popup') return;
@@ -3993,6 +4261,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
         if (!seen.has(key)) { seen.add(key); ab.click(); }
       }
     } catch (err) { /* yoksay */ }
+    syncPopPin(fsChat);
     let modal = null;
     try { modal = fsChat.unit.querySelector('[data-testid="pinned-message-modal"]'); } catch (err) { /* yoksay */ }
     if (modal) {
@@ -4035,6 +4304,10 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     fs.appendChild(openBtn);
     fsChat.onClick = (e) => { // başlık gizlenemese bile Kick'in kapatma düğmesi Kick'in durumunu değiştirmesin
       const b = e.target instanceof Element ? e.target.closest('button') : null;
+      if (b && !fsChat.autoPinClick && b.matches('[data-island] > button[data-handle], [data-island] > [data-minimised-row] button')) {
+        fsChat.pinOpening = !b.matches('[aria-expanded="true"]');
+        fsChat.restoreIsland = null;
+      }
       if (b && unit.contains(b) && b.querySelector('svg[data-ds-icon="CollapseRight"]')) {
         e.preventDefault();
         e.stopPropagation();
@@ -4090,6 +4363,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     const { unit, parent, next, container, ro, marked, onClick, openBtn, handle, resizer, timer } = fsChat;
     clearTimeout(fsChat.animTimer);
     const pinAutoHid = fsChat.pinAutoHid;
+    const restoreIsland = fsChat.restoreIsland;
     fsChat = null;
     if (ro) ro.disconnect();
     ['data-kch-anim', 'data-kch-slide', 'data-kch-notrans'].forEach((a) => container.removeAttribute(a));
@@ -4108,10 +4382,14 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     container.removeAttribute('data-kch-dragging');
     ['--kch-chat-w', '--kch-fs-w', '--kch-px', '--kch-py', '--kch-pw', '--kch-ph', '--kch-pa', '--kch-pb', '--kch-pyi', '--kch-rx', '--kch-ry'].forEach((v) => container.style.removeProperty(v));
     container.removeAttribute('data-kch-side');
+    if (unit.hasAttribute('data-kch-unit')) paintColumn(unit, { name: 'kick' });
     unit.removeAttribute('data-kch-unit');
     unit.removeAttribute('data-kch-popunit');
     if (parent.isConnected) parent.insertBefore(unit, next && next.parentNode === parent ? next : null);
     else unit.remove();
+    if (restoreIsland && unit.isConnected && unit.contains(restoreIsland)) {
+      restoreIsland.querySelector(':scope > button[data-handle][data-minimised][aria-expanded="false"]')?.click();
+    }
     if (pinRestore) { // pop-up'ta gizlediğimiz sabitli mesajı normal chat'e dönerken geri aç
       setTimeout(() => {
         try {
@@ -5399,6 +5677,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   function openThemeWindow(rect, up) {
+    saveTip('gradient', 'opened');
     setEl = createWindow('kch-themes', [
       '<div class="kch-head"><button class="kch-x kch-back" data-i18n-title="back">', ICON.back, '</button>',
       '<span class="kch-title kch-plain" data-i18n="theme"></span>',
@@ -5416,6 +5695,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       const button = h('button', 'kch-uitem');
       button.type = 'button';
       button.dataset.themeChoice = value;
+      if (isGradient(value)) button.classList.add('kch-gradient-choice');
       const label = h('span', '', tr(THEME_LABELS[value]));
       label.dataset.i18n = THEME_LABELS[value];
       const mark = h('span', 'kch-ucount');
@@ -5469,6 +5749,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     setEl.querySelector('.kch-s-debug').onclick = downloadDebug;
     setEl.querySelector('.kch-s-lang').onclick = from(openLangWindow);
     setEl.querySelector('.kch-s-theme').onclick = from(openThemeWindow);
+    addNewBadge(setEl.querySelector('.kch-s-theme'), 'gradient');
     setEl.querySelector('.kch-s-tour').onclick = () => { closeSettings(); openIntro(); };
     const ub = setEl.querySelector('.kch-s-upd');
     if (ub) {
@@ -5536,8 +5817,49 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   let introSeen = false;
   try { introSeen = !!GM_getValue(INTRO_KEY, false); } catch (e) { /* yoksay */ }
 
-  const tourBtn = () => document.getElementById(playerMode ? PLAYER_BTN_ID : NAV_BTN_ID) ||
-    document.getElementById(playerMode ? NAV_BTN_ID : PLAYER_BTN_ID);
+  const inPlayerLayout = () => !!(document.fullscreenElement || document.webkitFullscreenElement ||
+    document.querySelector('[data-theatre="true"]'));
+  let playerButtonOffset = null;
+  function playerBounds() {
+    const box = (document.getElementById('injected-embedded-channel-player-video') ||
+      document.querySelector('video'))?.getBoundingClientRect();
+    return box?.width && box.height ? box : { right: innerWidth, bottom: innerHeight };
+  }
+  function rememberPlayerButton(btn) {
+    const r = btn?.getBoundingClientRect();
+    if (!r?.width || !r.height || r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight ||
+        btn.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) return false;
+    const box = playerBounds();
+    playerButtonOffset = { x: box.right - r.right, y: box.bottom - r.bottom, w: r.width, h: r.height };
+    return true;
+  }
+  function tourBtn() {
+    if (!inPlayerLayout()) {
+      introEl.querySelector('#kch-tour-anchor')?.remove();
+      const nav = document.getElementById(NAV_BTN_ID);
+      return nav?.getClientRects().length ? nav : null;
+    }
+    // Kick çubuk gizlenince düğmeyi DOM'dan kaldırıyor. Tur boyunca yerini koru.
+    const visible = rememberPlayerButton(document.getElementById(PLAYER_BTN_ID));
+    let marker = introEl.querySelector('#kch-tour-anchor');
+    if (!marker) {
+      marker = h('img');
+      marker.id = 'kch-tour-anchor';
+      marker.alt = '';
+      marker.src = LOGO;
+      marker.style.cssText = 'position:fixed;pointer-events:none;object-fit:contain;padding:6px;box-sizing:border-box';
+      introEl.prepend(marker);
+    }
+    const box = playerBounds();
+    const { x, y, w, h: height } = playerButtonOffset || { x: 260, y: 8, w: 36, h: 36 };
+    Object.assign(marker.style, {
+      width: w + 'px', height: height + 'px',
+      left: Math.max(8, Math.min(innerWidth - w - 8, box.right - x - w)) + 'px',
+      top: Math.max(8, Math.min(innerHeight - height - 8, box.bottom - y - height)) + 'px',
+      opacity: !visible && TOUR[introIdx].get === tourBtn ? '1' : '0'
+    });
+    return marker;
+  }
   const tourRow = (i) => () => ctrlEl && ctrlEl.querySelectorAll('.kch-trow')[i];
   const tourSel = (q) => () => ctrlEl && ctrlEl.querySelector(q);
   // ctrl: kontrol penceresi açık olmalı; tab: o sekme seçili olmalı; get: vurgulanacak öğe (yoksa ekranın ortasında anlatılır)
@@ -5620,9 +5942,20 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
 
   // Açıklama kutusunu hedefin soluna / sağına / altına / üstüne (sığan ilk yere) koyar, oku hedefe çevirir.
   // Hedef kontrol penceresinin içindeyse kutu pencerenin üstüne binmesin diye pencerenin dışına konur.
+  function placeTourPanel() {
+    const anchor = tourBtn();
+    if (!anchor) return;
+    if (ctrlEl) return placeControlWindow(anchor);
+    openControlWindow(anchor);
+    getHost().appendChild(introEl);
+  }
+
   function placeIntro() {
     if (!introEl) return;
     const step = TOUR[introIdx];
+    const marker = introEl.querySelector('#kch-tour-anchor');
+    if (marker && step.get !== tourBtn) marker.style.opacity = '0';
+    if (step.ctrl) placeTourPanel();
     const el = step.get ? step.get() : null;
     const scrollBox = el?.closest('.kch-tabpane,.kch-setbody,.kch-bakbody');
     if (scrollBox) {
@@ -5682,7 +6015,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     const wantWin = step.win || '';
     if (wantWin) { // Ayarlar / yedekleme penceresi kontrol penceresinin yerinde açılır
       if ((wantWin === 'set' && !setEl) || (wantWin === 'bak' && !bakEl)) {
-        if (!ctrlEl && !setEl && !bakEl) { const a = tourBtn(); if (a) openControlWindow(a); }
+        if (!ctrlEl && !setEl && !bakEl) placeTourPanel();
         const src = setEl || bakEl || ctrlEl;
         if (src) {
           const r0 = src.getBoundingClientRect();
@@ -5701,12 +6034,8 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     }
     if (step.ctrl) {
       if (!ctrlEl) {
-        const anchor = tourBtn();
-        if (anchor) {
-          openControlWindow(anchor);
-          getHost().appendChild(introEl); // tur, yeni açılan kontrol penceresinin üstünde kalsın
-          delay = 140;
-        }
+        placeTourPanel();
+        delay = 140;
       }
       if (ctrlEl && step.tab && ctrlTab !== step.tab) {
         const tabBtn = ctrlEl.querySelector('.kch-tab[data-tab="' + step.tab + '"]');
@@ -5800,9 +6129,81 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // İlk kurulumda, bir kanal sayfası açılınca tur bir kez gösterilir
-  // ---- Sürüm notları (changelog): her yeni sürümde bir kere açılır; panelin logosuna tıklayınca tekrar açılır ----
+  // Sürüm notları panel logosundan açılır. Her sürümde önemli yenilikleri FEATURE_TIPS listesine ekle.
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.55.6', [
+      'Pop-up sohbette raptiyenin üstte bıraktığı boşluk kaldırıldı.',
+    ], [
+      'Removed the extra space at the top of pop-up chat when the pin is collapsed.',
+    ]],
+    ['1.55.5', [
+      'Pop-up sohbette küçültülen etkinlikler artık raptiye simgesiyle açılıyor.',
+    ], [
+      'Click the pin icon to open minimized activities in pop-up chat.',
+    ]],
+    ['1.55.4', [
+      'Pop-up sohbette sabitli mesajların açılıp kapanması Kick’in yeni arayüzüne uyarlandı.',
+    ], [
+      'Fixed expanding and collapsing pinned messages in pop-up chat on the new Kick layout.',
+    ]],
+    ['1.55.3', [
+      'Yenilik baloncuklarına sayaç ve **Tümünü Geç** eklendi. İlk kurulumda yalnızca kısa rehber gösterilir.',
+    ], [
+      'Added a counter and **Skip all** to feature tips. New installs only show the quick guide.',
+    ]],
+    ['1.55.2', [
+      'Yeni özellik baloncuğuna tıklayarak ilgili ayarı doğrudan açabilirsin.',
+    ], [
+      'Click a feature tip to open its settings directly.',
+    ]],
+    ['1.55.1', [
+      'Sütun chat’e dört geçişli tema eklendi. Yenilikler artık eklenti düğmesinin yanında gösteriliyor.',
+    ], [
+      'Added four gradient themes for column chat. New features now appear beside the extension button.',
+    ]],
+    ['1.55.0', [
+      'Yeni özellikleri paneldeki kısa tanıtımlardan ve **YENİ** etiketlerinden keşfedebilirsin.',
+    ], [
+      'Discover new features with quick tips and **NEW** labels in the panel.',
+    ]],
+    ['1.54.1', [
+      'Sinema modunda oynatıcı düğmeleri gizlendiğinde kısa rehberin sol üst köşeye kayması düzeltildi.',
+    ], [
+      'Fixed the guide jumping to the top left when player controls disappear in theater mode.',
+    ]],
+    ['1.54.0', [
+      'Eklenti panellerine dört geçişli tema eklendi. Ayarlar → Tema bölümünden **İmza**, **Kutup Işıkları**, **Gece Yarısı** veya **Gün Batımı** seçebilirsin.',
+    ], [
+      'Added four gradient themes for extension panels. Choose Signature, Aurora, Midnight or Sunset in Settings → Theme.',
+    ]],
+    ['1.53.4', [
+      'Sütun sohbette yazı ve emote alanı belirginleştirildi. Açık temalarda başlık, simgeler ve ipucu yazılarının okunabilirliği iyileştirildi.',
+    ], [
+      'Improved contrast for the chat header, emote row, message box and icons in column chat.',
+    ]],
+    ['1.53.3', [
+      'Sütun sohbette üst panel ve sıralama kartı artık farklı tonlarla sohbetten ayrılıyor.',
+    ], [
+      'Adjusted the header and leaderboard shades to stand out from the chat background.',
+    ]],
+    ['1.53.2', [
+      'Sütun sohbetin başlığı ve sıralama kartı artık seçilen sohbet rengine uyuyor.',
+    ], [
+      'The chat header and leaderboard now match the column chat theme.',
+    ]],
+    ['1.53.1', [
+      'Özel renk paleti artık doğrudan Chat Teması panelinde açılıyor.',
+    ], [
+      'The color picker now opens inside the chat theme panel.',
+    ]],
+    ['1.53.0', [
+      'Tam ekran sütun sohbet için Kick, Koyu, OLED, Açık ve Özel temaları eklendi.',
+      'Özel temada renk seçebilir veya HEX kodu girebilirsin.',
+    ], [
+      'Added Kick, Dark, OLED, Light and Custom themes for fullscreen column chat.',
+      'Pick a custom background color or enter a HEX code.',
+    ]],
     ['1.52.6', [
       'Mesaj düğmelerinin görünme süresi 400 ms’ye çıkarıldı.',
     ], [
@@ -6371,16 +6772,134 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     newsEl.style.left = Math.round(Math.max(8, (innerWidth - r.width) / 2)) + 'px';
     newsEl.style.top = Math.round(Math.max(16, (innerHeight - r.height) / 2)) + 'px';
   }
-  function maybeShowNews() {
-    if (newsEl || introEl || document.visibilityState !== 'visible' || !onChatPage()) return;
-    const cur = scriptVersion();
-    if (!cur) return;
-    let last = '';
-    try { last = GM_getValue(VER_KEY, '') || ''; } catch (e) { /* yoksay */ }
-    if (last === cur) return;
-    try { GM_setValue(VER_KEY, cur); } catch (e) { /* yoksay */ }
-    if (!introSeen) return; // yeni kullanıcı: önce rehber, notlar gösterilmez
-    openNews();
+  // Tanıtımı geçmek etiketi kaldırmaz. Etiket yalnızca ilgili ayar açıldığında kaybolur.
+  function tipState() {
+    try { return GM_getValue(TIPS_KEY, {}) || {}; } catch { return {}; }
+  }
+  function saveTip(id, status) {
+    if (introEl) return;
+    const state = tipState();
+    if (state[id] === 'opened' || state[id] === status) return;
+    try { GM_setValue(TIPS_KEY, { ...state, [id]: status }); } catch { /* depolama kapalı */ }
+  }
+  function addNewBadge(button, id) {
+    const state = tipState();
+    if (introEl || state[id] === 'opened' ||
+        !FEATURE_TIPS.some(tip => tip.badge === id && state.batch?.includes(tip.id))) return;
+    const badge = h('span', 'kch-new', tr('tipNew'));
+    badge.dataset.i18n = 'tipNew';
+    button.firstElementChild.after(badge);
+  }
+
+  // Her sürümde yeni özelliklere sabit bir kimlik, sürüm, çeviri ve doğrudan açılış ekle.
+  // Eski kayıtları tut: birden fazla sürüm atlayan kullanıcılar da bu listeyi kullanır.
+  const FEATURE_TIPS = [
+    { id: 'columnPalette', version: '1.53.0', badge: 'columnArt', text: 'tipPalette', open(rect, up) {
+      openFsSettings(rect, up);
+      showColumnChoices(true);
+      fsSetEl.querySelector('.kch-color-chip').click();
+    } },
+    { id: 'panelArtLink', version: '1.54.0', badge: 'gradient', text: 'tipPanelArt', open(rect, up) {
+      openThemeWindow(rect, up);
+      fromSettingsRet = { r: rect, u: up };
+      setEl.querySelector('.kch-gradient-choice')?.focus();
+    } },
+    { id: 'columnArtLink', version: '1.55.1', badge: 'columnArt', text: 'tipColumnArt', open(rect, up) {
+      openFsSettings(rect, up);
+      showColumnChoices(true);
+    } }
+  ];
+  let featureBubble = null;
+  function hideFeatureBubble(dismiss = false) {
+    if (dismiss && featureBubble) saveTip(featureBubble.dataset.tip, 'dismissed');
+    featureBubble?.remove();
+    featureBubble = null;
+  }
+  function syncFeatureBubble() {
+    const state = tipState();
+    const batch = FEATURE_TIPS.filter(item => state.batch?.includes(item.id));
+    const pending = batch.filter(item => !state[item.id]);
+    const tip = pending[0];
+    if (!introSeen || !tip || document.hidden || introEl || newsEl || ctrlEl || setEl || fsSetEl) {
+      hideFeatureBubble();
+      return;
+    }
+    const button = document.getElementById(playerMode ? PLAYER_BTN_ID : NAV_BTN_ID);
+    const r = button?.getBoundingClientRect();
+    if (!r?.width || !r.height || r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight ||
+        button.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) === false) {
+      hideFeatureBubble();
+      return;
+    }
+    if (featureBubble?.dataset.tip !== tip.id) {
+      hideFeatureBubble();
+      featureBubble = createWindow('kch-feature', [
+        '<button type="button" class="kch-tip-open"><span class="kch-new" data-i18n="tipNew"></span>',
+        '<span data-i18n="', tip.text, '"></span></button>',
+        '<div class="kch-tip-actions"><span class="kch-tip-count">', batch.length - pending.length + 1, '/', batch.length, '</span>',
+        '<button type="button" class="kch-tip-skip" data-i18n="introSkip"></button>',
+        pending.length > 1 ? '<button type="button" class="kch-tip-skip kch-tip-all" data-i18n="tipSkipAll"></button>' : '',
+        '</div>'
+      ]);
+      featureBubble.dataset.tip = tip.id;
+      featureBubble.onclick = e => {
+        e.stopPropagation();
+        if (e.target.closest('.kch-tip-all')) {
+          for (const item of pending) saveTip(item.id, 'dismissed');
+          hideFeatureBubble();
+          return;
+        }
+        if (e.target.closest('.kch-tip-skip')) {
+          hideFeatureBubble(true);
+          syncFeatureBubble();
+          return;
+        }
+        const anchorId = featureBubble.dataset.anchor;
+        const anchor = document.getElementById(anchorId)?.getBoundingClientRect();
+        const box = anchor?.width ? anchor : featureBubble.getBoundingClientRect();
+        const up = box.top > innerHeight / 2;
+        const rect = { left: Math.max(8, box.right - 350), top: box.bottom + 6, bottom: box.top - 6 };
+        saveTip(tip.id, 'opened');
+        hideFeatureBubble();
+        ctrlAnchorId = anchorId;
+        fromSettingsRet = null;
+        tip.open(rect, up);
+      };
+    }
+    const el = featureBubble, host = getHost();
+    el.dataset.anchor = button.id;
+    if (el.parentElement !== host) host.appendChild(el);
+    const left = r.left >= innerWidth - r.right;
+    const room = (left ? r.left : innerWidth - r.right) - 22;
+    el.style.maxWidth = Math.min(430, Math.max(0, room)) + 'px';
+    el.dataset.side = left ? 'left' : 'right';
+    const cy = r.top + r.height / 2;
+    const top = Math.max(5, Math.min(innerHeight - el.offsetHeight - 5, cy - el.offsetHeight / 2));
+    el.style.left = Math.round(left ? r.left - el.offsetWidth - 12 : r.right + 12) + 'px';
+    el.style.top = Math.round(top) + 'px';
+    el.style.setProperty('--tip-y', Math.max(10, Math.min(el.offsetHeight - 10, cy - top)) + 'px');
+  }
+
+  // Rehber açılmadan önce kurulum ile güncellemeyi ayır. Liste ve sayaç sekmeler arasında korunur.
+  function prepareFeatureTips() {
+    const current = scriptVersion();
+    if (!current) return;
+    try {
+      const state = tipState();
+      const last = state.version || GM_getValue(VER_KEY, '');
+      if (state.version && !newerVer(current, state.version)) return;
+      const previous = last && newerVer(last, '1.52.6') ? last : '1.52.6';
+      const batch = [];
+      for (const tip of FEATURE_TIPS) {
+        if (!introSeen || newerVer(tip.version, current) || state[tip.id]) continue;
+        if (state.batch?.includes(tip.id) || newerVer(tip.version, previous)) {
+          batch.push(tip.id);
+          if (newerVer(tip.version, previous)) delete state[tip.badge];
+        }
+      }
+      GM_setValue(TIPS_KEY, { ...state, version: current, batch });
+      GM_setValue(VER_KEY, current);
+    } catch { /* Depolama kullanılamıyorsa tanıtım gösterme. */ }
   }
 
   function maybeShowIntro() {
@@ -6390,6 +6909,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
 
   // ---- Tam ekran chat ayarları penceresi (kontrol penceresinin yerinde açılır) ----
   function closeFsSettings() {
+    choosingColumn = false;
     if (!fsSetEl) return;
     fsSetEl.remove();
     fsSetEl = null;
@@ -6418,13 +6938,195 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     return row;
   }
 
+  function columnLabel(name) {
+    if (name === 'kick') return 'Kick';
+    return tr(name === 'custom' ? 'posCustom' : THEME_LABELS[name]);
+  }
+
+  function columnSwatch(name) {
+    const dot = h('span', 'kch-swatch');
+    if (isGradient(name)) dot.dataset.kchColumnArt = name;
+    else dot.style.backgroundColor = COLUMN_COLORS[name] || column.custom;
+    return dot;
+  }
+
+  function showColumnChoices(open) {
+    if (open) saveTip('columnArt', 'opened');
+    choosingColumn = open;
+    renderFsSettings();
+    fsSetEl.querySelector(open ? '.kch-column-choice[aria-pressed=true]' : '.kch-column-open')?.focus();
+  }
+
+  // Tonu gri tonlarında da koru. Böylece siyah veya beyazdan çıkarken seçilen ton kaybolmaz.
+  function columnPalette(onColor) {
+    const box = h('div', 'kch-palette');
+    const plane = h('div', 'kch-color-plane');
+    const cursor = h('i');
+    const hue = h('input', 'kch-hue');
+    hue.type = 'range';
+    hue.min = '0';
+    hue.max = '360';
+    hue.step = 'any';
+    hue.setAttribute('aria-label', 'H · ' + tr('columnTheme'));
+    plane.tabIndex = 0;
+    plane.setAttribute('aria-label', tr('posCustom') + ' · S ↔ V ↕');
+    plane.appendChild(cursor);
+    box.append(plane, hue);
+    let angle = 0, sat = 0, val = 0;
+    function draw() {
+      plane.style.setProperty('--hue', String(angle));
+      cursor.style.left = sat * 100 + '%';
+      cursor.style.top = (1 - val) * 100 + '%';
+    }
+    function sync(hex) {
+      const [r,g,b] = hex.slice(1).match(/../g).map(pair => parseInt(pair,16) / 255);
+      val = Math.max(r,g,b);
+      const delta = val - Math.min(r,g,b);
+      sat = val ? delta / val : 0;
+      if (delta) {
+        const sector = val === r ? (g-b)/delta : val === g ? 2+(b-r)/delta : 4+(r-g)/delta;
+        angle = (sector * 60 + 360) % 360;
+      }
+      hue.value = String(angle);
+      draw();
+    }
+    function emit(commit) {
+      draw();
+      const hex = [5,3,1].map(offset => {
+        const k = (offset + angle/60) % 6;
+        const level = val * (1 - sat * Math.max(0, Math.min(k,4-k,1)));
+        return Math.round(255 * level).toString(16).padStart(2,'0');
+      }).join('');
+      onColor('#' + hex.toUpperCase(), commit);
+    }
+    function point(e) {
+      const r = plane.getBoundingClientRect();
+      sat = popClamp((e.clientX - r.left) / r.width, 0, 1);
+      val = popClamp(1 - (e.clientY - r.top) / r.height, 0, 1);
+      emit(false);
+    }
+    plane.onpointerdown = e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      plane.setPointerCapture(e.pointerId);
+      point(e);
+    };
+    plane.onpointermove = e => { if (plane.hasPointerCapture(e.pointerId)) point(e); };
+    plane.onlostpointercapture = () => emit(true);
+    plane.onkeydown = e => {
+      const step = e.shiftKey ? .1 : .01;
+      if (e.key === 'ArrowLeft') sat -= step;
+      else if (e.key === 'ArrowRight') sat += step;
+      else if (e.key === 'ArrowUp') val += step;
+      else if (e.key === 'ArrowDown') val -= step;
+      else return;
+      e.preventDefault();
+      e.stopPropagation();
+      sat = popClamp(sat,0,1);
+      val = popClamp(val,0,1);
+      emit(true);
+    };
+    hue.oninput = () => { angle = hue.valueAsNumber; emit(false); };
+    hue.onchange = () => emit(true);
+    hue.onkeydown = e => { if (e.key.startsWith('Arrow')) e.stopPropagation(); };
+    return { box, sync };
+  }
+
+  function renderColumnChoices(content) {
+    const buttons = [];
+    function markChoice() {
+      buttons.forEach(button => {
+        const active = button.dataset.choice === column.name;
+        button.setAttribute('aria-pressed', String(active));
+        button.lastElementChild.textContent = active ? '✓' : '';
+      });
+    }
+    const grid = h('div', 'kch-column-grid');
+    content.appendChild(grid);
+    for (const name of Object.keys(COLUMN_COLORS)) {
+      const button = h('button', 'kch-menu-btn kch-column-choice');
+      button.type = 'button';
+      button.dataset.choice = name;
+      button.append(columnSwatch(name), h('span', '', columnLabel(name)), h('span', 'kch-mark'));
+      button.onclick = () => {
+        selectColumn({ ...column, name });
+        if (name !== 'custom') return showColumnChoices(false);
+        markChoice();
+        hex.value = column.custom.toUpperCase();
+        hex.removeAttribute('aria-invalid');
+        done.disabled = false;
+        togglePalette(true);
+      };
+      buttons.push(button);
+      grid.appendChild(button);
+    }
+    markChoice();
+    const edit = h('div', 'kch-color-edit');
+    const picker = h('button', 'kch-color-chip');
+    picker.type = 'button';
+    picker.style.backgroundColor = column.custom;
+    picker.setAttribute('aria-expanded', 'false');
+    picker.setAttribute('aria-label', tr('posCustom'));
+    const hex = h('input');
+    hex.type = 'text';
+    hex.value = column.custom.toUpperCase();
+    hex.placeholder = '#RRGGBB';
+    hex.setAttribute('aria-label', 'HEX #RRGGBB');
+    hex.spellcheck = false;
+    const done = h('button', 'kch-valbtn', '✓');
+    done.type = 'button';
+    done.title = tr('posCustom');
+    const palette = columnPalette((value, commit) => {
+      hex.value = value;
+      updateColor(value, commit, true);
+    });
+    palette.box.hidden = true;
+    function togglePalette(open) {
+      palette.box.hidden = !open;
+      picker.setAttribute('aria-expanded', String(open));
+      if (open) palette.sync(column.custom);
+      fsSetEl.querySelector('.kch-back').onclick = open ? () => togglePalette(false) : () => showColumnChoices(false);
+      if (!open) picker.focus();
+    }
+    picker.onclick = () => togglePalette(palette.box.hidden);
+    function updateColor(value, commit = true, fromPalette = false) {
+      value = value.trim().toUpperCase();
+      if (!value.startsWith('#')) value = '#' + value;
+      done.disabled = !validHex(value);
+      hex.setAttribute('aria-invalid', String(done.disabled));
+      if (done.disabled) return;
+      picker.style.backgroundColor = value;
+      if (!fromPalette) palette.sync(value);
+      const choice = { name: 'custom', custom: value };
+      if (commit && (column.name !== 'custom' || column.custom !== value)) selectColumn(choice);
+      else if (fsChat?.mode === 'column') paintColumn(fsChat.unit, choice);
+      content.querySelector('[data-choice="custom"] .kch-swatch').style.backgroundColor = value;
+      markChoice();
+    }
+    hex.oninput = () => updateColor(hex.value);
+    hex.onkeydown = e => {
+      e.stopPropagation();
+      if (e.key === 'Enter') { e.preventDefault(); done.click(); }
+      if (e.key === 'Escape') showColumnChoices(false);
+    };
+    done.onclick = () => { updateColor(hex.value); if (!done.disabled) showColumnChoices(false); };
+    edit.append(picker, h('span', '', 'HEX'), hex, done);
+    content.append(palette.box, edit);
+  }
+
   function renderFsSettings() {
     if (!fsSetEl) return;
     const popup = fsSet.mode === 'popup';
-    fsSetEl.querySelector('.kch-title').textContent = tr(popup ? 'fsPopup' : 'fsColumn');
+    // Baloncuk, pop-up modunu değiştirmeden sütun temalarını açabilir.
+    fsSetEl.querySelector('.kch-title').textContent = tr(choosingColumn ? 'columnTheme' : popup ? 'fsPopup' : 'fsColumn');
+    fsSetEl.querySelector('.kch-back').onclick = choosingColumn ? () => showColumnChoices(false) : backToMenu;
     const body = fsSetEl.querySelector('.kch-fsbody');
     body.textContent = '';
     const content = h('div', 'kch-menu');
+    if (choosingColumn) {
+      renderColumnChoices(content);
+      body.appendChild(content);
+      return;
+    }
     if (fsChat) { // sadece tam ekranda: chat'i gizle / göster (en üst satır, iki modda da)
       const tg = h('button', 'kch-menu-btn');
       tg.type = 'button';
@@ -6478,6 +7180,14 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       renderFsSettings();
       setTimeout(renderFsSettings, 330);
     }));
+    const themes = h('button', 'kch-menu-btn kch-column-open');
+    themes.type = 'button';
+    const value = h('span', 'kch-valbtn', columnLabel(column.name));
+    value.prepend(columnSwatch(column.name));
+    themes.append(h('span', '', tr('columnTheme')), value);
+    addNewBadge(themes, 'columnArt');
+    themes.onclick = () => showColumnChoices(true);
+    content.appendChild(themes);
     content.appendChild(fsAutoRow());
     body.appendChild(content);
   }
@@ -6538,7 +7248,6 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       '<button class="kch-x kch-close" data-i18n-title="close">', ICON.close, '</button></div>',
       '<div class="kch-fsbody" style="display:flex;flex-direction:column;min-height:0;overflow-y:auto"></div>',
     ], 'kch-anim-' + (up ? 'up' : 'down'));
-    fsSetEl.querySelector('.kch-back').onclick = backToMenu;
     fsSetEl.querySelector('.kch-close').onclick = closeFsSettings;
     placeBeside(fsSetEl, rect, up, 300);
     renderFsSettings();
@@ -6820,6 +7529,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // Aç/kapat düğmesinin altına (üst çubuk), düğme ekranın alt yarısındaysa üstüne (oynatıcı çubuğu) yerleştirir
   function placeControlWindow(anchor) {
     const r = anchor.getBoundingClientRect();
+    if (!r.width || !r.height) return;
     const w = 350;
     ctrlEl.style.top = '';
     ctrlEl.style.bottom = '';
@@ -6888,6 +7598,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   function openControlWindow(anchor) {
+    if (anchor.id === PLAYER_BTN_ID) rememberPlayerButton(anchor);
     ctrlEl = createWindow('kch-ctrl', [
       '<div class="kch-head"><img class="kch-logo" alt=""><span class="kch-title">KickChatFeatures</span><span class="kch-ver"></span>',
       AD_CAN ? '<button class="kch-x kch-hshield" data-i18n-title="adBlock">' + ICON.shield + '</button>' : '',
@@ -6965,6 +7676,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     clearInterval(ctrlFollow);
     ctrlFollow = setInterval(() => {
       if (!ctrlEl) { clearInterval(ctrlFollow); return; }
+      if (introEl) return; // Tur, paneli ve vurguyu aynı ölçümde yerleştirir.
       const a = document.getElementById(ctrlAnchorId);
       if (a && a.isConnected) placeControlWindow(a);
     }, 200);
@@ -7076,6 +7788,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   function toggleControlWindow(anchor) {
+    hideFeatureBubble(true);
     if (ctrlEl) closeControlWindow(); else openControlWindow(anchor);
   }
 
@@ -7163,7 +7876,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // Tam ekran / tiyatro modunda üst çubuk görünmez. O modlarda düğme oynatıcı çubuğunun sağ ikon grubunun başına
   // (PiP düğmesinin soluna) konur ve pencere yukarı doğru açılır.
   function ensurePlayerBtn() {
-    const mode = !!(document.fullscreenElement || document.webkitFullscreenElement || document.querySelector('[data-theatre="true"]'));
+    const mode = inPlayerLayout();
     if (mode !== playerMode) { playerMode = mode; closeControlWindow(); }
     closeStaleControlWindow();
     const ref = document.querySelector('[data-testid="video-player-pip"]');
@@ -7174,6 +7887,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       return;
     }
     mountButton(PLAYER_BTN_ID, group, true);
+    if (!introEl) rememberPlayerButton(document.getElementById(PLAYER_BTN_ID));
     updateNavBtn();
   }
 
@@ -7771,7 +8485,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   // ---- Yedekle / yedekten yükle (ad değişikliği ya da başka bilgisayara taşıma için) ----
-  const BACKUP_SKIP = [BACKUP_DATE_KEY, LEADER_KEY, INTRO_KEY, VER_KEY, 'kch_transkey']; // geçici / kullanıcıya özel işaretler yedeklenmez
+  const BACKUP_SKIP = [BACKUP_DATE_KEY, LEADER_KEY, INTRO_KEY, VER_KEY, TIPS_KEY, 'kch_transkey']; // geçici / kullanıcıya özel işaretler yedeklenmez
 
   function backupAll() {
     flush();
@@ -7816,6 +8530,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     }
     if ([FSSET_KEY, POP_KEY].includes(key)) return obj(data);
     if (key === THEME_KEY) return THEMES.includes(data);
+    if (key === COLUMN_KEY) return validColumn(data);
     if ([FSCHAT_KEY, ADBLOCK_KEY, ADHUD_KEY].includes(key)) return typeof data === 'boolean';
     if ([LANG_KEY, TRANSSKIP_KEY].includes(key)) return str(data);
     return true; // Önceki sürümlerin diğer tercihlerini koru.
@@ -7937,6 +8652,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // 16. BAŞLATMA
   // =====================================================================
   function boot() {
+    prepareFeatureTips();
     injectStyles();
     startObserver();
     bindUiEvents();
@@ -7964,6 +8680,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       });
       GM_addValueChangeListener(LANG_KEY, (name, oldV, newV, remote) => { if (remote) setLanguage(newV, true); });
       GM_addValueChangeListener(THEME_KEY, (name, oldV, newV, remote) => { if (remote) applyTheme(newV); });
+      GM_addValueChangeListener(COLUMN_KEY, (name, oldV, newV, remote) => { if (remote) selectColumn(newV, true); });
     } catch (e) { /* yoksay */ }
     window.addEventListener('beforeunload', () => { flush(); releaseLeader(); });
     window.addEventListener('pagehide', () => flush());
@@ -7977,7 +8694,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       mountDraft();
       paintHealth();
       maybeShowIntro();
-      maybeShowNews();
+      syncFeatureBubble();
       if (++ticks % 2 === 0) heartbeat();
     }, 1000);
     document.addEventListener('visibilitychange', () => {
