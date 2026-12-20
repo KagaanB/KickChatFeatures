@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.55.7
+// @version      1.55.10
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -135,6 +135,8 @@
   function syncSwitch(button, on) {
     button.classList.toggle('kch-off', !on);
     button.setAttribute('aria-checked', String(!!on));
+    const alternate = tr(on ? 'switchOff' : 'switchOn');
+    if (button.dataset.alternate !== alternate) button.dataset.alternate = alternate;
     setLabel(button.querySelector('b'), tr(on ? 'switchOn' : 'switchOff'));
   }
 
@@ -3324,6 +3326,10 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
           Array.prototype.every.call(m.addedNodes, isTransNode) && Array.prototype.every.call(m.removedNodes, isTransNode)) continue; // sadece çeviri satırı eklendi/silindi
         if (m.type === 'characterData' && m.target.parentElement && m.target.parentElement.closest('[data-kch-tr]')) continue;
         if (m.type === 'childList') {
+          if (m.target instanceof Element && m.target.hasAttribute('data-island')) {
+            const removed = Array.from(m.removedNodes).find(node => node.nodeType === 1 && node.hasAttribute('data-activities'));
+            syncActivityIcon(m.target, removed);
+          }
           m.addedNodes.forEach(markRowsIn);
           markRow(m.target);
         } else if (m.type === 'characterData') {
@@ -3388,10 +3394,15 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   const isGradient = name => own(THEME_LABELS, name) && !['dark', 'light', 'oled'].includes(name);
   let theme = 'dark';
 
+  // Kick sayfa kökünü yenilese de tema eklentinin kendi pencerelerinde kalır.
+  function styleWindow(win) {
+    win.dataset.kchTheme = theme;
+    win.toggleAttribute('data-kch-gradient', isGradient(theme));
+  }
+
   function applyTheme(value) {
     theme = THEMES.includes(value) ? value : 'dark';
-    document.documentElement.dataset.kchTheme = theme;
-    document.documentElement.toggleAttribute('data-kch-gradient', isGradient(theme));
+    document.querySelectorAll('.kch-root').forEach(styleWindow);
     document.querySelectorAll('#kch-themes [data-theme-choice]').forEach(updateThemeChoice);
     const label = document.querySelector('#kch-settings .kch-s-theme .kch-valbtn');
     if (label) {
@@ -3403,20 +3414,20 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // ---- Stil kuralları ----
   const css = `
     /* Koyu temada her kuralın önceki rengi korunur. */
-    :root[data-kch-theme="light"] :is(.kch-root,#kch-intro){
+    .kch-root[data-kch-theme="light"]{
       --kch-bg:#fff;--kch-surface:#f4f6f8;--kch-field:#fff;--kch-raised:#e8edf1;--kch-hover:#e1e7ec;
       --kch-line:#cbd2da;--kch-text:#14191e;--kch-secondary:#394552;--kch-muted:#56616e;
       --kch-accent:#116c2d;--kch-onaccent:#fff;--kch-selected:#d9f5df;--kch-warning:#976000;
       --kch-alert:#fff0ef;--kch-alertline:#f0bdb9;--kch-danger:#b52632;--kch-link:#135db3;--kch-purple:#6941ae;
       --kch-scheme:light;--kch-scroll:#919ca8;--kch-shadow:rgba(17,24,39,.2)
     }
-    :root[data-kch-theme="oled"] :is(.kch-root,#kch-intro){
+    .kch-root[data-kch-theme="oled"]{
       --kch-bg:#000;--kch-surface:#000;--kch-field:#000;--kch-raised:#101010;--kch-hover:#181818;
       --kch-line:#353535;--kch-text:#fff;--kch-secondary:#c7c7c7;--kch-muted:#a0a0a0;--kch-selected:#0b2811
     }
-    :root[data-kch-theme="light"] .kch-root svg[stroke="#53fc18"]{stroke:var(--kch-accent)}
-    :root[data-kch-theme="light"] .kch-root{color-scheme:light}
-    :root[data-kch-theme="light"] .kch-root .kch-nick-color{filter:brightness(.55)}
+    .kch-root[data-kch-theme="light"] svg[stroke="#53fc18"]{stroke:var(--kch-accent)}
+    .kch-root[data-kch-theme="light"]{color-scheme:light}
+    .kch-root[data-kch-theme="light"] .kch-nick-color{filter:brightness(.55)}
     #kch-settings .kch-s-tour{width:24px;height:24px;padding:3px;justify-content:center;flex:none;border-radius:50%}
     #kch-settings .kch-s-theme .kch-valbtn{display:inline-flex;align-items:center;gap:6px}
     #kch-settings .kch-s-theme .kch-valbtn::after{content:"›";font-size:15px;line-height:1}
@@ -3430,32 +3441,32 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     #kch-themes .kch-ucount{margin-left:auto}
     #kch-settings .kch-s-theme .kch-valbtn::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--kch-bg,#18181b);border:1px solid currentColor}
     /* Geçişler yalnızca eklenti pencerelerinde kullanılır. */
-    :root[data-kch-theme="signature"] .kch-root,#kch-themes [data-theme-choice="signature"],[data-kch-column-art="signature"]{
+    .kch-root[data-kch-theme="signature"],#kch-themes [data-theme-choice="signature"],[data-kch-column-art="signature"]{
       --kch-panel-art:radial-gradient(ellipse at 0 0,#42ff001c,transparent 56%),radial-gradient(ellipse at 100% 100%,#ac42ff26,transparent 62%),#121216;
       --kch-start:#65ff34;--kch-end:#bc5eff;--kch-highlight:#71f74a}
-    :root[data-kch-theme="aurora"] .kch-root,#kch-themes [data-theme-choice="aurora"],[data-kch-column-art="aurora"]{
+    .kch-root[data-kch-theme="aurora"],#kch-themes [data-theme-choice="aurora"],[data-kch-column-art="aurora"]{
       --kch-panel-art:linear-gradient(145deg,#172d29,#151620 50%,#352046);
       --kch-start:#4cebb5;--kch-end:#bc5eff;--kch-highlight:#71f74a}
-    :root[data-kch-theme="midnight"] .kch-root,#kch-themes [data-theme-choice="midnight"],[data-kch-column-art="midnight"]{
+    .kch-root[data-kch-theme="midnight"],#kch-themes [data-theme-choice="midnight"],[data-kch-column-art="midnight"]{
       --kch-panel-art:linear-gradient(145deg,#102c4b,#101828 50%,#2b1b49);
       --kch-start:#50baff;--kch-end:#a071ff;--kch-highlight:#84ceff}
-    :root[data-kch-theme="sunset"] .kch-root,#kch-themes [data-theme-choice="sunset"],[data-kch-column-art="sunset"]{
+    .kch-root[data-kch-theme="sunset"],#kch-themes [data-theme-choice="sunset"],[data-kch-column-art="sunset"]{
       --kch-panel-art:linear-gradient(145deg,#421b32,#21151e 51%,#462919);
       --kch-start:#ff668e;--kch-end:#ffa45b;--kch-highlight:#ffba83}
-    :root[data-kch-gradient] .kch-root{
+    .kch-root[data-kch-gradient]{
       --kch-accent:var(--kch-highlight);--kch-bg:#111117;--kch-surface:#ffffff08;--kch-line:#ffffff1a;--kch-hover:#ffffff14;
       --kch-raised:#ffffff0f;--kch-muted:#a9a7b5;--kch-secondary:#c6c4cd;
       --kch-selected:color-mix(in srgb,var(--kch-accent) 12%,transparent)}
-    :root[data-kch-gradient] .kch-root:not(#kch-intro),:root[data-kch-gradient] #kch-intro .kch-tip{
+    .kch-root[data-kch-gradient]:not(#kch-intro),#kch-intro[data-kch-gradient] .kch-tip{
       background:var(--kch-panel-art);border-radius:12px;border-color:#ffffff21}
-    :root[data-kch-gradient] .kch-root .kch-head{
+    .kch-root[data-kch-gradient] .kch-head{
       background:linear-gradient(90deg,color-mix(in srgb,var(--kch-start) 48%,transparent),transparent,color-mix(in srgb,var(--kch-end) 60%,transparent)) center bottom / calc(100% - 20px) 1px no-repeat}
-    :root[data-kch-gradient] .kch-root .kch-menu-btn{border-radius:8px}
-    :root[data-kch-gradient] .kch-root .kch-menu-btn:focus-visible{outline:1px solid var(--kch-accent);outline-offset:-1px}
-    :root[data-kch-gradient] .kch-root :is(.kch-qtip,.ka-form select){--kch-surface:#20202a;--kch-raised:#30303a}
-    :root[data-kch-gradient] .kch-root svg[stroke="#53fc18"]{stroke:var(--kch-accent)}
-    :root[data-kch-gradient] .kch-root .kch-valbtn{background:#080a1055}
-    :root[data-kch-gradient] #kch-settings .kch-s-theme .kch-valbtn::before,
+    .kch-root[data-kch-gradient] .kch-menu-btn{border-radius:8px}
+    .kch-root[data-kch-gradient] .kch-menu-btn:focus-visible{outline:1px solid var(--kch-accent);outline-offset:-1px}
+    .kch-root[data-kch-gradient] :is(.kch-qtip,.ka-form select){--kch-surface:#20202a;--kch-raised:#30303a}
+    .kch-root[data-kch-gradient] svg[stroke="#53fc18"]{stroke:var(--kch-accent)}
+    .kch-root[data-kch-gradient] .kch-valbtn{background:#080a1055}
+    #kch-settings[data-kch-gradient] .kch-s-theme .kch-valbtn::before,
     #kch-themes .kch-gradient-choice::before{
       background:linear-gradient(135deg,var(--kch-start),var(--kch-end));border:0}
     .kch-adhud{position:fixed;z-index:2147483646;pointer-events:none;max-width:min(60vw,420px);padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.38);color:rgba(255,255,255,.88);font:600 11px/1.35 system-ui,sans-serif;text-align:right;white-space:pre-line;text-shadow:0 1px 2px rgba(0,0,0,.8)}
@@ -3601,10 +3612,15 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     [data-kch-popunit] #channel-chatroom [data-island]:has(> [data-minimised-row] button) > button[data-handle][data-minimised][aria-expanded="false"]{display:none!important}
     /* Kick'in düğmesini ve erişilebilir adını koru, yalnızca sayaç etiketini değiştir. */
     @supports (mask-image:linear-gradient(black,black)){
-      [data-kch-popunit] #channel-chatroom [data-island] > [data-minimised-row] > button:has(> [data-slot="button-label"]){
+      [data-kch-popunit] #channel-chatroom [data-minimised-row] > button[data-kch-activity]{
         width:30px;height:30px;min-width:30px;padding:0;display:inline-grid;place-items:center;border-radius:50%}
-      [data-kch-popunit] #channel-chatroom [data-island] > [data-minimised-row] > button > [data-slot="button-label"]{
-        display:block;width:17px;height:17px;font-size:0!important;overflow:hidden;background:currentColor;
+      [data-kch-popunit] #channel-chatroom button[data-kch-activity] > [data-slot="button-label"]{
+        display:block;width:17px;height:17px;font-size:0!important;overflow:hidden;background:currentColor}
+      [data-kch-popunit] #channel-chatroom button[data-kch-activity="prediction"] > [data-slot="button-label"]{
+        mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M16.58 12.97C15.98 14.79 11.85 15 10 15c-1.6 0-3.1-.16-4.22-.44q-2.02-.51-2.36-1.6c-1.1.57-1.75 1.27-1.75 2.04 0 1.84 3.73 3.33 8.33 3.33s8.33-1.49 8.33-3.33c0-.77-.65-1.47-1.75-2.03M2 4.68a3 3 0 0 1 1.66 1.65c.2.45.82.45 1.02 0a3 3 0 0 1 1.65-1.65.56.56 0 0 0 0-1.02A3 3 0 0 1 4.68 2a.56.56 0 0 0-1.02 0A3 3 0 0 1 2 3.66a.56.56 0 0 0 0 1.02'/%3E%3Cpath d='M15.83 12.5 12.5 5.83l3.37-1.44a.83.83 0 0 0-.17-1.58L10 1.67 8.33 3.33 4.17 12.5c0 2.22 11.66 2.22 11.66 0m-5.6-1.98c.56-.25.87-.57 1.13-1.13.14-.3.56-.3.7 0 .25.56.56.87 1.12 1.13.31.14.31.55 0 .7-.55.25-.86.56-1.12 1.12a.38.38 0 0 1-.7 0 2 2 0 0 0-1.13-1.12.38.38 0 0 1 0-.7'/%3E%3C/svg%3E") center/contain no-repeat}
+      [data-kch-popunit] #channel-chatroom button[data-kch-activity="poll"] > [data-slot="button-label"]{
+        mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M12.08 2.26H7.92c-.25 0-.45.2-.45.45v14.58c0 .25.2.45.45.45h4.16c.25 0 .45-.2.45-.45V2.71c0-.25-.2-.45-.45-.45M6.13 17.74H2.11a.45.45 0 0 1-.44-.45V8.1c0-.24.2-.44.44-.44l4.01-.03c.25 0 .46.2.46.45v9.22c0 .24-.2.44-.45.44m11.76-4.76h-4.02c-.25 0-.45.2-.45.44v3.87c0 .25.2.45.45.45h4.02c.24 0 .44-.2.44-.45v-3.87c0-.24-.2-.44-.44-.44'/%3E%3C/svg%3E") center/contain no-repeat}
+      [data-kch-popunit] #channel-chatroom button[data-kch-activity="pin"] > [data-slot="button-label"]{
         mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='rotate(45 12 12)' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12M8 3v6l-3 4v2h14v-2l-3-4V3M12 15v7'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
     }
     [data-kch-popunit] #channel-chatroom [data-island] > [data-activities]:has([data-activity="pinned_message"]){
@@ -3778,7 +3794,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     @keyframes kch-tab-l{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
     .kch-root[data-tabdir="r"] .kch-menu.kch-tabpane.kch-open{animation:kch-tab-r .2s ease-out}
     .kch-root[data-tabdir="l"] .kch-menu.kch-tabpane.kch-open{animation:kch-tab-l .2s ease-out}
-    .kch-root .kch-segbtn{text-align:center}
+    .kch-root .kch-segbtn{text-align:center;min-width:0;white-space:normal;overflow-wrap:anywhere}
     .kch-root .kch-tabseg{position:relative}
     .kch-root .kch-segind{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 8px) / 3);border-radius:6px;background:var(--kch-accent,#53fc18);transition:transform .22s ease}
     .kch-root .kch-tabseg[data-sel="fs"] .kch-segind{transform:translateX(calc(100% + 2px))}
@@ -3908,11 +3924,16 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     .kch-root .kch-menu-btn{justify-content:space-between;gap:8px;width:100%;padding:8px 10px;font-size:13px;color:var(--kch-text,#efeff1);background:var(--kch-surface,#232326);border:1px solid var(--kch-line,#3a3a3d);border-radius:6px}
     .kch-root .kch-menu-btn:hover{background:var(--kch-hover,#2d2d31)}
     .kch-root .kch-trow{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:2px 2px 2px 4px;font-size:13px;color:var(--kch-text,#efeff1)}
-    .kch-root .kch-switch,.kch-root .kch-switch:hover{position:relative;width:76px;height:22px;padding:0 9px;border-radius:11px;border:0;
+    .kch-root :is(.kch-trow,.kch-fsrow,.kch-menu-btn)>span:first-child{min-width:0;white-space:normal;overflow-wrap:anywhere}
+    .kch-root .kch-menu-btn>.kch-valbtn{max-width:58%;white-space:normal;overflow-wrap:anywhere}
+    /* İki durumun da metnini ölç. Anahtarın genişliği tıklayınca değişmesin. */
+    .kch-root .kch-switch,.kch-root .kch-switch:hover{position:relative;display:inline-grid;box-sizing:border-box;width:max-content;min-width:76px;height:22px;padding:0 24px 0 9px;border-radius:11px;border:0;
       background:var(--kch-accent,#53fc18);color:var(--kch-onaccent,#0b0e0f);font-weight:800;font-size:10px;letter-spacing:.3px;justify-content:flex-start;flex:none;transition:background .15s}
+    .kch-root .kch-switch b,.kch-root .kch-switch::before{grid-area:1/1;white-space:nowrap;font:inherit;letter-spacing:inherit}
+    .kch-root .kch-switch::before{content:attr(data-alternate);visibility:hidden;pointer-events:none}
     .kch-root .kch-switch .kch-knob{position:absolute;top:3px;left:calc(100% - 19px);width:16px;height:16px;border-radius:50%;background:#fff;
       box-shadow:0 1px 3px rgba(0,0,0,.4);transition:left .15s}
-    .kch-root .kch-switch.kch-off,.kch-root .kch-switch.kch-off:hover{background:var(--kch-line,#3a3a3d);color:var(--kch-secondary,#adadb8);justify-content:flex-end}
+    .kch-root .kch-switch.kch-off,.kch-root .kch-switch.kch-off:hover{background:var(--kch-line,#3a3a3d);color:var(--kch-secondary,#adadb8);justify-content:flex-end;padding:0 9px 0 24px}
     .kch-root .kch-switch.kch-off .kch-knob{left:3px;background:var(--kch-muted,#8b8b95)}
     .kch-root .kch-usearch{display:none;flex-direction:column;gap:6px}
     .kch-root .kch-usearch.kch-open{display:flex}
@@ -4259,9 +4280,35 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     });
   }
 
+  // Kick küçültünce kartları DOM'dan kaldırır. Son açık kartı yalnızca aynı kutu için hatırla.
+  const activityKinds = new WeakMap();
+  function syncActivityIcon(island, removedList) {
+    if (!island) return;
+    const counter = island.querySelector(':scope > [data-minimised-row] > button');
+    const list = island.querySelector(':scope > [data-activities]') || (counter && removedList);
+    if (list) {
+      const cards = list.querySelectorAll('[data-activity]');
+      // Yan taraftaki küçük etkinlik düğmeleri de sayılır.
+      const type = cards.length === 1 ? cards[0].dataset.activity : '';
+      if (type === 'pinned_message') activityKinds.set(island, 'pin');
+      else if (type === 'poll' || type === 'prediction') activityKinds.set(island, type);
+      else activityKinds.delete(island);
+    } else if (!counter && !island.querySelector('[data-detail],[data-handle]')) {
+      activityKinds.delete(island);
+    }
+    if (!counter) return;
+    const label = counter.querySelector('[data-slot="button-label"]')?.textContent.trim();
+    if (label !== '+1') activityKinds.delete(island);
+    if (!island.closest('[data-kch-popunit]')) return;
+    const kind = activityKinds.get(island);
+    if (!kind) counter.removeAttribute('data-kch-activity');
+    else if (counter.dataset.kchActivity !== kind) counter.dataset.kchActivity = kind;
+  }
+
   // Kick'in yeni etkinlik kutusu. Sayaç tek başına sabitli mesaj anlamına gelmez.
   function syncPopPin(chat) {
     const island = chat.unit.querySelector('#channel-chatroom [data-island]');
+    syncActivityIcon(island);
     if (!island || !island.querySelector(':scope > button[data-handle]')) {
       chat.restoreIsland = null;
       chat.islandPin = null;
@@ -4514,6 +4561,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     const w = document.createElement('div');
     w.id = id;
     w.className = 'kch-root' + (extraClass ? ' ' + extraClass : '');
+    styleWindow(w);
     w.setAttribute('data-kb', KB_TAG);
     w.innerHTML = htmlParts.join('');
     localize(w);
@@ -5679,11 +5727,10 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     adEl.querySelector('.kch-back').onclick = backToMenu;
     adEl.querySelector('.kch-close').onclick = closeAdWindow;
     placeBeside(adEl, rect, up, 200);
-    const paint = (el, on) => { el.classList.toggle('kch-off', !on); el.setAttribute('aria-checked', on ? 'true' : 'false'); el.querySelector('b').textContent = tr(on ? 'switchOn' : 'switchOff'); };
     const asw = adEl.querySelector('.kch-sw-ad'), hcb = adEl.querySelector('.kch-cb-adhud'), crow = adEl.querySelector('.kch-cbrow');
     const paintC = () => hcb.setAttribute('aria-checked', adHud ? 'true' : 'false');
-    paint(asw, adOn); paintC();
-    asw.onclick = () => { setAdblock(!adOn); paint(asw, adOn); };
+    syncSwitch(asw, adOn); paintC();
+    asw.onclick = () => { setAdblock(!adOn); syncSwitch(asw, adOn); };
     hcb.onclick = () => { adHud = !adHud; try { GM_setValue(ADHUD_KEY, adHud); } catch (e) { /* yoksay */ } paintC(); adHudRender(); };
     crow.style.cursor = 'pointer';
     crow.onclick = (e) => { if (!e.target.closest('.kch-cb')) hcb.click(); }; // yazıya tıklayınca da kutucuk değişir
@@ -5743,10 +5790,9 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       button.append(label, mark);
       updateThemeChoice(button);
       button.onclick = () => {
-        if (value !== theme) {
-          applyTheme(value);
-          GM_setValue(THEME_KEY, value);
-        }
+        const changed = value !== theme;
+        applyTheme(value);
+        if (changed) GM_setValue(THEME_KEY, value);
         back();
       };
       list.appendChild(button);
@@ -6182,6 +6228,21 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // Sürüm notları panel logosundan açılır. Her sürümde önemli yenilikleri FEATURE_TIPS listesine ekle.
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.55.10', [
+      'Sayfa yeniden yüklendiğinde panellerin kayıtlı tema yerine varsayılan renkte görünmesi düzeltildi.',
+    ], [
+      'Fixed panels showing the default colors instead of the saved theme after a reload.',
+    ]],
+    ['1.55.9', [
+      'Pop-up sohbette anketler çubuk grafik, tahminler şapka simgesiyle gösteriliyor.',
+    ], [
+      'Added separate poll and prediction icons to pop-up chat.',
+    ]],
+    ['1.55.8', [
+      'Uzun çevirilerde düğme taşmaları düzeltildi. Pop-up sohbette tahmin ve sabitli mesaj simgeleri ayrıldı.',
+    ], [
+      'Fixed button labels in longer translations. Pop-up chat now uses different icons for predictions and pinned messages.',
+    ]],
     ['1.55.7', [
       'Sohbet kaydı ve panel yenileme sırasında yapılan gereksiz işlemler azaltıldı.',
     ], [
