@@ -3,7 +3,7 @@
 // @namespace    https://kick.com/
 // @updateURL    https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
 // @downloadURL  https://raw.githubusercontent.com/KagaanB/KickChatFeatures/main/KickChatFeatures.user.js
-// @version      1.55.10
+// @version      1.55.15
 // @description  Kick için chat geçmişini depolayıp görmenizi sağlayan bir araç.
 // @description:en  A tool that stores Kick chat history and lets you browse it.
 // @author       KaganB (Co-developed with Claude)
@@ -374,7 +374,7 @@
       fsMode: "Chat şekli",
       fsColSettings: "Sütun chat ayarları",
       popOpacity: "Arka plan saydamlığı",
-      popBlur: "Bulanıklık (cam efekti)",
+      popBlur: "Bulanıklık",
       popReset: "Konumu ve boyutu sıfırla",
       popSize: "Boyut",
       popSzS: "Küçük",
@@ -554,7 +554,7 @@
       fsMode: "Chat style",
       fsColSettings: "Column chat settings",
       popOpacity: "Background opacity",
-      popBlur: "Blur (glass effect)",
+      popBlur: "Blur",
       popReset: "Reset position and size",
       popSize: "Size",
       popSzS: "Small",
@@ -734,7 +734,7 @@
       fsMode: "Estilo do chat",
       fsColSettings: "Configurações do chat em coluna",
       popOpacity: "Opacidade do fundo",
-      popBlur: "Desfoque (efeito vidro)",
+      popBlur: "Desfoque",
       popReset: "Redefinir posição e tamanho",
       popSize: "Tamanho",
       popSzS: "Pequeno",
@@ -914,7 +914,7 @@
       fsMode: "Chat-Stil",
       fsColSettings: "Spalten-Chat-Einstellungen",
       popOpacity: "Hintergrund-Deckkraft",
-      popBlur: "Unschärfe (Glaseffekt)",
+      popBlur: "Unschärfe",
       popReset: "Position und Größe zurücksetzen",
       popSize: "Größe",
       popSzS: "Klein",
@@ -1094,7 +1094,7 @@
       fsMode: "Style du chat",
       fsColSettings: "Paramètres du chat en colonne",
       popOpacity: "Opacité du fond",
-      popBlur: "Flou (effet verre)",
+      popBlur: "Flou",
       popReset: "Réinitialiser position et taille",
       popSize: "Taille",
       popSzS: "Petit",
@@ -1274,7 +1274,7 @@
       fsMode: "Stile della chat",
       fsColSettings: "Impostazioni chat in colonna",
       popOpacity: "Opacità dello sfondo",
-      popBlur: "Sfocatura (effetto vetro)",
+      popBlur: "Sfocatura",
       popReset: "Reimposta posizione e dimensione",
       popSize: "Dimensione",
       popSzS: "Piccola",
@@ -1454,7 +1454,7 @@
       fsMode: "チャットの形式",
       fsColSettings: "カラムチャットの設定",
       popOpacity: "背景の不透明度",
-      popBlur: "ぼかし（ガラス効果）",
+      popBlur: "ぼかし",
       popReset: "位置とサイズをリセット",
       popSize: "サイズ",
       popSzS: "小",
@@ -3589,6 +3589,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       background:rgba(18,18,22,var(--kch-pa,.45));-webkit-backdrop-filter:blur(var(--kch-pb,14px)) saturate(1.5);backdrop-filter:blur(var(--kch-pb,14px)) saturate(1.5);
       border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);
       transform:none;transition:opacity .22s ease,transform .22s ease,left .3s ease,top .3s ease,width .3s ease,height .3s ease,visibility 0s}
+    [data-kch-pop][data-kch-pop-clear] > [data-kch-popunit]{border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
     [data-kch-pop] > [data-kch-popunit] div:not([role="dialog"]):not([role="dialog"] *):not([class*="calc(100%+8px)"]):not([class*="calc(100%+8px)"] *):not([id$="-panel"]):not([id$="-panel"] *):not([data-testid="pinned-message-modal"]):not([data-testid="pinned-message-modal"] *):not([data-activities] *):not([data-detail],[data-detail] *):not(.z-absolute.overflow-hidden):not(.z-absolute.overflow-hidden *){background-color:transparent!important;background-image:none!important}
     [data-kch-pop] > [data-kch-popunit] #chat-expandable-panels-outlet *,[data-kch-pop] > [data-kch-popunit] [data-testid="pinned-message-modal"] *{text-shadow:none}
     [data-kch-pop] > [data-kch-popunit] #channel-chatroom > div{width:100%!important;max-width:100%!important;min-width:0!important}
@@ -3599,21 +3600,60 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     [data-kch-pop].cursor-none > [data-kch-popunit]{top:var(--kch-pyi,var(--kch-py,40%))}
     [data-kch-pop] > [data-kch-popunit] #channel-chatroom{width:100%!important;height:100%!important;opacity:1!important;flex:1 1 auto!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
     /* Yeni Kick düzeninde ilk çocuk, mesaj listesini ve yazı alanını da içeriyor. */
-    [data-kch-popunit] #channel-chatroom > div > .contents > div:first-child:not(:has(#chatroom-messages,#chatroom-footer)):has(svg[data-ds-icon="CollapseRight"]),
-    [data-kch-popunit] #channel-chatroom [data-header]:has(svg[data-ds-icon="CollapseRight"]):not(:has(#chatroom-messages,#chatroom-footer)){display:none!important}
+    [data-kch-popunit] #channel-chatroom > div > .contents > div:first-child:not(:has(#chatroom-messages,#chatroom-footer,button[data-activity],[data-detail])):has(svg[data-ds-icon="CollapseRight"]),
+    [data-kch-popunit] #channel-chatroom [data-header]:has(svg[data-ds-icon="CollapseRight"]):not(:has(#chatroom-messages,#chatroom-footer,button[data-activity],[data-detail])){display:none!important}
     [data-kch-popunit] #channel-chatroom [data-island] > [data-display]:has(button[data-toggle] svg[data-ds-icon^="ResultHexagon"]),
     [data-kch-popunit] #channel-chatroom div:has(> button[aria-label="Expand leaderboard"]):not(:has(#chatroom-messages,#chatroom-footer)){display:none!important}
-    [data-kch-popunit] #channel-chatroom [data-island]:has(> [data-header]){margin-top:0!important;padding-block:0!important}
-    /* Küçültülmüş etkinlik sayacı tek başına tüm satırı kaplamasın. */
-    [data-kch-popunit] #channel-chatroom [data-island]:has(> [data-minimised-row]):has(> button[data-handle][aria-expanded="false"]):not(:has([data-detail],[data-activities],[data-alert],[data-waiting],[data-expanded])){
-      position:absolute!important;inset:0 8px auto auto!important;z-index:5;
-      width:fit-content!important;margin:0!important;grid-template-columns:auto!important;
-      grid-template-rows:auto!important;gap:0!important;padding:0!important;min-height:0!important}
+    [data-kch-popunit] #channel-chatroom [data-island]:has(> [data-header]){margin-block:0!important;padding-block:0!important}
+    /* Raptiye ve küçük etkinlik sayacı aynı satırda, mesajların üstünde dursun.
+       İpucunun data-expanded durumu raptiyeyi yerinden oynatmasın. */
+    [data-kch-popunit] #channel-chatroom [data-island]:not([data-off],[data-away]):has(> [data-header] button[data-activity],> [data-minimised-row] button):not(:has(> [data-detail],> [data-activities],> button[data-handle][aria-expanded="true"],[data-alert],[data-waiting],> [data-display]:not([data-header]) [data-expanded]:not([data-scope]))){
+      position:absolute!important;inset:0 var(--kch-activity-right,8px) auto auto!important;z-index:6;container-type:normal!important;
+      display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;
+      width:max-content!important;max-width:calc(100% - 16px)!important;height:auto!important;min-height:0!important;
+      margin:0!important;padding:0!important;gap:4px!important;border-radius:16px;
+      background:transparent!important;backdrop-filter:none!important;box-shadow:none!important;
+      transition:none!important;animation:none!important}
+    [data-kch-pop][data-kch-resize] > [data-kch-popunit]{--kch-activity-right:28px}
+    [data-kch-popunit] #channel-chatroom [data-island]:not(:has(> [data-detail])) > [data-header]:has(button[data-activity]){
+      display:flex!important;justify-content:flex-end;align-items:center;padding:0!important;gap:4px;min-height:0!important}
+    [data-kch-popunit] #channel-chatroom [data-island]:has(> [data-detail]) > [data-header],
+    [data-kch-popunit] #channel-chatroom [data-island] :is([data-header],[data-header] *):has(button[data-activity]) > :not(button[data-activity],:has(button[data-activity])){
+      display:none!important}
+    [data-kch-popunit] #channel-chatroom [data-island] > [data-header] button[data-activity]{
+      display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+      width:30px!important;height:30px!important;min-width:30px;padding:0!important;flex:none;transform:none!important;scale:none!important;
+      border-radius:50%;background:rgba(22,24,28,.82)!important;color:#fff!important;text-shadow:none}
+    [data-kch-popunit] #channel-chatroom :is([data-header] button[data-activity],[data-minimised-row] > button[data-kch-activity]):is(:hover,:focus-visible){
+      background:#34383e!important;outline:2px solid #fff;outline-offset:-2px}
+    /* Kart içeriği kayarken geri düğmesi erişilebilir kalsın. */
+    [data-kch-popunit] #channel-chatroom [data-island]:not([data-off],[data-away]):has(> [data-detail] :is([data-detail-header="pinned_message"],[data-testid="pinned-message-content"],[data-detail-header="poll"],[data-detail-header="prediction"])){
+      flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;gap:0!important}
+    [data-kch-popunit] #channel-chatroom [data-island] > [data-detail]:has(:is([data-detail-header="pinned_message"],[data-testid="pinned-message-content"],[data-detail-header="poll"],[data-detail-header="prediction"])){
+      flex:none!important;height:auto!important;min-height:0!important;box-sizing:border-box;
+      max-height:var(--kch-detail-limit,clamp(96px,calc(var(--kch-ph,440px) * .42),220px))!important;
+      overflow-y:auto!important;overscroll-behavior:contain;scroll-padding-top:36px;
+      background:var(--color-surface-bg-default,#191b1f);border-radius:12px;text-shadow:none;overflow-wrap:anywhere}
+    [data-kch-popunit] #channel-chatroom [data-detail]:has([data-detail-header="poll"],[data-detail-header="prediction"]){
+      --kch-detail-limit:clamp(96px,calc(var(--kch-ph,440px) * .55),300px)}
+    [data-kch-popunit] #channel-chatroom [data-detail] :is([aria-labelledby="island-detail-title-pinned_message"],[aria-labelledby="island-detail-title-poll"],[aria-labelledby="island-detail-title-prediction"],[data-scroll-list]:has([data-testid="pinned-message-content"])){
+      flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;
+      contain:none!important;overflow:visible!important}
+    [data-kch-popunit] #channel-chatroom [data-detail] :is([data-detail-header="pinned_message"],[data-detail-header="poll"],[data-detail-header="prediction"]){
+      flex:none!important;position:sticky;top:0;z-index:1;background:var(--color-surface-bg-default,#191b1f)}
+    /* Özet listesini sınırla, altında Kick'in küçültme tutamacına yer bırak. */
+    [data-kch-popunit] #channel-chatroom [data-island]:not([data-off],[data-away]):has(> [data-activities] :is([data-activity="poll"],[data-activity="prediction"])):not(:has(> [data-detail])){
+      flex:none!important;height:auto!important;min-height:0!important;gap:4px!important}
+    [data-kch-popunit] #channel-chatroom [data-island] > [data-activities]:has([data-activity="poll"],[data-activity="prediction"]){
+      flex:none!important;height:auto!important;min-height:0!important;contain:none!important;
+      max-height:clamp(72px,calc(var(--kch-ph,440px) * .43),240px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+    [data-kch-popunit] #channel-chatroom [data-island][data-kch-reading-activity]{
+      position:absolute!important;visibility:hidden!important;pointer-events:none!important}
     [data-kch-popunit] #channel-chatroom [data-island]:has(> [data-minimised-row] button) > button[data-handle][data-minimised][aria-expanded="false"]{display:none!important}
     /* Kick'in düğmesini ve erişilebilir adını koru, yalnızca sayaç etiketini değiştir. */
     @supports (mask-image:linear-gradient(black,black)){
       [data-kch-popunit] #channel-chatroom [data-minimised-row] > button[data-kch-activity]{
-        width:30px;height:30px;min-width:30px;padding:0;display:inline-grid;place-items:center;border-radius:50%}
+        width:30px;height:30px;min-width:30px;padding:0;display:inline-grid;place-items:center;border-radius:50%;background:rgba(22,24,28,.82)!important;color:#fff!important;text-shadow:none}
       [data-kch-popunit] #channel-chatroom button[data-kch-activity] > [data-slot="button-label"]{
         display:block;width:17px;height:17px;font-size:0!important;overflow:hidden;background:currentColor}
       [data-kch-popunit] #channel-chatroom button[data-kch-activity="prediction"] > [data-slot="button-label"]{
@@ -4131,6 +4171,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
       if (!b || !unit.contains(b)) return;
       if (chat.mode === 'popup' && !chat.autoPinClick &&
           b.matches('[data-island] > button[data-handle], [data-island] > [data-minimised-row] button')) {
+        chat.finishActivityRead?.(false);
         chat.pinOpening = !b.matches('[aria-expanded="true"]');
         chat.restoreIsland = null;
       }
@@ -4224,8 +4265,11 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     st.setProperty('--kch-ph', Math.round(hh) + 'px');
     st.setProperty('--kch-rx', Math.round(handleRight ? x + w - 24 : x) + 'px');
     st.setProperty('--kch-ry', Math.round(handleBottom ? y + hh - 24 : y) + 'px');
-    st.setProperty('--kch-pa', String(clamp(popSet.op, 0, 100) / 100));
-    st.setProperty('--kch-pb', clamp(popSet.blur, 0, 40) + 'px');
+    const opacity = clamp(popSet.op, 0, 100);
+    const blur = clamp(popSet.blur, 0, 40);
+    st.setProperty('--kch-pa', String(opacity / 100));
+    st.setProperty('--kch-pb', blur + 'px');
+    c.toggleAttribute('data-kch-pop-clear', opacity === 0 && blur === 0);
     if (popSet.lock) c.removeAttribute('data-kch-unlock'); else c.setAttribute('data-kch-unlock', '1');
     if (popSet.sizeLock) c.removeAttribute('data-kch-resize'); else c.setAttribute('data-kch-resize', '1');
     if (fsChat.resizer) fsChat.resizer.style.cursor = handleRight === handleBottom ? 'nwse-resize' : 'nesw-resize';
@@ -4305,10 +4349,54 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     else if (counter.dataset.kchActivity !== kind) counter.dataset.kchActivity = kind;
   }
 
+  // Kapalı +1 üzerinde tür bilgisi yok. Yalnızca +2 → +1 geçişinde
+  // Kick'in liste tutamacını kullan. Etkinlik veya işlem düğmelerine tıklama.
+  function readRemainingActivity(chat, island, handle) {
+    const observer = new MutationObserver(() => {
+      if (island.querySelector(':scope > [data-detail]')) finish(false);
+      else if (island.querySelector(':scope > [data-activities] [data-activity]') &&
+               island.querySelector(':scope > button[data-handle][aria-expanded="true"]')) finish(true);
+    });
+    const timeout = setTimeout(() => finish(true), 700);
+    function finish(restore) {
+      if (chat.finishActivityRead !== finish) return;
+      chat.finishActivityRead = null;
+      observer.disconnect();
+      clearTimeout(timeout);
+      island.removeAttribute('data-kch-reading-activity');
+      if (!restore || !chat.unit.contains(island) || island.querySelector(':scope > [data-detail]')) return;
+      syncActivityIcon(island);
+      const close = island.querySelector(':scope > button[data-handle][aria-expanded="true"]');
+      if (close) clickIslandHandle(chat, close);
+    }
+    chat.finishActivityRead = finish;
+    island.setAttribute('data-kch-reading-activity', '');
+    observer.observe(island, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-expanded','data-activity'] });
+    clickIslandHandle(chat, handle);
+  }
+
+  function clickIslandHandle(chat, handle) {
+    chat.autoPinClick = true;
+    try { handle.click(); } finally { chat.autoPinClick = false; }
+  }
+
   // Kick'in yeni etkinlik kutusu. Sayaç tek başına sabitli mesaj anlamına gelmez.
   function syncPopPin(chat) {
     const island = chat.unit.querySelector('#channel-chatroom [data-island]');
     syncActivityIcon(island);
+    if (chat.finishActivityRead) return;
+    const label = island?.querySelector(':scope > [data-minimised-row] > button [data-slot="button-label"]')?.textContent.trim();
+    const wasPair = chat.pairIsland === island;
+    chat.pairIsland = label === '+2' ? island : null;
+    if (wasPair && label === '+1' && !activityKinds.has(island) && !fsChatHidden &&
+        !island.matches('[data-off],[data-away],:focus-within') &&
+        !island.querySelector('[data-detail],[data-activities],[data-alert],[data-waiting],[data-expanded]')) {
+      const handle = island.querySelector(':scope > button[data-handle][data-minimised][aria-expanded="false"]:enabled');
+      if (handle) {
+        readRemainingActivity(chat, island, handle);
+        return;
+      }
+    }
     if (!island || !island.querySelector(':scope > button[data-handle]')) {
       chat.restoreIsland = null;
       chat.islandPin = null;
@@ -4335,8 +4423,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     }
     chat.islandPin = key;
     chat.restoreIsland = island;
-    chat.autoPinClick = true;
-    try { handle.click(); } finally { chat.autoPinClick = false; }
+    clickIslandHandle(chat, handle);
   }
 
   // Sabitlenmiş mesajı (yeni ise) Kick'in kendi "gizle" düğmesiyle kapatır
@@ -4422,6 +4509,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   }
 
   function setFsChatHidden(hidden) {
+    if (hidden) fsChat?.finishActivityRead?.(true);
     fsChatHidden = hidden;
     if (!fsChat) return;
     const c = fsChat.container;
@@ -4437,6 +4525,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     if (!fsChat) return;
     const { unit, parent, next, container, ro, marked, onClick, openBtn, handle, resizer, timer } = fsChat;
     clearTimeout(fsChat.animTimer);
+    fsChat.finishActivityRead?.(true);
     const pinAutoHid = fsChat.pinAutoHid;
     const restoreIsland = fsChat.restoreIsland;
     fsChat = null;
@@ -4451,6 +4540,7 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
     marked.forEach((c) => c.removeAttribute('data-kch-ovl'));
     container.removeAttribute('data-kch-fs');
     container.removeAttribute('data-kch-pop');
+    container.removeAttribute('data-kch-pop-clear');
     container.removeAttribute('data-kch-unlock');
     container.removeAttribute('data-kch-resize');
     container.removeAttribute('data-kch-noanim');
@@ -6228,6 +6318,20 @@ minecraft,roblox,gta,gta v,gta 5,rust,tarkov,escape from tarkov,warzone,call of 
   // Sürüm notları panel logosundan açılır. Her sürümde önemli yenilikleri FEATURE_TIPS listesine ekle.
   // Her satır: [sürüm, [TR maddeler], [EN maddeler]]; en yeni en üstte, ara (yama) sürümler yok.
   const CHANGELOG = [
+    ['1.55.15', [
+      'Raptiye ve etkinlik simgesi artık sağ üstte yan yana duruyor.',
+      'Pop-up sohbette anket ve öngörü kartları pencereye sığar. İki etkinlikten biri bitince simge yenilenir.',
+      'Pop-up sohbette raptiye geri geldi. Sabitli mesaj kartı artık içeriğine göre boyutlanıyor.',
+    ], [
+      'The pin and activity buttons now sit side by side in the top right.',
+      'Poll and prediction cards fit the pop-up. The icon updates when one of two activities ends.',
+      'The pin button is back in pop-up chat. Pinned messages now fit their content.',
+    ]],
+    ['1.55.11', [
+      'Pop-up sohbette arka plan saydamlığı ve bulanıklık sıfırken çerçeve, gölge ve renk filtresi otomatik olarak kapanır.',
+    ], [
+      'The pop-up chat border, shadow and color filter now disappear when background opacity and blur are both zero.',
+    ]],
     ['1.55.10', [
       'Sayfa yeniden yüklendiğinde panellerin kayıtlı tema yerine varsayılan renkte görünmesi düzeltildi.',
     ], [
